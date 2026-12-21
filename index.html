@@ -63,7 +63,7 @@
       background: #14100d;
       flex-shrink: 0;
     }
-    .logo-box img { width: 100%; height: 100%; object-fit: cover; display: block; }
+    .logo-box img { width: 100%; height: 100%; object-fit: contain; display: block; }
     .brand-title { font-size: 1.15rem; font-weight: 800; color: var(--wood-bright); }
     .brand-sub { font-size: 0.84rem; color: var(--muted); }
     .brand-creators { font-size: 0.76rem; color: var(--wood); font-weight: 600; }
@@ -151,7 +151,6 @@
     .btn-ghost { background: var(--surface-2); color: var(--ink); border-color: var(--line); }
     .btn-ghost:hover { border-color: var(--wood); }
     .btn-mail { background: #26394d; color: #dceeff; border-color: #46698c; }
-    .btn-social { background: #1d4633; color: #d8f8e8; border-color: #367a5a; }
     .chip {
       background: var(--surface-2);
       color: var(--muted);
@@ -191,7 +190,7 @@
     }
     .bundle-card, .spot-card, .faq-card { padding: 14px; }
     .listing-media { position: relative; aspect-ratio: 16 / 10; background: #14100d; overflow: hidden; }
-    .listing-media img.main-photo { width: 100%; height: 100%; object-fit: cover; display: block; }
+    .listing-media img.main-photo { width: 100%; height: 100%; object-fit: cover; object-position: 50% 35%; display: block; }
     .auction-overlay { position: absolute; inset: 0; background: linear-gradient(to top, rgba(18,15,13,0.85), transparent 55%); }
     .auction-badge {
       position: absolute; top: 10px; left: 10px;
@@ -290,7 +289,7 @@
       font-family: inherit;
     }
     .field textarea { min-height: 78px; resize: vertical; }
-    .sample-card img { width: 100%; height: 150px; object-fit: cover; display: block; }
+    .sample-card img { width: 100%; height: 150px; object-fit: cover; object-position: 50% 35%; display: block; }
     .sample-body { padding: 10px 12px; display: flex; flex-direction: column; gap: 3px; }
 
     /* DRIVE */
@@ -315,13 +314,13 @@
     .comic-grid { display: grid; grid-template-columns: 220px 1fr; gap: 14px; align-items: center; }
     @media (max-width: 700px) { .comic-grid { grid-template-columns: 1fr; } }
     .comic-jakub-photo-box { border-radius: 12px; overflow: hidden; border: 1px solid var(--wood); aspect-ratio: 1 / 1; background: #14100d; }
-    .comic-jakub-photo-box img { width: 100%; height: 100%; object-fit: cover; display: block; }
+    .comic-jakub-photo-box img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 15%; display: block; }
     .comic-panel { background: #f3e4d0; color: #2b1a0e; border-radius: 12px; padding: 16px; display: flex; flex-direction: column; gap: 10px; }
     .comic-bubble { font-size: 1rem; font-weight: 700; }
 
     /* TEAM & HISTORY */
     .team-photo-wrap { aspect-ratio: 4 / 3; background: #14100d; overflow: hidden; }
-    .team-photo-wrap img { width: 100%; height: 100%; object-fit: cover; display: block; }
+    .team-photo-wrap img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 15%; display: block; }
     .team-body { padding: 12px 14px 14px; display: flex; flex-direction: column; gap: 4px; }
     .team-role { font-size: 0.74rem; color: var(--wood); font-weight: 700; text-transform: uppercase; }
     .history-timeline { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 12px; }
@@ -416,7 +415,7 @@
       background: var(--surface); border: 1px solid var(--wood); border-radius: 16px;
       padding: 20px; max-width: 440px; width: 100%; display: flex; flex-direction: column; gap: 12px; text-align: center;
     }
-    .modal-avatar { width: 92px; height: 92px; border-radius: 999px; object-fit: cover; margin: 0 auto; border: 2px solid var(--wood-bright); }
+    .modal-avatar { width: 92px; height: 92px; border-radius: 999px; object-fit: cover; object-position: 50% 15%; margin: 0 auto; border: 2px solid var(--wood-bright); }
     .wypalacz-widget {
       position: fixed; right: 18px; bottom: 88px; z-index: 60;
       display: none; flex-direction: column; align-items: flex-end; gap: 8px;
@@ -430,14 +429,14 @@
     .wypalacz-bubble.open { display: flex; }
     .wypalacz-hero-row { display: flex; gap: 10px; align-items: center; }
     .wypalacz-avatar { width: 46px; height: 46px; border-radius: 10px; overflow: hidden; border: 1px solid var(--wood); flex-shrink: 0; }
-    .wypalacz-avatar img { width: 100%; height: 100%; object-fit: cover; }
+    .wypalacz-avatar img { width: 100%; height: 100%; object-fit: contain; }
     .wypalacz-fab {
       background: var(--wood); color: #1b1006; border: 1px solid var(--wood-bright);
       border-radius: 999px; padding: 8px 14px; font-weight: 800; font-size: 0.84rem;
       display: inline-flex; align-items: center; gap: 8px; cursor: pointer;
     }
     .wypalacz-fab-art { width: 24px; height: 24px; border-radius: 999px; overflow: hidden; }
-    .wypalacz-fab-art img { width: 100%; height: 100%; object-fit: cover; }
+    .wypalacz-fab-art img { width: 100%; height: 100%; object-fit: contain; }
   </style>
 </head>
 <body>
@@ -1197,7 +1196,7 @@
       </div>
     </section>
 
-    <!-- UKRYTY PANEL WSPÓLNIKÓW (OTWIERANY SKRÓTEM ALT + SHIFT + P) -->
+    <!-- PANEL WSPÓLNIKÓW (OTWIERANY SKRÓTEM ALT + SHIFT + P, HASZEM LUB STOPKĄ) -->
     <section class="reg-section" id="panel-wspolnikow" style="display:none; border-color:var(--wood-bright);">
       <div class="collapsible-panel-head">
         <div style="display:flex; align-items:center; gap:8px; flex-wrap:wrap;">
@@ -1208,6 +1207,7 @@
       </div>
 
       <div id="partnerLoginGate" style="background:var(--surface-2); border:1px solid var(--line); border-radius:12px; padding:16px; display:flex; flex-direction:column; gap:10px;">
+        <div style="font-size:0.86rem; color:var(--muted);">Zaloguj się kodem wspólników, aby zobaczyć zamówienia, czat i rozmowę Jitsi.</div>
         <div style="display:flex; flex-wrap:wrap; gap:8px;">
           <input type="password" id="partnerPinInput" placeholder="Kod wspólników..." onkeydown="if(event.key==='Enter'){event.preventDefault();unlockPartnerPanel();}" style="flex:1; min-width:190px; background:#120e0b; color:var(--ink); border:1px solid var(--wood); border-radius:10px; padding:10px 12px;" />
           <button type="button" class="btn btn-wood" onclick="unlockPartnerPanel()">Zaloguj się</button>
@@ -1226,11 +1226,18 @@
         </div>
 
         <div id="partnerTabOrders" style="display:flex; flex-direction:column; gap:8px;">
+          <div style="display:flex; gap:8px; flex-wrap:wrap;">
+            <button type="button" class="btn btn-ghost" style="padding:6px 11px; font-size:0.78rem;" onclick="addDemoPartnerOrder()">Dodaj wpis testowy</button>
+            <button type="button" class="btn btn-ghost" style="padding:6px 11px; font-size:0.78rem;" onclick="exportPartnerOrdersJson()">Eksportuj JSON</button>
+          </div>
           <div id="partnerOrdersList" style="display:grid; gap:8px;"></div>
         </div>
 
         <div id="partnerTabVideo" style="display:none; flex-direction:column; gap:10px;">
-          <button type="button" class="btn btn-wood" onclick="loadJitsiMeeting()">Uruchom rozmowę</button>
+          <div style="display:flex; gap:8px; flex-wrap:wrap;">
+            <button type="button" class="btn btn-wood" onclick="loadJitsiMeeting()">Uruchom rozmowę w ramce</button>
+            <a href="https://meet.jit.si/PRL-Zawiercie-9997" target="_blank" rel="noopener" class="btn btn-ghost">Otwórz Jitsi w nowej karcie</a>
+          </div>
           <iframe
             id="jitsiMeetingFrame"
             allow="camera; microphone; fullscreen; display-capture; autoplay"
@@ -1285,6 +1292,7 @@
         <a href="Katalog.pdf" download="Katalog.pdf" class="footer-link-btn">Katalog PDF</a>
         <button type="button" class="footer-link-btn" onclick="openMainSection('konto-klienta')">Konto</button>
         <button type="button" class="footer-link-btn" onclick="openMainSection('aplikacja')">Aplikacja</button>
+        <button type="button" class="footer-link-btn" onclick="toggleExtraSection('panel-wspolnikow', true)">Panel wspólników</button>
       </div>
       <div class="view-counter-pill">Wypalonych projektów w Zawierciu: 150+ • Sesja: <span id="pageViewCounter">1</span></div>
       <div style="font-size:0.78rem; color:var(--muted);">© 2026 PRL — Pracownia Rękodzieła Lokalnego • Zawiercie • prlzawiercie@gmail.com</div>
@@ -1297,8 +1305,7 @@
       <strong>prlzawiercie@gmail.com</strong>
     </div>
     <div class="sticky-btns">
-      <a class="btn btn-social" href="https://wa.me/48000000000?text=Cze%C5%9B%C4%87%20PRL%2C%20pytanie%20o%20grawer" target="_blank" rel="noopener">WhatsApp</a>
-      <a class="btn btn-mail" href="https://m.me/" target="_blank" rel="noopener">Messenger</a>
+      <a class="btn btn-mail" href="mailto:prlzawiercie@gmail.com?subject=Pytanie%20o%20grawer%20PRL">Napisz maila</a>
       <button type="button" class="btn btn-wood" onclick="openMainSection('koszyk')">Koszyk (<span id="stickyCartCount">0</span>)</button>
     </div>
   </div>
@@ -1332,7 +1339,7 @@
     }
 
     window.addEventListener("keydown", e => {
-      if (e.altKey && e.shiftKey && e.key.toLowerCase() === "p") {
+      if (e.altKey && e.shiftKey && (e.key.toLowerCase() === "p" || e.code === "KeyP")) {
         e.preventDefault();
         toggleExtraSection("panel-wspolnikow", true);
       }
@@ -1434,11 +1441,11 @@
     }
 
     const ITEMS = [
-      { id: "tablica-01", code: "WZÓR #01", category: "Tablice", title: "Tablica drewniana z grawerem", material: "30×20 cm • Drewno • grawer laserowy", priceNum: 129, price: "129 zł", shape: "tablica", desc: "Idealna na pamiątkę, warsztat lub prezent.", badge: "Tablica", photoCandidates: ["Tablica.png", "tablica.png"], fallbackImage: createPlaceholderSvg("TABLICA") },
-      { id: "skrzynka-02", code: "WZÓR #02", category: "Skrzynki", title: "Skrzynka drewniana z grawerem", material: "35×25 cm • Drewno naturalne • grawer", priceNum: 189, price: "189 zł", shape: "skrzynka", desc: "Skrzynka na pamiątki, wino lub ślub z napisem i zdjęciem.", badge: "Skrzynka", photoCandidates: ["Skrzynka.png", "skrzynka.png"], fallbackImage: createPlaceholderSvg("SKRZYNKA") },
-      { id: "statuetka-03", code: "WZÓR #03", category: "Statuetki", title: "Statuetka drewniana z dedykacją", material: "22×14 cm • Drewno + podstawka", priceNum: 149, price: "149 zł", shape: "statuetka", desc: "Na jubileusz, podziękowania lub zawody.", badge: "Statuetka", photoCandidates: ["Statuetka.png", "statuetka.png"], fallbackImage: createPlaceholderSvg("STATUETKA") },
-      { id: "bombka-04", code: "WZÓR #04", category: "Bombki", title: "Bombka drewniana ze zdjęciem", material: "9 cm • Sklejka / drewno • wypalanie", priceNum: 69, price: "69 zł", shape: "bombka", desc: "Wgraj zdjęcie i dodaj krótki napis.", badge: "Bombka", photoCandidates: ["Bombka.png", "bombka.png"], fallbackImage: createPlaceholderSvg("BOMBKA") },
-      { id: "ksiazka-05", code: "WZÓR #05", category: "Książki", title: "Książka drewniana z grawerem", material: "28×20 cm • Drewno naturalne", priceNum: 199, price: "199 zł", shape: "ksiazka", desc: "Pamiątkowa książka z dedykacją.", badge: "Książka", photoCandidates: ["Ksiazka.png", "ksiazka.png"], fallbackImage: createPlaceholderSvg("KSIĄŻKA") },
+      { id: "tablica-01", code: "WZÓR #01", category: "Tablice", title: "Tablica drewniana z grawerem", material: "30×20 cm • Drewno • grawer laserowy", priceNum: 129, price: "129 zł", shape: "tablica", desc: "Idealna na pamiątkę, warsztat lub prezent.", badge: "Tablica", photoCandidates: ["Tablica.png", "tablica.png", "img/Tablica.png"], fallbackImage: createPlaceholderSvg("TABLICA") },
+      { id: "skrzynka-02", code: "WZÓR #02", category: "Skrzynki", title: "Skrzynka drewniana z grawerem", material: "35×25 cm • Drewno naturalne • grawer", priceNum: 189, price: "189 zł", shape: "skrzynka", desc: "Skrzynka na pamiątki, wino lub ślub z napisem i zdjęciem.", badge: "Skrzynka", photoCandidates: ["Skrzynka.png", "skrzynka.png", "img/Skrzynka.png"], fallbackImage: createPlaceholderSvg("SKRZYNKA") },
+      { id: "statuetka-03", code: "WZÓR #03", category: "Statuetki", title: "Statuetka drewniana z dedykacją", material: "22×14 cm • Drewno + podstawka", priceNum: 149, price: "149 zł", shape: "statuetka", desc: "Na jubileusz, podziękowania lub zawody.", badge: "Statuetka", photoCandidates: ["Statuetka.png", "statuetka.png", "img/Statuetka.png"], fallbackImage: createPlaceholderSvg("STATUETKA") },
+      { id: "bombka-04", code: "WZÓR #04", category: "Bombki", title: "Bombka drewniana ze zdjęciem", material: "9 cm • Sklejka / drewno • wypalanie", priceNum: 69, price: "69 zł", shape: "bombka", desc: "Wgraj zdjęcie i dodaj krótki napis.", badge: "Bombka", photoCandidates: ["Bombka.png", "bombka.png", "img/Bombka.png"], fallbackImage: createPlaceholderSvg("BOMBKA") },
+      { id: "ksiazka-05", code: "WZÓR #05", category: "Książki", title: "Książka drewniana z grawerem", material: "28×20 cm • Drewno naturalne", priceNum: 199, price: "199 zł", shape: "ksiazka", desc: "Pamiątkowa książka z dedykacją.", badge: "Książka", photoCandidates: ["Ksiazka.png", "ksiazka.png", "img/Ksiazka.png"], fallbackImage: createPlaceholderSvg("KSIĄŻKA") },
       { id: "jura-06", code: "SERIA JURA", category: "Jura / Zawiercie", title: "Tablica „Pozdrowienia z Jury”", material: "30×20 cm • Motyw skałek i zamków", priceNum: 139, price: "139 zł", shape: "tablica", desc: "Limitowana pamiątka z Jury Krakowsko-Częstochowskiej.", badge: "Jura", photoCandidates: ["Tablica.png", "tablica.png"], fallbackImage: createPlaceholderSvg("JURA") },
       { id: "plaster-07", code: "NOWOŚĆ", category: "Plastry z korą", title: "Zdjęcie na plastrze drewna z korą", material: "Brzoza / olcha + podstawka", priceNum: 99, price: "99 zł", shape: "tablica", desc: "Naturalny plaster z wypalonym zdjęciem pary, rodziny lub pupila.", badge: "Hit", photoCandidates: ["Tablica.png", "tablica.png"], fallbackImage: createPlaceholderSvg("PLASTER") },
       { id: "niezbednik-08", code: "PREZENT", category: "Niezbędniki", title: "Drewniany niezbędnik z przegródkami", material: "Skrzynka na 18-stkę, 30-stkę lub emeryturę", priceNum: 159, price: "159 zł", shape: "skrzynka", desc: "Przegródki na czekoladę, kawę, „na czarną godzinę” i „na ból głowy”.", badge: "18/30/Emerytura", photoCandidates: ["Skrzynka.png", "skrzynka.png"], fallbackImage: createPlaceholderSvg("NIEZBĘDNIK") },
@@ -1536,12 +1543,54 @@
     }
 
     function initMedia() {
-      resolveRepoImage(document.getElementById("teamImgMateusz"), ["mateusz.jpg", "mateusz.png"], createPlaceholderSvg("MATEUSZ"));
-      resolveRepoImage(document.getElementById("teamImgRadkowski"), ["JakubRadkowski.png", "jakubradkowski.png"], createPlaceholderSvg("JAKUB RADKOWSKI"));
-      resolveRepoImage(document.getElementById("teamImgLeks"), ["JakubLeks.png", "jakubleks.png"], createPlaceholderSvg("JAKUB LEKS"));
-      resolveRepoImage(document.getElementById("comicJakubImg"), ["JakubRadkowski.png", "jakubradkowski.png"], createPlaceholderSvg("JAKUB RADKOWSKI"));
-      resolveRepoImage(document.getElementById("welcomeJokeImg"), ["JakubRadkowski.png", "jakubradkowski.png"], createPlaceholderSvg("JAKUB RADKOWSKI"));
-      const clipCandidates = ["spinacz.png", "Spinacz.png", "clippy.png", "wypalacz.png"];
+      resolveRepoImage(
+        document.getElementById("brandLogo"),
+        ["logoprl.png", "logoPRL.png", "LogoPRL.png", "logo.png", "img/logoprl.png", "assets/logoprl.png"],
+        createPlaceholderSvg("PRL")
+      );
+      resolveRepoImage(
+        document.getElementById("teamImgMateusz"),
+        [
+          "mateusz.jpg", "mateusz.JPG", "Mateusz.jpg", "Mateusz.JPG",
+          "mateusz.jpeg", "mateusz.JPEG", "Mateusz.jpeg",
+          "mateusz.png", "mateusz.PNG", "Mateusz.png",
+          "mateusz.webp", "mateusz.WEBP",
+          "img/mateusz.jpg", "img/Mateusz.jpg", "assets/mateusz.jpg", "images/mateusz.jpg"
+        ],
+        createPlaceholderSvg("MATEUSZ")
+      );
+      resolveRepoImage(
+        document.getElementById("teamImgRadkowski"),
+        [
+          "JakubRadkowski.png", "jakubradkowski.png", "jakub_radkowski.png",
+          "JakubRadkowski.jpg", "jakubradkowski.jpg", "JakubRadkowski.JPG",
+          "img/JakubRadkowski.png", "assets/JakubRadkowski.png"
+        ],
+        createPlaceholderSvg("JAKUB RADKOWSKI")
+      );
+      resolveRepoImage(
+        document.getElementById("teamImgLeks"),
+        [
+          "JakubLeks.png", "jakubleks.png", "jakub_leks.png",
+          "JakubLeks.jpg", "jakubleks.jpg", "JakubLeks.JPG",
+          "img/JakubLeks.png", "assets/JakubLeks.png"
+        ],
+        createPlaceholderSvg("JAKUB LEKS")
+      );
+      resolveRepoImage(
+        document.getElementById("comicJakubImg"),
+        ["JakubRadkowski.png", "jakubradkowski.png", "JakubRadkowski.jpg", "img/JakubRadkowski.png"],
+        createPlaceholderSvg("JAKUB RADKOWSKI")
+      );
+      resolveRepoImage(
+        document.getElementById("welcomeJokeImg"),
+        ["JakubRadkowski.png", "jakubradkowski.png", "JakubRadkowski.jpg", "img/JakubRadkowski.png"],
+        createPlaceholderSvg("JAKUB RADKOWSKI")
+      );
+      resolveRepoImage(document.getElementById("sampleImg1"), ["Tablica.png", "tablica.png", "img/Tablica.png"], createPlaceholderSvg("TABLICA"));
+      resolveRepoImage(document.getElementById("sampleImg2"), ["Skrzynka.png", "skrzynka.png", "img/Skrzynka.png"], createPlaceholderSvg("SKRZYNKA"));
+      resolveRepoImage(document.getElementById("sampleImg3"), ["Bombka.png", "bombka.png", "img/Bombka.png"], createPlaceholderSvg("BOMBKA"));
+      const clipCandidates = ["spinacz.png", "Spinacz.png", "clippy.png", "wypalacz.png", "img/spinacz.png"];
       resolveRepoImage(document.getElementById("wypalaczAvatarImg"), clipCandidates, createClipFallbackSvg());
       resolveRepoImage(document.getElementById("wypalaczFabImg"), clipCandidates, createClipFallbackSvg());
     }
@@ -1733,6 +1782,7 @@
       orders.unshift({ code, email, client: `${name} (${phone}${email?", "+email:""})`, item: `${cart.length} poz. — ${total} zł`, note: `Dostawa: ${ship} | Prezent: ${giftWrap?"TAK (+15 zł)":"nie"} | Adres: ${address||"-"}\n${itemsText}\nUwagi: ${notes||"-"}`, status: "Nowe" });
       safeWriteJSON("prl_orders_local_v1", orders.slice(0, 100));
       renderAccountUI();
+      if (typeof window.renderPartnerOrders === "function") window.renderPartnerOrders();
       const subj = `Nowe zamówienie ${code} — ${name}`;
       const body = `Kod: ${code}\nKlient: ${name} | Tel: ${phone} | E-mail: ${email||"-"}\nAdres: ${address||"-"}\nDostawa: ${ship}\nPakowanie na prezent: ${giftWrap?"TAK (+15 zł)":"nie"}\nRazem: ${total} zł\n\n${itemsText}\n\nUwagi: ${notes||"-"}`;
       const mailto = `mailto:${EMAIL}?subject=${encodeURIComponent(subj)}&body=${encodeURIComponent(body)}`;
@@ -1756,15 +1806,135 @@
     function toggleExtraSection(id, force) { const s = document.getElementById(id); if (!s) return; const n = typeof force==="boolean"?force:s.style.display==="none"; s.style.display = n?"flex":"none"; if (n) { s.scrollIntoView({ behavior: "smooth" }); if (id === "panel-wspolnikow" && typeof window.renderPartnerOrders === "function") window.renderPartnerOrders(); } }
 
     (function initPartnerPanel() {
-      const PIN = "9997", MSG_KEY = "prl_firm_chat_messages_v1", esc = s => String(s??"").replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;");
+      const PIN = "9997", MSG_KEY = "prl_firm_chat_messages_v1", AUTH_KEY = "prl_partner_auth_v1";
+      const esc = s => String(s??"").replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;");
       const readMsgs = () => safeReadJSON(MSG_KEY, []);
-      window.unlockPartnerPanel = () => { if (document.getElementById("partnerPinInput").value.trim()!==PIN) { document.getElementById("partnerPinError").style.display="block"; return; } document.getElementById("partnerPinError").style.display="none"; document.getElementById("partnerLoginGate").style.display="none"; document.getElementById("partnerPanelContent").style.display="flex"; window.switchPartnerTab("orders"); };
-      window.lockPartnerPanel = () => { document.getElementById("partnerPanelContent").style.display="none"; document.getElementById("partnerLoginGate").style.display="flex"; document.getElementById("partnerPinInput").value=""; const fr=document.getElementById("jitsiMeetingFrame"); if(fr){fr.src="";fr.style.display="none";} };
-      window.switchPartnerTab = t => { ["orders","video","chat"].forEach(k=>{ document.getElementById("partnerTab"+k[0].toUpperCase()+k.slice(1)).style.display = k===t?"flex":"none"; document.getElementById("partnerTab"+k[0].toUpperCase()+k.slice(1)+"Btn").classList.toggle("active",k===t); }); if(t==="orders")window.renderPartnerOrders(); if(t==="chat")window.renderPartnerChat(); };
-      window.loadJitsiMeeting = () => { const fr=document.getElementById("jitsiMeetingFrame"); if(!fr)return; fr.src="https://meet.jit.si/PRL-Zawiercie-9997#config.prejoinPageEnabled=false"; fr.style.display="block"; };
-      window.renderPartnerOrders = () => { const el=document.getElementById("partnerOrdersList"); if(!el)return; const orders=safeReadJSON("prl_orders_local_v1",[]); el.innerHTML = orders.length ? orders.map(o=>`<div class="client-order-card"><div style="width:100%;display:flex;justify-content:space-between;gap:8px;"><strong style="color:var(--wood-bright);">${esc(o.code)} — ${esc(o.item)}</strong><span class="pay-tag">${esc(o.status)}</span></div><div style="font-size:0.8rem;color:var(--muted);white-space:pre-line;">${esc(o.client)}\n${esc(o.note)}</div></div>`).join("") : '<div class="payment-row" style="color:var(--muted);">Brak zamówień.</div>'; };
-      window.sendPartnerChatMessage = () => { const inp=document.getElementById("partnerChatInput"), text=inp.value.trim(); if(!text)return; const l=readMsgs(); l.push({from:document.getElementById("partnerCurrentUser").value,text,ts:new Date().toLocaleString("pl-PL")}); safeWriteJSON(MSG_KEY,l.slice(-200)); inp.value=""; window.renderPartnerChat(); };
-      window.renderPartnerChat = () => { const box=document.getElementById("partnerChatMessages"); if(!box)return; const l=readMsgs(); box.innerHTML = l.length ? l.map(m=>`<div class="chat-msg-card"><strong>${esc(m.from)}</strong> <small style="color:var(--muted);">${esc(m.ts)}</small><div>${esc(m.text)}</div></div>`).join("") : '<div style="color:var(--muted);">Brak wiadomości.</div>'; };
+
+      function applyUnlockedState() {
+        document.getElementById("partnerPinError").style.display = "none";
+        document.getElementById("partnerLoginGate").style.display = "none";
+        document.getElementById("partnerPanelContent").style.display = "flex";
+        window.switchPartnerTab("orders");
+      }
+
+      window.unlockPartnerPanel = () => {
+        const pinVal = document.getElementById("partnerPinInput").value.trim();
+        if (pinVal !== PIN) {
+          document.getElementById("partnerPinError").style.display = "block";
+          return;
+        }
+        try { sessionStorage.setItem(AUTH_KEY, "1"); } catch (_) {}
+        applyUnlockedState();
+      };
+
+      window.lockPartnerPanel = () => {
+        try { sessionStorage.removeItem(AUTH_KEY); } catch (_) {}
+        document.getElementById("partnerPanelContent").style.display = "none";
+        document.getElementById("partnerLoginGate").style.display = "flex";
+        document.getElementById("partnerPinInput").value = "";
+        const fr = document.getElementById("jitsiMeetingFrame");
+        if (fr) { fr.src = ""; fr.style.display = "none"; }
+      };
+
+      window.switchPartnerTab = t => {
+        ["orders","video","chat"].forEach(k => {
+          document.getElementById("partnerTab" + k[0].toUpperCase() + k.slice(1)).style.display = k === t ? "flex" : "none";
+          document.getElementById("partnerTab" + k[0].toUpperCase() + k.slice(1) + "Btn").classList.toggle("active", k === t);
+        });
+        if (t === "orders") window.renderPartnerOrders();
+        if (t === "chat") window.renderPartnerChat();
+      };
+
+      window.loadJitsiMeeting = () => {
+        const fr = document.getElementById("jitsiMeetingFrame");
+        if (!fr) return;
+        fr.src = "https://meet.jit.si/PRL-Zawiercie-9997#config.prejoinPageEnabled=false";
+        fr.style.display = "block";
+      };
+
+      window.renderPartnerOrders = () => {
+        const el = document.getElementById("partnerOrdersList");
+        if (!el) return;
+        const orders = safeReadJSON("prl_orders_local_v1", []);
+        el.innerHTML = orders.length
+          ? orders.map((o, idx) => `
+              <div class="client-order-card">
+                <div style="width:100%;display:flex;justify-content:space-between;gap:8px;align-items:center;flex-wrap:wrap;">
+                  <strong style="color:var(--wood-bright);">${esc(o.code)} — ${esc(o.item)}</strong>
+                  <div style="display:flex;gap:6px;align-items:center;">
+                    <span class="pay-tag">${esc(o.status)}</span>
+                    <button type="button" class="btn btn-ghost" style="padding:3px 8px;font-size:0.74rem;" onclick="toggleOrderStatus(${idx})">Zmień status</button>
+                  </div>
+                </div>
+                <div style="font-size:0.8rem;color:var(--muted);white-space:pre-line;">${esc(o.client)}\n${esc(o.note)}</div>
+              </div>`).join("")
+          : '<div class="payment-row" style="color:var(--muted);">Brak zamówień.</div>';
+      };
+
+      window.toggleOrderStatus = idx => {
+        const orders = safeReadJSON("prl_orders_local_v1", []);
+        if (!orders[idx]) return;
+        const cycle = ["Nowe", "W trakcie", "Gotowe", "Wysłane"];
+        const next = cycle[(cycle.indexOf(orders[idx].status) + 1) % cycle.length];
+        orders[idx].status = next;
+        safeWriteJSON("prl_orders_local_v1", orders);
+        window.renderPartnerOrders();
+      };
+
+      window.addDemoPartnerOrder = () => {
+        const orders = safeReadJSON("prl_orders_local_v1", []);
+        orders.unshift({
+          code: "PRL-" + Math.floor(1000 + Math.random() * 9000),
+          email: "test@prlzawiercie.pl",
+          client: "Klient testowy (500 000 000)",
+          item: "1 poz. — 129 zł",
+          note: "Tablica drewniana z grawerem • Ekspres Zawiercie",
+          status: "Nowe"
+        });
+        safeWriteJSON("prl_orders_local_v1", orders.slice(0, 100));
+        window.renderPartnerOrders();
+      };
+
+      window.exportPartnerOrdersJson = () => {
+        const orders = safeReadJSON("prl_orders_local_v1", []);
+        const blob = new Blob([JSON.stringify(orders, null, 2)], { type: "application/json" });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement("a");
+        a.href = url;
+        a.download = "zamowienia-prl.json";
+        a.click();
+        URL.revokeObjectURL(url);
+      };
+
+      window.sendPartnerChatMessage = () => {
+        const inp = document.getElementById("partnerChatInput"), text = inp.value.trim();
+        if (!text) return;
+        const l = readMsgs();
+        l.push({ from: document.getElementById("partnerCurrentUser").value, text, ts: new Date().toLocaleString("pl-PL") });
+        safeWriteJSON(MSG_KEY, l.slice(-200));
+        inp.value = "";
+        window.renderPartnerChat();
+      };
+
+      window.renderPartnerChat = () => {
+        const box = document.getElementById("partnerChatMessages");
+        if (!box) return;
+        const l = readMsgs();
+        box.innerHTML = l.length
+          ? l.map(m => `<div class="chat-msg-card"><strong>${esc(m.from)}</strong> <small style="color:var(--muted);">${esc(m.ts)}</small><div>${esc(m.text)}</div></div>`).join("")
+          : '<div style="color:var(--muted);">Brak wiadomości.</div>';
+      };
+
+      try {
+        if (sessionStorage.getItem(AUTH_KEY) === "1") {
+          document.getElementById("panel-wspolnikow").style.display = "flex";
+          applyUnlockedState();
+        }
+      } catch (_) {}
+
+      if (window.location.hash === "#panel-wspolnikow") {
+        toggleExtraSection("panel-wspolnikow", true);
+      }
     })();
 
     (function initWoodStrike() {
