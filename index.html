@@ -3,1105 +3,462 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>PRL — Pracownia Rękodzieła Lokalnego | Wyroby z drewna i grawer laserowy</title>
-  <script>
-    (function () {
-      try {
-        var path = window.location.pathname || "";
-        var search = window.location.search || "";
-        var hash = window.location.hash || "";
-
-        if (/^\/start(\/|$)/i.test(path)) {
-          var normalized = path.replace(/^\/start(\/|$)/i, "/start/");
-          if (path !== normalized) {
-            window.history.replaceState(null, "", normalized + search + hash);
-          }
-          window.__PRL_START_LINK__ = true;
-        }
-      } catch (_) {}
-    })();
-  </script>
+  <title>PRL — Pracownia Rękodzieła Lokalnego | Zawiercie</title>
   <style>
     :root {
       --bg: #120f0d;
       --surface: #1b1613;
-      --surface-2: #241d19;
+      --surface-2: #241d18;
+      --ink: #f5ede3;
+      --muted: #cbbba8;
       --wood: #c88a4b;
       --wood-bright: #e3a765;
-      --ink: #f7f1ea;
-      --muted: #b9a99a;
-      --line: #362b24;
-      --ok: #2e8b57;
-      --warn: #d96b27;
-      --cursor-laser: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='28' height='28' viewBox='0 0 28 28'%3E%3Ccircle cx='14' cy='14' r='6' fill='none' stroke='%23ff4d2d' stroke-width='1.8'/%3E%3Ccircle cx='14' cy='14' r='2.3' fill='%23ff2a00'/%3E%3Cline x1='14' y1='1' x2='14' y2='7' stroke='%23ff7b54' stroke-width='1.8'/%3E%3Cline x1='14' y1='21' x2='14' y2='27' stroke='%23ff7b54' stroke-width='1.8'/%3E%3Cline x1='1' y1='14' x2='7' y2='14' stroke='%23ff7b54' stroke-width='1.8'/%3E%3Cline x1='21' y1='14' x2='27' y2='14' stroke='%23ff7b54' stroke-width='1.8'/%3E%3C/svg%3E") 14 14, crosshair;
+      --line: #3b2f26;
+      --ok: #38a169;
+      --err: #e03e2d;
     }
 
-    * {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
-      font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
-    }
-
+    * { box-sizing: border-box; margin: 0; padding: 0; }
     html { scroll-behavior: smooth; }
-
     body {
+      font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
       background: var(--bg);
       color: var(--ink);
-      padding: 14px;
-      padding-bottom: 96px;
-      line-height: 1.45;
-      position: relative;
-      overflow-x: hidden;
-      cursor: var(--cursor-laser);
-    }
-
-    a, button, summary, select, input, textarea, .chip, .preset-btn, .qty-btn {
-      cursor: var(--cursor-laser);
-    }
-
-    body::before {
-      content: "PRL";
-      position: fixed;
-      inset: 0;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-family: Georgia, serif;
-      font-weight: 900;
-      font-size: clamp(140px, 34vw, 440px);
-      letter-spacing: 0.14em;
-      color: rgba(227, 167, 101, 0.035);
-      pointer-events: none;
-      z-index: 0;
-      user-select: none;
-      transform: rotate(-10deg);
+      line-height: 1.5;
+      padding-bottom: 84px;
     }
 
     .page-container {
-      max-width: 1020px;
+      max-width: 1180px;
       margin: 0 auto;
-      position: relative;
-      z-index: 1;
-    }
-
-    /* MODAL Z ŻARTEM NA ODŚWIEŻENIE */
-    .joke-modal-backdrop {
-      position: fixed;
-      inset: 0;
-      background: rgba(10, 7, 5, 0.82);
-      display: none;
-      align-items: center;
-      justify-content: center;
-      padding: 16px;
-      z-index: 500;
-    }
-
-    .joke-modal-backdrop.open { display: flex; }
-
-    .joke-modal-card {
-      background: #1d1713;
-      border: 2px solid var(--wood-bright);
-      border-radius: 18px;
-      max-width: 440px;
-      width: 100%;
-      padding: 18px;
-      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.65);
+      padding: 18px 16px 36px;
       display: flex;
       flex-direction: column;
-      gap: 12px;
-      text-align: center;
+      gap: 20px;
     }
 
-    .joke-modal-photo {
-      width: 126px;
-      height: 126px;
-      border-radius: 50%;
-      border: 3px solid var(--wood);
-      overflow: hidden;
-      margin: 0 auto;
-      background: #120e0b;
-    }
-
-    .joke-modal-photo img {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      object-position: center 15%;
-      display: block;
-    }
-
-    /* WYPALACZ — SPINACZ Z REPOZYTORIUM */
-    .wypalacz-widget {
-      position: fixed;
-      right: 14px;
-      bottom: 78px;
-      z-index: 120;
-      display: flex;
-      flex-direction: column;
-      align-items: flex-end;
-      gap: 8px;
-    }
-
-    .wypalacz-bubble {
-      background: #1d1713;
-      border: 2px solid var(--wood-bright);
-      border-radius: 14px;
-      padding: 12px 14px;
-      max-width: 295px;
-      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.55);
-      font-size: 0.83rem;
-      display: none;
-      flex-direction: column;
-      gap: 8px;
-    }
-
-    .wypalacz-bubble.open { display: flex; }
-
-    .wypalacz-hero-row {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-    }
-
-    .wypalacz-avatar {
-      width: 58px;
-      height: 58px;
-      flex-shrink: 0;
-      border-radius: 12px;
-      background: #120d0a;
-      border: 1px solid var(--wood);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      overflow: hidden;
-    }
-
-    .wypalacz-avatar img {
-      width: 100%;
-      height: 100%;
-      object-fit: contain;
-      display: block;
-    }
-
-    .wypalacz-fab {
-      background: linear-gradient(180deg, #e3a765 0%, #c88a4b 100%);
-      color: #140f0c;
-      border: 2px solid #140f0c;
-      border-radius: 999px;
-      padding: 6px 14px 6px 8px;
-      font-weight: 900;
-      font-size: 0.86rem;
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-      box-shadow: 0 8px 22px rgba(200, 138, 75, 0.42);
-    }
-
-    .wypalacz-fab-art {
-      width: 34px;
-      height: 34px;
-      border-radius: 50%;
-      background: #140f0c;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      overflow: hidden;
-    }
-
-    .wypalacz-fab-art img {
-      width: 100%;
-      height: 100%;
-      object-fit: contain;
-      display: block;
-    }
-
+    /* TOPBAR */
     .topbar {
-      background: linear-gradient(180deg, rgba(33,26,22,0.96) 0%, rgba(22,18,15,0.96) 100%);
+      background: var(--surface);
       border: 1px solid var(--line);
       border-radius: 16px;
-      padding: 16px;
-      margin-bottom: 14px;
+      padding: 14px 16px;
       display: flex;
       flex-direction: column;
       gap: 12px;
     }
-
     .brand-row {
       display: flex;
-      align-items: center;
       justify-content: space-between;
+      align-items: center;
       flex-wrap: wrap;
-      gap: 14px;
+      gap: 12px;
     }
-
-    .brand-left { display: flex; align-items: center; gap: 14px; }
-
+    .brand-left { display: flex; align-items: center; gap: 12px; }
     .logo-box {
-      width: 68px;
-      height: 68px;
-      border-radius: 50%;
-      border: 2px solid var(--wood);
-      background: #f4ece1;
+      width: 58px; height: 58px;
+      border-radius: 12px;
       overflow: hidden;
+      border: 1px solid var(--wood);
+      background: #14100d;
       flex-shrink: 0;
-      display: flex;
-      align-items: center;
-      justify-content: center;
     }
-
-    .logo-box img { width: 100%; height: 100%; object-fit: cover; }
-    .brand-title { font-size: 1.22rem; font-weight: 800; color: var(--wood-bright); }
+    .logo-box img { width: 100%; height: 100%; object-fit: cover; display: block; }
+    .brand-title { font-size: 1.15rem; font-weight: 800; color: var(--wood-bright); }
     .brand-sub { font-size: 0.84rem; color: var(--muted); }
-    .brand-creators { font-size: 0.78rem; color: var(--wood); font-weight: 600; margin-top: 2px; }
+    .brand-creators { font-size: 0.76rem; color: var(--wood); font-weight: 600; }
 
-    .top-nav-strip {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 10px;
-      padding-top: 12px;
-      border-top: 1px solid var(--line);
-      align-items: center;
-    }
-
+    .top-nav-strip { display: flex; flex-wrap: wrap; gap: 6px; }
     .top-nav-btn {
       background: var(--surface-2);
       color: var(--ink);
       border: 1px solid var(--line);
-      border-radius: 999px;
-      padding: 9px 16px;
-      font-size: 0.88rem;
-      font-weight: 700;
+      border-radius: 9px;
+      padding: 7px 11px;
+      font-size: 0.8rem;
+      font-weight: 600;
+      cursor: pointer;
       display: inline-flex;
       align-items: center;
-      gap: 7px;
-      text-decoration: none;
-      transition: transform 0.15s ease, border-color 0.15s ease;
+      gap: 6px;
     }
-
-    .top-nav-btn:hover { border-color: var(--wood); transform: translateY(-1px); }
-
-    .top-nav-btn.highlight {
-      border-color: var(--wood);
-      color: #140f0c;
-      background: linear-gradient(180deg, #e3a765 0%, #c88a4b 100%);
-      font-weight: 800;
-    }
-
+    .top-nav-btn:hover { border-color: var(--wood); }
+    .top-nav-btn.highlight { background: var(--wood); color: #1b1006; border-color: var(--wood-bright); }
     .cart-badge {
-      background: #140f0c;
+      background: #14100d;
       color: var(--wood-bright);
-      border: 1px solid var(--wood);
       border-radius: 999px;
       padding: 1px 7px;
-      font-size: 0.76rem;
-      font-weight: 900;
-    }
-
-    .partner-unread-badge {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      min-width: 18px;
-      height: 18px;
-      padding: 0 5px;
-      border-radius: 999px;
-      background: #e03e2d;
-      color: #fff;
-      font-size: 0.7rem;
+      font-size: 0.74rem;
       font-weight: 800;
-      margin-left: 4px;
     }
 
+    /* BANNERS */
     .lead-time-banner {
-      background: linear-gradient(90deg, rgba(46, 139, 87, 0.18) 0%, rgba(200, 138, 75, 0.16) 100%);
-      border: 1px solid rgba(200, 138, 75, 0.65);
-      border-radius: 14px;
-      padding: 12px 16px;
-      margin-bottom: 16px;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 10px;
+    }
+    .lead-time-item {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-left: 4px solid var(--wood-bright);
+      border-radius: 12px;
+      padding: 11px 14px;
       display: flex;
-      flex-wrap: wrap;
-      justify-content: space-between;
       align-items: center;
       gap: 10px;
-      font-size: 0.88rem;
+      font-size: 0.86rem;
     }
 
-    .lead-time-item { display: flex; align-items: center; gap: 8px; color: #f3e8dc; }
-    .lead-time-item strong { color: var(--wood-bright); }
-
-    .section-head {
-      display: flex;
-      justify-content: space-between;
-      align-items: baseline;
-      margin: 18px 0 10px;
-      gap: 8px;
-      flex-wrap: wrap;
-    }
-
-    .section-head h2 { font-size: 1.15rem; color: var(--wood-bright); }
-    .section-head small { color: var(--muted); font-size: 0.82rem; }
-
-    .filters { display: flex; gap: 8px; overflow-x: auto; padding-bottom: 6px; margin-bottom: 12px; }
-
-    .chip {
+    /* SECTIONS */
+    .reg-section, .studio-box {
       background: var(--surface);
-      color: var(--ink);
       border: 1px solid var(--line);
-      padding: 7px 13px;
-      border-radius: 999px;
-      font-size: 0.85rem;
-      white-space: nowrap;
-      text-decoration: none;
-      display: inline-flex;
-      align-items: center;
-      gap: 4px;
-    }
-
-    .chip.active {
-      background: var(--wood);
-      color: #14100d;
-      border-color: var(--wood);
-      font-weight: 800;
-    }
-
-    .grid { display: grid; grid-template-columns: 1fr; gap: 16px; }
-    @media (min-width: 680px) { .grid { grid-template-columns: repeat(2, 1fr); } }
-
-    .listing-card {
-      background: rgba(27, 22, 19, 0.94);
-      border: 1px solid var(--line);
-      border-radius: 14px;
-      overflow: hidden;
+      border-radius: 16px;
+      padding: 18px;
       display: flex;
       flex-direction: column;
-      transition: border-color 0.2s ease, transform 0.2s ease;
+      gap: 14px;
     }
-
-    .listing-card:hover { border-color: var(--wood); transform: translateY(-2px); }
-
-    .listing-media { position: relative; height: 225px; background: #231b16; overflow: hidden; }
-    .listing-media img.main-photo { width: 100%; height: 100%; object-fit: cover; display: block; }
-
-    .auction-overlay {
-      position: absolute;
-      inset: 0;
-      background: linear-gradient(180deg, rgba(18,15,13,0.18) 0%, rgba(18,15,13,0.05) 50%, rgba(18,15,13,0.88) 100%);
-      pointer-events: none;
-    }
-
-    .auction-badge {
-      position: absolute;
-      top: 10px;
-      left: 10px;
-      background: rgba(200, 138, 75, 0.96);
-      color: #140f0c;
-      font-weight: 800;
-      font-size: 0.72rem;
-      text-transform: uppercase;
-      padding: 4px 9px;
-      border-radius: 6px;
-    }
-
-    .listing-caption-bar {
-      position: absolute;
-      bottom: 9px;
-      left: 11px;
-      right: 11px;
+    .section-head, .collapsible-panel-head {
       display: flex;
       justify-content: space-between;
       align-items: center;
-      font-size: 0.78rem;
-      color: #f7f1ea;
-    }
-
-    .listing-body { padding: 15px; display: flex; flex-direction: column; gap: 9px; flex: 1; }
-    .cat { font-size: 0.74rem; text-transform: uppercase; color: var(--wood); font-weight: 700; }
-    .listing-title { font-size: 1.08rem; font-weight: 800; }
-    .listing-desc { font-size: 0.87rem; color: var(--muted); }
-
-    .meta-box {
-      background: var(--surface-2);
-      border: 1px solid var(--line);
-      border-radius: 10px;
-      padding: 8px 10px;
-      font-size: 0.8rem;
-      color: #e6d6c5;
-    }
-
-    .meta-box strong { color: var(--wood-bright); display: block; font-size: 0.74rem; text-transform: uppercase; margin-bottom: 2px; }
-
-    .listing-foot {
-      margin-top: auto;
-      padding-top: 11px;
-      border-top: 1px solid var(--line);
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 10px;
       flex-wrap: wrap;
+      gap: 10px;
     }
+    h2 { font-size: 1.2rem; color: var(--wood-bright); }
+    h3 { font-size: 1rem; color: var(--ink); }
+    small { color: var(--muted); }
 
-    .price { font-size: 1.22rem; font-weight: 900; color: var(--wood-bright); }
-
+    /* BUTTONS & CHIPS */
     .btn {
-      border: none;
+      border: 1px solid transparent;
       border-radius: 10px;
       padding: 9px 14px;
-      font-weight: 700;
       font-size: 0.86rem;
+      font-weight: 700;
+      cursor: pointer;
       text-decoration: none;
       display: inline-flex;
       align-items: center;
       justify-content: center;
       gap: 6px;
     }
-
-    .btn-wood { background: var(--wood); color: #140f0c; }
-    .btn-mail { background: #2b5b84; color: #fff; }
-    .btn-ghost { background: var(--surface-2); color: var(--ink); border: 1px solid var(--line); }
-
-    .btn-copy {
-      background: rgba(200, 138, 75, 0.2);
+    .btn-wood { background: var(--wood); color: #1b1006; border-color: var(--wood-bright); }
+    .btn-wood:hover { background: var(--wood-bright); }
+    .btn-ghost { background: var(--surface-2); color: var(--ink); border-color: var(--line); }
+    .btn-ghost:hover { border-color: var(--wood); }
+    .btn-mail { background: #26394d; color: #dceeff; border-color: #46698c; }
+    .btn-social { background: #1d4633; color: #d8f8e8; border-color: #367a5a; }
+    .chip {
+      background: var(--surface-2);
+      color: var(--muted);
+      border: 1px solid var(--line);
+      border-radius: 999px;
+      padding: 6px 12px;
+      font-size: 0.8rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .chip.active { background: var(--wood); color: #1b1006; border-color: var(--wood-bright); }
+    .pay-tag {
+      background: var(--surface-2);
       color: var(--wood-bright);
       border: 1px solid var(--wood);
+      border-radius: 999px;
       padding: 4px 10px;
       font-size: 0.75rem;
-      border-radius: 7px;
       font-weight: 700;
     }
 
-    .studio-box, .reg-section {
-      background: rgba(27, 22, 19, 0.96);
-      border: 2px solid var(--wood);
-      border-radius: 16px;
-      padding: 16px;
-      margin-top: 22px;
-      display: flex;
-      flex-direction: column;
+    /* GRIDS */
+    .filters { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 12px; }
+    .grid, .bundles-grid, .spot-grid, .faq-grid, .team-grid, .live-samples-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
       gap: 14px;
     }
-
-    .reg-section { border-width: 1px; }
-
-    .brain-notice {
-      background: linear-gradient(90deg, rgba(227, 167, 101, 0.16) 0%, rgba(43, 91, 132, 0.18) 100%);
-      border: 1px solid var(--wood-bright);
-      border-radius: 12px;
-      padding: 13px 15px;
-      display: flex;
-      gap: 12px;
-      align-items: flex-start;
-      font-size: 0.86rem;
-      color: #f7f1ea;
-    }
-
-    .brain-icon { font-size: 1.5rem; line-height: 1; flex-shrink: 0; }
-
-    .spot-grid {
-      display: grid;
-      grid-template-columns: 1fr;
-      gap: 10px;
-    }
-    @media (min-width: 680px) { .spot-grid { grid-template-columns: repeat(3, 1fr); } }
-
-    .spot-card {
+    .listing-card, .bundle-card, .spot-card, .faq-card, .team-card, .sample-card {
       background: var(--surface-2);
       border: 1px solid var(--line);
-      border-radius: 12px;
+      border-radius: 14px;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .bundle-card, .spot-card, .faq-card { padding: 14px; }
+    .listing-media { position: relative; aspect-ratio: 16 / 10; background: #14100d; overflow: hidden; }
+    .listing-media img.main-photo { width: 100%; height: 100%; object-fit: cover; display: block; }
+    .auction-overlay { position: absolute; inset: 0; background: linear-gradient(to top, rgba(18,15,13,0.85), transparent 55%); }
+    .auction-badge {
+      position: absolute; top: 10px; left: 10px;
+      background: rgba(20,16,13,0.88); color: var(--wood-bright);
+      border: 1px solid var(--wood); border-radius: 999px;
+      padding: 3px 9px; font-size: 0.72rem; font-weight: 700;
+    }
+    .listing-caption-bar {
+      position: absolute; left: 10px; right: 10px; bottom: 8px;
+      display: flex; justify-content: space-between; font-size: 0.78rem; color: #f5ede3;
+    }
+    .listing-body { padding: 12px 14px 14px; display: flex; flex-direction: column; gap: 8px; flex: 1; }
+    .cat { font-size: 0.72rem; text-transform: uppercase; letter-spacing: 0.06em; color: var(--wood); font-weight: 700; }
+    .listing-title { font-size: 1rem; color: var(--ink); }
+    .listing-desc { font-size: 0.84rem; color: var(--muted); }
+    .meta-box {
+      background: #15110e;
+      border: 1px solid var(--line);
+      border-radius: 10px;
+      padding: 9px 11px;
+      font-size: 0.82rem;
+      color: var(--muted);
+    }
+    .meta-box strong { color: var(--wood-bright); display: block; margin-bottom: 2px; }
+    .listing-foot { margin-top: auto; display: flex; justify-content: space-between; align-items: center; gap: 8px; flex-wrap: wrap; }
+    .price { font-size: 1.05rem; font-weight: 800; color: var(--wood-bright); }
+    .spot-tag {
+      align-self: flex-start;
+      background: #15110e;
+      color: var(--wood-bright);
+      border: 1px solid var(--line);
+      border-radius: 999px;
+      padding: 3px 9px;
+      font-size: 0.72rem;
+      font-weight: 700;
+    }
+
+    /* CUSTOMIZER */
+    .studio-layout {
+      display: grid;
+      grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
+      gap: 16px;
+      align-items: start;
+    }
+    @media (max-width: 900px) { .studio-layout { grid-template-columns: 1fr; } }
+    .canvas-stage {
+      background: #14100d;
+      border: 1px solid var(--line);
+      border-radius: 14px;
       padding: 12px;
       display: flex;
       flex-direction: column;
-      gap: 5px;
+      gap: 10px;
     }
-    .spot-tag { font-size: 0.72rem; text-transform: uppercase; font-weight: 800; color: var(--wood-bright); }
-
-    .studio-layout { display: grid; grid-template-columns: 1fr; gap: 14px; }
-    @media (min-width: 820px) { .studio-layout { grid-template-columns: 1.2fr 0.8fr; } }
-
-    .canvas-stage {
-      background: #0d0a08;
-      border: 1px solid #4a392d;
-      border-radius: 14px;
-      padding: 10px;
-      display: flex;
-      flex-direction: column;
-      gap: 8px;
-      align-items: center;
-    }
-
-    canvas#engraverCanvas {
-      width: 100%;
-      max-width: 720px;
-      height: auto;
+    #engraverCanvas { width: 100%; height: auto; border-radius: 10px; display: block; touch-action: none; cursor: grab; }
+    .photo-warn-box {
+      display: none;
+      background: rgba(224,62,45,0.14);
+      border: 1px solid var(--err);
+      color: #ffd6d1;
       border-radius: 10px;
-      display: block;
-      background: #1b1613;
-      touch-action: none;
-    }
-
-    .controls-grid { display: grid; grid-template-columns: 1fr; gap: 10px; }
-    @media (min-width: 600px) { .controls-grid { grid-template-columns: 1fr 1fr; } }
-
-    .field { display: flex; flex-direction: column; gap: 5px; }
-    .field label { font-size: 0.82rem; font-weight: 700; color: var(--wood-bright); }
-
-    .field input[type="text"],
-    .field input[type="email"],
-    .field input[type="password"],
-    .field input[type="range"],
-    .field select,
-    .field textarea {
-      width: 100%;
-      background: var(--surface-2);
-      color: var(--ink);
-      border: 1px solid var(--line);
-      border-radius: 10px;
-      padding: 8px 10px;
-      font-size: 0.88rem;
-    }
-
-    .field textarea {
-      min-height: 82px;
-      resize: vertical;
-      line-height: 1.4;
-    }
-
-    .field input[type="file"] {
-      width: 100%;
-      background: var(--surface-2);
-      color: var(--muted);
-      border: 1px dashed var(--wood);
-      border-radius: 10px;
-      padding: 8px 10px;
+      padding: 9px 12px;
       font-size: 0.82rem;
     }
-
-    .preset-row { display: flex; flex-wrap: wrap; gap: 7px; }
-
+    .preset-row { display: flex; flex-wrap: wrap; gap: 6px; }
     .preset-btn {
       background: var(--surface-2);
       color: var(--ink);
       border: 1px solid var(--line);
       border-radius: 8px;
-      padding: 7px 10px;
-      font-size: 0.8rem;
+      padding: 6px 10px;
+      font-size: 0.78rem;
+      font-weight: 600;
+      cursor: pointer;
     }
-
-    .preset-btn.active {
-      border-color: var(--wood);
-      background: rgba(200, 138, 75, 0.22);
-      color: var(--wood-bright);
-      font-weight: 700;
-    }
-
+    .preset-btn.active { background: var(--wood); color: #1b1006; border-color: var(--wood-bright); }
     .layer-panel {
-      background: #14100d;
+      background: var(--surface-2);
       border: 1px solid var(--line);
       border-radius: 12px;
       padding: 12px;
       display: flex;
       flex-direction: column;
-      gap: 9px;
-    }
-
-    .primary-checkout-btn {
-      width: 100%;
-      padding: 14px 18px;
-      font-size: 1.02rem;
-      font-weight: 900;
-      border-radius: 12px;
-      background: linear-gradient(180deg, #e3a765 0%, #c88a4b 100%);
-      color: #140f0c;
-      box-shadow: 0 8px 22px rgba(200, 138, 75, 0.28);
-    }
-
-    .drive-details {
-      background: #14100d;
-      border: 1px solid var(--wood);
-      border-radius: 14px;
-      padding: 12px;
-    }
-
-    .drive-details summary {
-      font-weight: 800;
-      color: var(--wood-bright);
-      font-size: 0.95rem;
-      list-style: none;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 8px;
-    }
-
-    .drive-details summary::-webkit-details-marker { display: none; }
-
-    .drive-folder-frame {
-      width: 100%;
-      height: 440px;
-      border: 0;
-      border-radius: 10px;
-      background: #f7f1ea;
-      display: block;
-      margin-top: 10px;
-    }
-
-    .comic-stage {
-      background: #14100d;
-      border: 1px solid var(--wood);
-      border-radius: 14px;
-      padding: 14px;
-      display: flex;
-      flex-direction: column;
-      gap: 12px;
-    }
-
-    .jakub-eyes-bar {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      flex-wrap: wrap;
-      gap: 12px;
-      background: var(--surface-2);
-      border: 1px solid var(--line);
-      border-radius: 12px;
-      padding: 10px 14px;
-    }
-
-    .eyes-pair { display: inline-flex; gap: 10px; align-items: center; }
-
-    .eye-socket {
-      width: 44px;
-      height: 34px;
-      border-radius: 999px;
-      background: #f6efe6;
-      border: 2px solid #140f0c;
-      position: relative;
-      overflow: hidden;
-      transition: transform 0.16s ease, height 0.14s ease;
-    }
-
-    .eye-socket.blink { height: 4px; margin-top: 15px; margin-bottom: 15px; }
-
-    .eye-pupil {
-      width: 14px;
-      height: 14px;
-      border-radius: 50%;
-      background: #1b1613;
-      position: absolute;
-      top: 50%;
-      left: 50%;
-      transform: translate(-50%, -50%);
-    }
-
-    .comic-grid {
-      display: grid;
-      grid-template-columns: 1fr;
-      gap: 12px;
-      align-items: center;
-    }
-
-    @media (min-width: 700px) {
-      .comic-grid { grid-template-columns: 230px 1fr; }
-    }
-
-    .comic-jakub-photo-box {
-      border: 3px solid #1c1510;
-      border-radius: 12px;
-      overflow: hidden;
-      background: #241d19;
-      aspect-ratio: 4 / 3;
-    }
-
-    .comic-jakub-photo-box img {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      object-position: center 15%;
-      display: block;
-      transition: transform 0.25s ease;
-    }
-
-    .comic-jakub-photo-box.funny-spin img {
-      animation: radkowskiFunnyHover 0.55s ease-in-out infinite alternate;
-    }
-
-    .comic-panel {
-      background: #f4eadb;
-      color: #1c1510;
-      border: 3px solid #1c1510;
-      border-radius: 12px;
-      padding: 16px;
-      position: relative;
-    }
-
-    .comic-panel.funny-gag { animation: comicGagBounce 0.65s ease; }
-
-    @keyframes comicGagBounce {
-      0% { transform: rotate(0deg) scale(1); }
-      25% { transform: rotate(-2.5deg) scale(1.02); }
-      55% { transform: rotate(2.5deg) scale(0.98); }
-      100% { transform: rotate(0deg) scale(1); }
-    }
-
-    .comic-bubble {
-      background: #fff;
-      border: 2px solid #1c1510;
-      border-radius: 14px;
-      padding: 10px 14px;
-      font-weight: 700;
-      font-size: 0.94rem;
-      margin-bottom: 10px;
-    }
-
-    .team-grid {
-      display: grid;
-      grid-template-columns: 1fr;
-      gap: 14px;
-    }
-
-    @media (min-width: 720px) {
-      .team-grid { grid-template-columns: repeat(3, 1fr); }
-    }
-
-    .team-card {
-      background: var(--surface-2);
-      border: 1px solid var(--line);
-      border-radius: 14px;
-      overflow: hidden;
-      display: flex;
-      flex-direction: column;
-      transition: border-color 0.25s ease;
-    }
-
-    .team-photo-wrap {
-      height: 265px;
-      background: #120e0b;
-      overflow: hidden;
-      position: relative;
-    }
-
-    .team-photo-wrap img {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      object-position: center 15%;
-      display: block;
-      transition: transform 0.35s ease, filter 0.35s ease;
-    }
-
-    .team-card.mateusz:hover { border-color: #d7c7b2; }
-    .team-card.mateusz:hover .team-photo-wrap img {
-      transform: scale(1.03);
-      filter: contrast(1.25) saturate(0.4) brightness(0.9);
-    }
-
-    .team-card.radkowski:hover { border-color: var(--wood-bright); }
-    .team-card.radkowski:hover .team-photo-wrap img {
-      animation: radkowskiFunnyHover 0.7s ease-in-out infinite alternate;
-    }
-
-    @keyframes radkowskiFunnyHover {
-      0% { transform: scale(1.06) rotate(-5deg) skewX(-3deg); filter: saturate(1.45) contrast(1.1); }
-      100% { transform: scale(1.12) rotate(6deg) skewX(4deg); filter: hue-rotate(18deg) saturate(1.6); }
-    }
-
-    .team-card.leks:hover { border-color: #7a8b99; }
-    .team-card.leks:hover .team-photo-wrap img {
-      transform: scale(1.015);
-      filter: grayscale(0.55) brightness(0.96);
-    }
-
-    .team-body { padding: 13px; display: flex; flex-direction: column; gap: 6px; }
-    .team-role { font-size: 0.75rem; text-transform: uppercase; color: var(--wood); font-weight: 800; }
-
-    .history-timeline { display: grid; gap: 10px; }
-    .history-item {
-      background: var(--surface-2);
-      border-left: 4px solid var(--wood);
-      border-radius: 10px;
-      padding: 11px 14px;
-    }
-
-    .cart-item-row, .client-order-card {
-      background: var(--surface-2);
-      border: 1px solid var(--line);
-      border-radius: 12px;
-      padding: 11px 13px;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
       gap: 10px;
-      flex-wrap: wrap;
     }
-
-    .qty-box { display: inline-flex; align-items: center; gap: 6px; }
-    .qty-btn {
-      width: 28px;
-      height: 28px;
-      border-radius: 8px;
-      border: 1px solid var(--line);
+    .controls-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 10px; }
+    .field { display: flex; flex-direction: column; gap: 5px; }
+    .field label { font-size: 0.8rem; color: var(--muted); font-weight: 600; }
+    .field input[type="text"], .field input[type="email"], .field input[type="password"], .field textarea, .field select {
       background: #14100d;
       color: var(--ink);
-      font-weight: 800;
-    }
-
-    .payment-box {
-      background: #14100d;
-      border: 1px solid var(--wood);
-      border-radius: 12px;
-      padding: 13px;
-      display: flex;
-      flex-direction: column;
-      gap: 10px;
-    }
-
-    .payment-row {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      flex-wrap: wrap;
-      gap: 8px;
-      background: var(--surface-2);
       border: 1px solid var(--line);
       border-radius: 9px;
-      padding: 8px 11px;
-      font-size: 0.84rem;
+      padding: 9px 11px;
+      font-size: 0.88rem;
+      font-family: inherit;
     }
+    .field textarea { min-height: 78px; resize: vertical; }
+    .sample-card img { width: 100%; height: 150px; object-fit: cover; display: block; }
+    .sample-body { padding: 10px 12px; display: flex; flex-direction: column; gap: 3px; }
 
-    .pay-tag {
-      font-size: 0.72rem;
-      font-weight: 800;
-      text-transform: uppercase;
-      padding: 2px 8px;
-      border-radius: 6px;
-      background: rgba(200, 138, 75, 0.22);
-      color: var(--wood-bright);
-      border: 1px solid var(--wood);
-    }
-
-    .legal-return-notice {
-      background: rgba(217, 107, 39, 0.14);
-      border: 1px solid var(--warn);
-      border-radius: 12px;
-      padding: 11px 13px;
-      font-size: 0.83rem;
-      color: #ffe2c8;
-      line-height: 1.5;
-    }
-
-    .collapsible-panel-head {
+    /* DRIVE */
+    .drive-details summary {
+      list-style: none;
+      cursor: pointer;
       display: flex;
       justify-content: space-between;
       align-items: center;
-      gap: 8px;
-      flex-wrap: wrap;
+      font-weight: 700;
+      color: var(--wood-bright);
     }
+    .drive-folder-frame { width: 100%; height: 420px; border: 1px solid var(--line); border-radius: 12px; background: #14100d; }
 
-    .reg-status {
-      display: none;
-      background: rgba(46, 139, 87, 0.16);
-      border: 1px solid var(--ok);
-      color: #c8f3da;
-      border-radius: 10px;
-      padding: 10px 12px;
-      font-size: 0.85rem;
-    }
+    /* COMIC & EYES */
+    .comic-stage { background: var(--surface-2); border: 1px solid var(--line); border-radius: 14px; padding: 14px; display: flex; flex-direction: column; gap: 12px; }
+    .jakub-eyes-bar { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px; }
+    .eyes-pair { display: flex; gap: 8px; }
+    .eye-socket { width: 34px; height: 24px; background: #f5ede3; border: 2px solid var(--wood); border-radius: 999px; position: relative; overflow: hidden; }
+    .eye-socket.blink { height: 3px; margin-top: 10px; }
+    .eye-pupil { width: 11px; height: 11px; background: #14100d; border-radius: 999px; position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); }
+    .comic-grid { display: grid; grid-template-columns: 220px 1fr; gap: 14px; align-items: center; }
+    @media (max-width: 700px) { .comic-grid { grid-template-columns: 1fr; } }
+    .comic-jakub-photo-box { border-radius: 12px; overflow: hidden; border: 1px solid var(--wood); aspect-ratio: 1 / 1; background: #14100d; }
+    .comic-jakub-photo-box img { width: 100%; height: 100%; object-fit: cover; display: block; }
+    .comic-panel { background: #f3e4d0; color: #2b1a0e; border-radius: 12px; padding: 16px; display: flex; flex-direction: column; gap: 10px; }
+    .comic-bubble { font-size: 1rem; font-weight: 700; }
 
-    .reg-status.error {
-      background: rgba(185, 56, 44, 0.18);
-      border-color: #c94a3f;
-      color: #ffd3cf;
-    }
+    /* TEAM & HISTORY */
+    .team-photo-wrap { aspect-ratio: 4 / 3; background: #14100d; overflow: hidden; }
+    .team-photo-wrap img { width: 100%; height: 100%; object-fit: cover; display: block; }
+    .team-body { padding: 12px 14px 14px; display: flex; flex-direction: column; gap: 4px; }
+    .team-role { font-size: 0.74rem; color: var(--wood); font-weight: 700; text-transform: uppercase; }
+    .history-timeline { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 12px; }
+    .history-item { background: var(--surface-2); border: 1px solid var(--line); border-radius: 12px; padding: 12px 14px; }
 
-    .discount-banner {
-      background: rgba(46, 139, 87, 0.22);
-      border: 1px solid var(--ok);
-      color: #d7f7e4;
-      border-radius: 10px;
-      padding: 9px 12px;
-      font-size: 0.84rem;
-      display: none;
-    }
-
-    .partner-chat-shell {
-      display: flex;
-      flex-direction: column;
-      gap: 10px;
-      background: #14100d;
-      border: 1px solid var(--line);
-      border-radius: 12px;
-      padding: 12px;
-    }
-
-    .partner-chat-messages {
-      display: flex;
-      flex-direction: column;
-      gap: 8px;
-      max-height: 300px;
-      overflow-y: auto;
-      padding-right: 4px;
-    }
-
-    .chat-msg-card {
+    /* ACCOUNT & CART */
+    .brain-notice, .legal-return-notice {
       background: var(--surface-2);
       border: 1px solid var(--line);
-      border-radius: 10px;
-      padding: 9px 11px;
-      display: flex;
-      flex-direction: column;
-      gap: 4px;
-      font-size: 0.84rem;
-    }
-
-    .chat-msg-card.unread { border-color: #e03e2d; background: rgba(224, 62, 45, 0.12); }
-    .chat-msg-card.mine { border-color: var(--wood); background: rgba(200, 138, 75, 0.10); }
-
-    .chat-msg-meta {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      flex-wrap: wrap;
-      gap: 6px;
-      font-size: 0.74rem;
-      color: var(--muted);
-    }
-
-    .chat-unread-tag {
-      background: #e03e2d;
-      color: #fff;
-      font-size: 0.68rem;
-      font-weight: 800;
-      padding: 1px 6px;
-      border-radius: 999px;
-      text-transform: uppercase;
-    }
-
-    .toast-banner {
-      position: fixed;
-      top: 16px;
-      right: 16px;
-      max-width: 360px;
-      background: #1f1814;
-      border: 2px solid var(--wood-bright);
-      color: var(--ink);
       border-radius: 12px;
       padding: 12px 14px;
-      z-index: 300;
-      display: none;
-      box-shadow: 0 12px 28px rgba(0,0,0,0.45);
+      display: flex;
+      gap: 10px;
+      align-items: center;
       font-size: 0.85rem;
     }
-
-    .game-wrap {
-      background: #100c09;
-      border: 1px solid var(--wood);
-      border-radius: 14px;
-      padding: 12px;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      gap: 10px;
-    }
-
-    canvas#prlGameCanvas {
-      width: 100%;
-      max-width: 640px;
-      height: auto;
-      background: #18120e;
-      border: 1px solid #4a392d;
-      border-radius: 10px;
-      display: block;
-    }
-
-    .legal-footer {
-      margin-top: 28px;
-      padding: 18px 14px;
-      border-top: 1px solid var(--line);
-      text-align: center;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      gap: 10px;
-      color: var(--muted);
-      font-size: 0.84rem;
-    }
-
-    .footer-links {
-      display: flex;
-      flex-wrap: wrap;
-      justify-content: center;
-      gap: 10px;
-    }
-
-    .footer-link-btn {
+    .cart-item-row, .client-order-card, .payment-row, .chat-msg-card {
       background: var(--surface-2);
-      color: var(--wood-bright);
       border: 1px solid var(--line);
-      border-radius: 999px;
-      padding: 6px 14px;
-      font-size: 0.82rem;
-      font-weight: 700;
-      text-decoration: none;
-    }
-
-    .footer-link-btn:hover { border-color: var(--wood); }
-
-    .view-counter-pill {
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      background: #14100d;
-      border: 1px solid var(--wood);
-      color: var(--wood-bright);
-      border-radius: 999px;
-      padding: 4px 12px;
-      font-size: 0.8rem;
-      font-weight: 800;
-    }
-
-    .sticky-bar {
-      position: fixed;
-      bottom: 0;
-      left: 0;
-      right: 0;
-      background: #17120f;
-      border-top: 1px solid var(--line);
-      padding: 9px 14px;
+      border-radius: 12px;
+      padding: 11px 13px;
       display: flex;
       justify-content: space-between;
       align-items: center;
-      gap: 8px;
-      z-index: 20;
+      flex-wrap: wrap;
+      gap: 10px;
     }
+    .qty-box { display: flex; align-items: center; gap: 6px; }
+    .qty-btn { width: 28px; height: 28px; border-radius: 8px; border: 1px solid var(--line); background: #14100d; color: var(--ink); font-weight: 800; cursor: pointer; }
+    .payment-box { display: flex; flex-direction: column; gap: 8px; }
+    .discount-banner {
+      display: none;
+      background: rgba(56,161,105,0.16);
+      border: 1px solid var(--ok);
+      color: #d9f9e6;
+      border-radius: 10px;
+      padding: 10px 12px;
+      font-size: 0.86rem;
+    }
+    .primary-checkout-btn { width: 100%; padding: 13px 16px; font-size: 0.98rem; background: var(--wood-bright); color: #1b1006; }
+    .reg-status { display: none; padding: 10px 12px; border-radius: 10px; background: rgba(56,161,105,0.15); border: 1px solid var(--ok); color: #d5f7e3; font-size: 0.85rem; }
+    .reg-status.error { background: rgba(224,62,45,0.15); border-color: var(--err); color: #ffd4cf; }
+    .partner-chat-shell { display: flex; flex-direction: column; gap: 10px; }
+    .partner-chat-messages { max-height: 260px; overflow-y: auto; display: flex; flex-direction: column; gap: 8px; }
 
-    .sticky-info { font-size: 0.78rem; color: var(--muted); }
-    .sticky-info strong { display: block; font-size: 0.9rem; color: var(--ink); }
-    .sticky-btns { display: flex; gap: 8px; }
+    /* GAME */
+    .game-wrap { display: flex; flex-direction: column; align-items: center; gap: 10px; }
+    #prlGameCanvas { width: 100%; max-width: 640px; height: auto; border-radius: 12px; border: 1px solid var(--line); display: block; }
+
+    /* FOOTER & STICKY */
+    .legal-footer {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: 16px;
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      align-items: center;
+      text-align: center;
+    }
+    .footer-links { display: flex; flex-wrap: wrap; gap: 8px; justify-content: center; }
+    .footer-link-btn { background: none; border: none; color: var(--wood-bright); font-size: 0.84rem; cursor: pointer; text-decoration: underline; }
+    .view-counter-pill { background: var(--surface-2); border: 1px solid var(--line); border-radius: 999px; padding: 4px 12px; font-size: 0.8rem; color: var(--muted); }
+    .sticky-bar {
+      position: fixed; left: 0; right: 0; bottom: 0;
+      background: rgba(27,22,19,0.96);
+      backdrop-filter: blur(8px);
+      border-top: 1px solid var(--wood);
+      padding: 10px 16px;
+      display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap;
+      z-index: 40;
+    }
+    .sticky-info { font-size: 0.8rem; color: var(--muted); }
+    .sticky-info strong { color: var(--wood-bright); display: block; }
+    .sticky-btns { display: flex; gap: 8px; flex-wrap: wrap; }
+
+    /* MODALS & WIDGETS */
+    .live-toast {
+      display: none;
+      position: fixed; top: 16px; right: 16px; z-index: 80;
+      background: var(--surface); border: 1px solid var(--wood-bright);
+      border-radius: 12px; padding: 11px 14px; max-width: 320px; font-size: 0.84rem;
+      box-shadow: 0 10px 28px rgba(0,0,0,0.45);
+    }
+    .modal-backdrop {
+      display: none; position: fixed; inset: 0; z-index: 90;
+      background: rgba(0,0,0,0.72); align-items: center; justify-content: center; padding: 16px;
+    }
+    .modal-backdrop.open { display: flex; }
+    .modal-card {
+      background: var(--surface); border: 1px solid var(--wood); border-radius: 16px;
+      padding: 20px; max-width: 440px; width: 100%; display: flex; flex-direction: column; gap: 12px; text-align: center;
+    }
+    .modal-avatar { width: 92px; height: 92px; border-radius: 999px; object-fit: cover; margin: 0 auto; border: 2px solid var(--wood-bright); }
+    .wypalacz-widget {
+      position: fixed; right: 18px; bottom: 88px; z-index: 60;
+      display: none; flex-direction: column; align-items: flex-end; gap: 8px;
+    }
+    .wypalacz-widget.visible { display: flex; }
+    .wypalacz-bubble {
+      display: none; width: 290px; background: var(--surface);
+      border: 1px solid var(--wood-bright); border-radius: 14px; padding: 12px;
+      flex-direction: column; gap: 8px; box-shadow: 0 12px 30px rgba(0,0,0,0.5);
+    }
+    .wypalacz-bubble.open { display: flex; }
+    .wypalacz-hero-row { display: flex; gap: 10px; align-items: center; }
+    .wypalacz-avatar { width: 46px; height: 46px; border-radius: 10px; overflow: hidden; border: 1px solid var(--wood); flex-shrink: 0; }
+    .wypalacz-avatar img { width: 100%; height: 100%; object-fit: cover; }
+    .wypalacz-fab {
+      background: var(--wood); color: #1b1006; border: 1px solid var(--wood-bright);
+      border-radius: 999px; padding: 8px 14px; font-weight: 800; font-size: 0.84rem;
+      display: inline-flex; align-items: center; gap: 8px; cursor: pointer;
+    }
+    .wypalacz-fab-art { width: 24px; height: 24px; border-radius: 999px; overflow: hidden; }
+    .wypalacz-fab-art img { width: 100%; height: 100%; object-fit: cover; }
   </style>
 </head>
 <body>
-  <div class="toast-banner" id="liveToastBanner"></div>
+  <div class="live-toast" id="liveToastBanner"></div>
 
-  <!-- ŚMIESZNE POWIADOMIENIE RAZ NA ODŚWIEŻENIE -->
-  <div class="joke-modal-backdrop" id="jakubWelcomeJokeModal" role="dialog" aria-modal="true" aria-labelledby="jakubJokeTitle">
-    <div class="joke-modal-card">
-      <div class="joke-modal-photo">
-        <img id="welcomeJokeImg" src="JakubRadkowski.png" alt="Jakub Radkowski" />
-      </div>
-      <h3 id="jakubJokeTitle" style="color:var(--wood-bright); font-size:1.1rem;">😂 Świeża wrzutka po odświeżeniu</h3>
+  <div class="modal-backdrop" id="jakubWelcomeJokeModal" role="dialog" aria-modal="true">
+    <div class="modal-card">
+      <img id="welcomeJokeImg" class="modal-avatar" src="JakubRadkowski.png" alt="Jakub Radkowski" />
+      <h3 style="color:var(--wood-bright);">Wrzutka po odświeżeniu</h3>
       <p id="welcomeJokeText" style="font-size:0.95rem; color:#f3e8dc; line-height:1.5;"></p>
       <div style="display:flex; gap:8px; justify-content:center; flex-wrap:wrap; margin-top:4px;">
-        <button type="button" class="btn btn-wood" onclick="closeWelcomeJoke()">Hehe, lecimy dalej</button>
+        <button type="button" class="btn btn-wood" onclick="closeWelcomeJoke()">Hehe, wchodzę</button>
       </div>
     </div>
   </div>
 
-  <!-- WYPALACZ — SPINACZ Z REPOZYTORIUM -->
+  <!-- WYPALACZ — DORADCA W KREATORZE -->
   <div class="wypalacz-widget" id="wypalaczWidget">
     <div class="wypalacz-bubble" id="wypalaczBubble">
       <div style="display:flex; justify-content:space-between; align-items:center; gap:6px;">
-        <strong style="color:var(--wood-bright);">📎 Wypalacz</strong>
+        <strong style="color:var(--wood-bright);">Wypalacz • Doradca</strong>
         <button type="button" onclick="toggleWypalacz(false)" style="background:none; border:0; color:var(--muted); font-weight:800;">✕</button>
       </div>
       <div class="wypalacz-hero-row">
@@ -1109,13 +466,12 @@
           <img id="wypalaczAvatarImg" src="spinacz.png" alt="Wypalacz" />
         </div>
         <p id="wypalaczText" style="color:#efe4d7; line-height:1.4;">
-          Wygląda na to, że robisz prezent. Chcesz wrzucić tekst albo zdjęcie do kreatora?
+          Wgrywasz zdjęcie? Ustaw kontrast na 130–140%, wtedy wyjdzie najlepiej!
         </p>
       </div>
       <div style="display:flex; flex-wrap:wrap; gap:6px;">
-        <button type="button" class="btn btn-wood" style="padding:5px 10px; font-size:0.76rem;" onclick="openMainSection('customizer'); toggleWypalacz(false);">Kreator</button>
-        <button type="button" class="btn btn-ghost" style="padding:5px 10px; font-size:0.76rem;" onclick="openMainSection('koszyk'); toggleWypalacz(false);">Koszyk</button>
-        <button type="button" class="btn btn-ghost" style="padding:5px 10px; font-size:0.76rem;" onclick="nextWypalaczTip();">Inny tekst</button>
+        <button type="button" class="btn btn-wood" style="padding:5px 10px; font-size:0.76rem;" onclick="applyRecommendedContrast()">Ustaw 135%</button>
+        <button type="button" class="btn btn-ghost" style="padding:5px 10px; font-size:0.76rem;" onclick="nextWypalaczTip();">Kolejna rada</button>
       </div>
     </div>
     <button type="button" class="wypalacz-fab" onclick="toggleWypalacz()">
@@ -1148,8 +504,11 @@
       <nav class="top-nav-strip" aria-label="Nawigacja główna">
         <button type="button" class="top-nav-btn" onclick="openMainSection('oferta')">Oferta</button>
         <button type="button" class="top-nav-btn highlight" onclick="openMainSection('customizer')">Kreator graweru</button>
+        <button type="button" class="top-nav-btn" onclick="openMainSection('zestawy-bony')">Zestawy i bony</button>
+        <button type="button" class="top-nav-btn" onclick="openMainSection('b2b-jarmark')">Firmy i Jura</button>
         <button type="button" class="top-nav-btn" onclick="openWhereSection()">Gdzie nas znajdziesz?</button>
         <button type="button" class="top-nav-btn" onclick="openGallerySection()">Galeria</button>
+        <button type="button" class="top-nav-btn" onclick="openMainSection('faq-prl')">FAQ</button>
         <button type="button" class="top-nav-btn" onclick="openMainSection('komiks-jakuba')">Komiks Jakuba</button>
         <button type="button" class="top-nav-btn" onclick="openMainSection('ekipa-historia')">Ekipa i historia</button>
         <button type="button" class="top-nav-btn" onclick="openMainSection('konto-klienta')">Konto</button>
@@ -1163,11 +522,11 @@
     <div class="lead-time-banner">
       <div class="lead-time-item">
         <span>⏱️</span>
-        <div><strong>Czas realizacji:</strong> Nie podajemy — Prezes zabronił.</div>
+        <div><strong>Czas realizacji:</strong> Zwykle 3–5 dni roboczych (dokładny termin potwierdzamy mailem, bo Prezes pilnuje jakości).</div>
       </div>
       <div class="lead-time-item">
-        <span>📧</span>
-        <div><strong>Zamówienia:</strong> <strong>prlzawiercie@gmail.com</strong> • InPost, Kurier lub Zawiercie.</div>
+        <span>⚡</span>
+        <div><strong>Ekspres Zawiercie:</strong> Darmowy odbiór osobisty (Kromołów, Łazy, Poręba, Ogrodzieniec) + Karta „Zatwierdzono przez Prezesa”.</div>
       </div>
     </div>
 
@@ -1189,17 +548,17 @@
         <article class="spot-card">
           <span class="spot-tag">Wkrótce • Zawiercie</span>
           <h3>Jarmark i stoisko lokalne</h3>
-          <p style="font-size:0.83rem; color:var(--muted);">Termin i dokładne miejsce wrzucamy na bieżąco — tablice, skrzynki i próbki graweru na żywo.</p>
+          <p style="font-size:0.83rem; color:var(--muted);">Tajne hasło na stoisku: <strong>„Prezes kazał”</strong> — mały brelok z grawerem lub zniżka na miejscu.</p>
         </article>
         <article class="spot-card">
-          <span class="spot-tag">Odbiór • Kromołów</span>
-          <h3>Umówiony odbiór osobisty</h3>
-          <p style="font-size:0.83rem; color:var(--muted);">Po potwierdzeniu zamówienia na <strong>prlzawiercie@gmail.com</strong>.</p>
+          <span class="spot-tag">Ekspres • Kromołów</span>
+          <h3>Odbiór osobisty w okolicy</h3>
+          <p style="font-size:0.83rem; color:var(--muted);">Zawiercie, Łazy, Poręba i Ogrodzieniec — po potwierdzeniu na <strong>prlzawiercie@gmail.com</strong>.</p>
         </article>
         <article class="spot-card">
           <span class="spot-tag">Cała Polska</span>
           <h3>Paczkomaty InPost i Kurier</h3>
-          <p style="font-size:0.83rem; color:var(--muted);">Bezpieczna wysyłka drewnianych wyrobów w całej Polsce.</p>
+          <p style="font-size:0.83rem; color:var(--muted);">Bezpieczna wysyłka z kartą „Zatwierdzono przez Prezesa” i dyskretnym QR na odwrocie.</p>
         </article>
       </div>
 
@@ -1267,12 +626,55 @@
       </div>
     </section>
 
+    <!-- ZESTAWY TEMATYCZNE W 1 KLIK + BONY PODARUNKOWE -->
+    <section class="reg-section" id="zestawy-bony">
+      <div class="collapsible-panel-head">
+        <div>
+          <h2>Zestawy tematyczne i drewniane bony</h2>
+          <small style="color:var(--muted);">Gotowe pakiety w 1 klik albo bon z grawerowanym kodem do kreatora</small>
+        </div>
+        <span class="pay-tag">Last-minute</span>
+      </div>
+
+      <div class="bundles-grid">
+        <article class="bundle-card">
+          <span class="spot-tag">Zestaw w 1 klik</span>
+          <h3>Zestaw Dziadka</h3>
+          <p style="font-size:0.83rem; color:var(--muted);">Skrzynka na narzędzia/skarby + grawerowana tabliczka w cenie pakietu.</p>
+          <div class="listing-foot">
+            <span class="price">269 zł</span>
+            <button type="button" class="btn btn-wood" onclick="addBundleToCart('Zestaw Dziadka (skrzynka + tabliczka)', 269)">Dodaj zestaw</button>
+          </div>
+        </article>
+
+        <article class="bundle-card">
+          <span class="spot-tag">Zestaw w 1 klik</span>
+          <h3>Zestaw Ślubny</h3>
+          <p style="font-size:0.83rem; color:var(--muted);">Drewniana księga gości + pudełko na obrączki z dedykacją.</p>
+          <div class="listing-foot">
+            <span class="price">299 zł</span>
+            <button type="button" class="btn btn-wood" onclick="addBundleToCart('Zestaw Ślubny (księga + pudełko na obrączki)', 299)">Dodaj zestaw</button>
+          </div>
+        </article>
+
+        <article class="bundle-card">
+          <span class="spot-tag">Fizyczny z drewna</span>
+          <h3>Bon podarunkowy PRL</h3>
+          <p style="font-size:0.83rem; color:var(--muted);">Drewniany voucher z wygrawerowanym kodem do wykorzystania w kreatorze.</p>
+          <div class="listing-foot">
+            <span class="price">100 zł</span>
+            <button type="button" class="btn btn-wood" onclick="addBundleToCart('Bon podarunkowy PRL (kod do kreatora)', 100)">Dodaj bon</button>
+          </div>
+        </article>
+      </div>
+    </section>
+
     <!-- KREATOR GRAWERU -->
     <section class="studio-box" id="customizer">
       <div class="collapsible-panel-head">
         <div>
           <h2>Kreator graweru i wypalania zdjęć</h2>
-          <small style="color:var(--muted);">Przeciągnij tekst lub zdjęcie na podglądzie albo dopasuj ustawienia poniżej</small>
+          <small style="color:var(--muted);">Wybierz bazę, materiał tła, okazję albo zdaj się na ekipę PRL</small>
         </div>
         <span class="pay-tag">Podgląd PNG</span>
       </div>
@@ -1280,8 +682,9 @@
       <div class="studio-layout">
         <div class="canvas-stage">
           <canvas id="engraverCanvas" width="720" height="480"></canvas>
+          <div class="photo-warn-box" id="photoResolutionWarning"></div>
           <div style="display:flex; flex-wrap:wrap; gap:8px; width:100%; justify-content:space-between; align-items:center;">
-            <small style="color:var(--muted);">Warstwa: <strong id="activeLayerLabel" style="color:var(--wood-bright);">Tekst</strong></small>
+            <small style="color:var(--muted);">Warstwa: <strong id="activeLayerLabel" style="color:var(--wood-bright);">Tekst</strong> • Materiał: <strong id="activeWoodLabel" style="color:var(--wood-bright);">Jasna brzoza</strong></small>
             <div style="display:flex; gap:6px; flex-wrap:wrap;">
               <button type="button" class="btn btn-ghost" style="padding:6px 10px; font-size:0.78rem;" onclick="resetLayerTransforms()">Reset pozycji</button>
               <button type="button" class="btn btn-wood" style="padding:6px 12px; font-size:0.78rem;" onclick="downloadEngraverPreview()">Pobierz projekt PNG</button>
@@ -1291,23 +694,44 @@
 
         <div style="display:flex; flex-direction:column; gap:10px;">
           <div class="field">
-            <label>1. Baza produktu</label>
+            <label>1. Baza produktu (wymiar i cena)</label>
             <div class="preset-row" id="shapeButtons">
-              <button type="button" class="preset-btn active" data-shape="tablica" onclick="setShape('tablica', this)">Tablica</button>
-              <button type="button" class="preset-btn" data-shape="skrzynka" onclick="setShape('skrzynka', this)">Skrzynka</button>
-              <button type="button" class="preset-btn" data-shape="statuetka" onclick="setShape('statuetka', this)">Statuetka</button>
-              <button type="button" class="preset-btn" data-shape="bombka" onclick="setShape('bombka', this)">Bombka</button>
-              <button type="button" class="preset-btn" data-shape="ksiazka" onclick="setShape('ksiazka', this)">Książka</button>
+              <button type="button" class="preset-btn active" data-shape="tablica" data-price="129" onclick="setShape('tablica', this)">Tablica (30×20 cm) – 129 zł</button>
+              <button type="button" class="preset-btn" data-shape="skrzynka" data-price="189" onclick="setShape('skrzynka', this)">Skrzynka (35×25 cm) – 189 zł</button>
+              <button type="button" class="preset-btn" data-shape="statuetka" data-price="149" onclick="setShape('statuetka', this)">Statuetka (22×14 cm) – 149 zł</button>
+              <button type="button" class="preset-btn" data-shape="bombka" data-price="69" onclick="setShape('bombka', this)">Bombka (9 cm) – 69 zł</button>
+              <button type="button" class="preset-btn" data-shape="ksiazka" data-price="199" onclick="setShape('ksiazka', this)">Książka (28×20 cm) – 199 zł</button>
             </div>
           </div>
 
           <div class="field">
-            <label for="engraverTextArea">2. Tekst lub dedykacja</label>
+            <label>2. Symulacja materiału na żywo</label>
+            <div class="preset-row" id="woodMaterialButtons">
+              <button type="button" class="preset-btn active" data-wood="birch" onclick="setWoodMaterial('birch', this)">Jasna brzoza</button>
+              <button type="button" class="preset-btn" data-wood="oak" onclick="setWoodMaterial('oak', this)">Ciemny dąb</button>
+              <button type="button" class="preset-btn" data-wood="slice" onclick="setWoodMaterial('slice', this)">Plaster z korą</button>
+            </div>
+          </div>
+
+          <div class="field">
+            <label>3. Gotowe szablony życzeń (do edycji)</label>
+            <div class="preset-row">
+              <button type="button" class="preset-btn" onclick="applyOccasionTemplate('wedding')">Ślub</button>
+              <button type="button" class="preset-btn" onclick="applyOccasionTemplate('birthday')">Urodziny</button>
+              <button type="button" class="preset-btn" onclick="applyOccasionTemplate('anniversary')">Rocznica</button>
+              <button type="button" class="preset-btn" onclick="applyOccasionTemplate('grandparents')">Dzień Babci/Dziadka</button>
+              <button type="button" class="preset-btn" onclick="applyOccasionTemplate('thanks')">Podziękowania</button>
+              <button type="button" class="preset-btn" onclick="applyOccasionTemplate('jura')">Jura / Zawiercie</button>
+            </div>
+          </div>
+
+          <div class="field">
+            <label for="engraverTextArea">4. Tekst lub dedykacja</label>
             <textarea id="engraverTextArea" maxlength="600" oninput="drawEngraver();">Kochanemu Dziadkowi z okazji urodzin — dużo zdrowia, spokoju i zawsze pełnego warsztatu. Ekipa PRL Zawiercie 2026.</textarea>
           </div>
 
           <div class="field">
-            <label for="engraverPhotoInput">3. Zdjęcie do wypalenia</label>
+            <label for="engraverPhotoInput">5. Zdjęcie do wypalenia</label>
             <input type="file" id="engraverPhotoInput" accept="image/*" onchange="handleEngraverPhoto(event)" />
           </div>
 
@@ -1357,9 +781,104 @@
 
           <div style="display:flex; gap:8px; flex-wrap:wrap;">
             <button type="button" class="btn btn-ghost" onclick="clearEngraverPhoto()">Usuń zdjęcie</button>
-            <button type="button" class="btn btn-wood" style="flex:1;" onclick="addCurrentDesignToCart()">Dodaj ten projekt do koszyka</button>
+            <button type="button" class="btn btn-ghost" onclick="letTeamDesignIt()">Nie mam pomysłu — zaprojektujcie za mnie</button>
+            <button type="button" class="btn btn-wood" style="flex:1;" onclick="addCurrentDesignToCart()">Dodaj projekt do koszyka (<span id="customizerPriceLabel">129 zł</span>)</button>
           </div>
         </div>
+      </div>
+
+      <!-- ZOBACZ, JAK TO WYGLĄDA NA ŻYWO -->
+      <div style="margin-top:6px;">
+        <h3 style="font-size:0.98rem; color:var(--wood-bright); margin-bottom:8px;">Zobacz, jak to wygląda na żywo</h3>
+        <div class="live-samples-grid">
+          <article class="sample-card">
+            <img id="sampleImg1" src="Tablica.png" alt="Zbliżenie na fakturę drewna i grawer" loading="lazy" />
+            <div class="sample-body">
+              <strong style="font-size:0.86rem;">Faktura i głębia graweru</strong>
+              <span style="font-size:0.78rem; color:var(--muted);">Wyraźny kontrast na naturalnym słoju drewna.</span>
+            </div>
+          </article>
+          <article class="sample-card">
+            <img id="sampleImg2" src="Skrzynka.png" alt="Skrzynka z dedykacją" loading="lazy" />
+            <div class="sample-body">
+              <strong style="font-size:0.86rem;">Pamiątki i prezenty</strong>
+              <span style="font-size:0.78rem; color:var(--muted);">Dedykacja dopasowana do okazji bez rozmycia.</span>
+            </div>
+          </article>
+          <article class="sample-card">
+            <img id="sampleImg3" src="Bombka.png" alt="Wypalanie detali na drewnie" loading="lazy" />
+            <div class="sample-body">
+              <strong style="font-size:0.86rem;">Karta „Zatwierdzono przez Prezesa”</strong>
+              <span style="font-size:0.78rem; color:var(--muted);">Dołączana do paczki po kontroli jakości ekipy.</span>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- WSPÓŁPRACA B2B + SOCIAL MEDIA / TESTY JAKUBA -->
+    <section class="reg-section" id="b2b-jarmark">
+      <div class="collapsible-panel-head">
+        <div>
+          <h2>Dla firm, agroturystyki i Testy Jakuba</h2>
+          <small style="color:var(--muted);">Zawiercie, Jura Krakowsko-Częstochowska oraz kulisy wypalania</small>
+        </div>
+        <span class="pay-tag">B2B • TikTok / Reels</span>
+      </div>
+
+      <div class="spot-grid">
+        <article class="spot-card">
+          <span class="spot-tag">B2B • Jura i Zawiercie</span>
+          <h3>Pensjonaty, restauracje i wesela</h3>
+          <p style="font-size:0.83rem; color:var(--muted);">Breloki do pokoi, drewniane menu, podziękowania dla gości oraz dyskretny QR na odwrocie wyrobów.</p>
+          <a href="mailto:prlzawiercie@gmail.com?subject=Zapytanie%20B2B%20PRL%20Zawiercie" class="btn btn-ghost" style="margin-top:6px;">Zapytaj o wycenę B2B</a>
+        </article>
+
+        <article class="spot-card">
+          <span class="spot-tag">ASMR & Reels</span>
+          <h3>Wypalanie przed i po olejowaniu</h3>
+          <p style="font-size:0.83rem; color:var(--muted);">Krótkie rolki na TikToku/Instagramie: surowa deska, praca lasera i efekt końcowy po przetarciu olejem.</p>
+          <div style="display:flex; gap:6px; flex-wrap:wrap; margin-top:6px;">
+            <a href="https://www.tiktok.com/" target="_blank" rel="noopener" class="btn btn-ghost" style="padding:6px 10px; font-size:0.78rem;">TikTok</a>
+            <a href="https://www.instagram.com/" target="_blank" rel="noopener" class="btn btn-ghost" style="padding:6px 10px; font-size:0.78rem;">Instagram</a>
+          </div>
+        </article>
+
+        <article class="spot-card">
+          <span class="spot-tag">Seria wideo</span>
+          <h3>Testy Jakuba</h3>
+          <p style="font-size:0.83rem; color:var(--muted);">„Czy da się wypalić zdjęcie na desce z marketu?” i „Ile wytrzyma grawer po zalaniu wodą?” — pełna szczerość na warsztacie.</p>
+          <button type="button" class="btn btn-wood" style="margin-top:6px;" onclick="openGallerySection()">Zobacz w galerii</button>
+        </article>
+      </div>
+    </section>
+
+    <!-- FAQ Z PRZYMRUŻENIEM OKA -->
+    <section class="reg-section" id="faq-prl">
+      <div class="collapsible-panel-head">
+        <div>
+          <h2>Najczęstsze pytania (FAQ)</h2>
+          <small style="color:var(--muted);">Bez korpo-mowy — konkretnie przed złożeniem zamówienia</small>
+        </div>
+      </div>
+
+      <div class="faq-grid">
+        <article class="faq-card">
+          <strong style="color:var(--wood-bright);">Czy zobaczę projekt przed wypaleniem?</strong>
+          <p style="font-size:0.84rem; color:var(--muted);">Tak — jeśli masz wątpliwości, podeślemy wizualizację przed odpaleniem lasera.</p>
+        </article>
+        <article class="faq-card">
+          <strong style="color:var(--wood-bright);">Jakie zdjęcie najlepiej nadaje się do wypalenia?</strong>
+          <p style="font-size:0.84rem; color:var(--muted);">Wyraźne, jasne, najlepiej z dobrze widocznymi twarzami. Ciemne fotki z imprezy o 3 w nocy lepiej zostawić w telefonie.</p>
+        </article>
+        <article class="faq-card">
+          <strong style="color:var(--wood-bright);">Czy mogę zamówić coś spoza katalogu?</strong>
+          <p style="font-size:0.84rem; color:var(--muted);">Napisz na maila — Jakub Leks znajdzie odpowiedni kawałek drewna, a Jakub Radkowski ustawi laser.</p>
+        </article>
+        <article class="faq-card">
+          <strong style="color:var(--wood-bright);">Co z odbiorem na ostatnią chwilę?</strong>
+          <p style="font-size:0.84rem; color:var(--muted);">W Zawierciu i okolicach (Kromołów, Łazy, Poręba, Ogrodzieniec) dajemy znać od razu, co da się zrobić ekspresowo.</p>
+        </article>
       </div>
     </section>
 
@@ -1422,7 +941,7 @@
             <img id="comicJakubImg" src="JakubRadkowski.png" alt="Jakub Radkowski" />
           </div>
           <div class="comic-panel" id="comicPanel">
-            <div class="comic-bubble" id="comicBubble">„Prezes mówi: nie podajemy czasu realizacji. A ja mówię: laser i tak wypali, jak się nagrzeje!”</div>
+            <div class="comic-bubble" id="comicBubble">„Prezes mówi: pilnujemy jakości co do milimetra. A ja mówię: laser i tak wypali, jak się nagrzeje!”</div>
             <div id="comicCaption" style="font-size:0.88rem; color:#3b291d;">
               <strong>Kadr:</strong> Jakub Radkowski w Zawierciu odpala grawerkę, a na ekranie wpada kolejne zamówienie.
             </div>
@@ -1441,29 +960,29 @@
       </div>
 
       <div class="team-grid">
-        <article class="team-card mateusz">
+        <article class="team-card">
           <div class="team-photo-wrap">
             <img id="teamImgMateusz" src="mateusz.jpg" alt="Mateusz Piechowicz" />
           </div>
           <div class="team-body">
             <span class="team-role">Prezes • Wspólnik</span>
             <h3>Mateusz Piechowicz</h3>
-            <p style="font-size:0.84rem; color:var(--muted);">Pilnuje jakości, decyzji i tego, żeby każda sztuka trzymała poziom. Czas realizacji zostaje tajemnicą — bo Prezes tak kazał.</p>
+            <p style="font-size:0.84rem; color:var(--muted);">Pilnuje jakości, decyzji i tego, żeby każda sztuka trzymała poziom przed podpisaniem karty kontroli.</p>
           </div>
         </article>
 
-        <article class="team-card radkowski">
+        <article class="team-card">
           <div class="team-photo-wrap">
             <img id="teamImgRadkowski" src="JakubRadkowski.png" alt="Jakub Radkowski" />
           </div>
           <div class="team-body">
             <span class="team-role">Wspólnik • Laser i projekty</span>
             <h3>Jakub Radkowski</h3>
-            <p style="font-size:0.84rem; color:var(--muted);">Testy wypalania, detale i poczucie humoru na warsztacie. Jak coś ma być ostre jak brzytwa, to najpierw przechodzi przez jego testy.</p>
+            <p style="font-size:0.84rem; color:var(--muted);">Testy wypalania, detale i poczucie humoru na warsztacie. Jak coś ma być ostre, najpierw przechodzi przez jego próby.</p>
           </div>
         </article>
 
-        <article class="team-card leks">
+        <article class="team-card">
           <div class="team-photo-wrap">
             <img id="teamImgLeks" src="JakubLeks.png" alt="Jakub Leks" />
           </div>
@@ -1477,16 +996,12 @@
 
       <div class="history-timeline">
         <div class="history-item">
-          <strong style="color:var(--wood-bright);">1. Start w Zawierciu</strong>
-          <p style="font-size:0.85rem; color:#e6d6c5;">Mateusz Piechowicz, Jakub Radkowski i Jakub Leks założyli pracownię, żeby zamieniać lokalne pomysły w dopracowane wyroby z drewna.</p>
+          <strong style="color:var(--wood-bright);">Karta Gwarancyjna „Zatwierdzono przez Prezesa”</strong>
+          <p style="font-size:0.85rem; color:#e6d6c5;">Do każdej paczki dorzucamy zawieszkę/kartę z pieczątką kontroli jakości od Mateusza, Jakuba i Jakuba.</p>
         </div>
         <div class="history-item">
-          <strong style="color:var(--wood-bright);">2. Pierwsze tablice, skrzynki i statuetki</strong>
-          <p style="font-size:0.85rem; color:#e6d6c5;">Od prostych prób na sklejce po wypalanie zdjęć, bombek i dedykacji z myślą o konkretnych osobach.</p>
-        </div>
-        <div class="history-item">
-          <strong style="color:var(--wood-bright);">3. Kreator i zamówienia online</strong>
-          <p style="font-size:0.85rem; color:#e6d6c5;">Możesz samodzielnie ułożyć projekt, pobrać PNG, dodać do koszyka i złożyć zamówienie bez zakładania konta.</p>
+          <strong style="color:var(--wood-bright);">Seria Jura i Zawiercie</strong>
+          <p style="font-size:0.85rem; color:#e6d6c5;">Motywy skałek, zamków i lokalnych pozdrowień z Jury Krakowsko-Częstochowskiej.</p>
         </div>
       </div>
     </section>
@@ -1502,9 +1017,9 @@
       </div>
 
       <div class="brain-notice">
-        <span class="brain-icon" aria-hidden="true">🧠</span>
+        <span style="font-size:1.4rem; line-height:1;">🧠</span>
         <div>
-          <strong>Wskazówka:</strong> Możesz kupić jako gość bez rejestracji. Konto przydaje się, jeśli chcesz mieć pod ręką zapisany Paczkomat, swój koszyk na koncie i listę wcześniejszych zamówień.
+          <strong>Wskazówka:</strong> Możesz kupić jako gość bez rejestracji. Konto przydaje się, jeśli chcesz mieć zapisany Paczkomat i wcześniejsze zamówienia.
         </div>
       </div>
 
@@ -1557,7 +1072,7 @@
       </div>
     </section>
 
-    <!-- KOSZYK I ZAMÓWIENIE (DZIAŁA DLA GOŚCIA I ZALOGOWANEGO) -->
+    <!-- KOSZYK I ZAMÓWIENIE -->
     <section class="studio-box" id="koszyk">
       <div class="collapsible-panel-head">
         <div>
@@ -1573,13 +1088,20 @@
 
       <div id="cartItemsList" style="display:flex; flex-direction:column; gap:8px;"></div>
 
+      <div class="payment-row" style="background:#14100d; border-color:var(--wood);">
+        <label style="display:flex; align-items:center; gap:10px; font-size:0.88rem; cursor:pointer;">
+          <input type="checkbox" id="giftWrapCheckbox" onchange="renderCartAndTotals();" />
+          <span><strong>Zapakuj na prezent (+15 zł)</strong> — pudełko z wełną drzewną, jutowym sznurkiem i zawieszką PRL</span>
+        </label>
+      </div>
+
       <div class="controls-grid">
         <div class="field">
           <label for="orderShippingSelect">Dostawa</label>
           <select id="orderShippingSelect" onchange="renderCartAndTotals();">
             <option value="Paczkomat InPost (17 zł)" data-ship="17">Paczkomat InPost (17 zł)</option>
             <option value="Kurier (20 zł)" data-ship="20">Kurier (20 zł)</option>
-            <option value="Odbiór osobisty Zawiercie (0 zł)" data-ship="0">Odbiór osobisty Zawiercie (0 zł)</option>
+            <option value="Ekspres Zawiercie — odbiór osobisty (0 zł)" data-ship="0">Ekspres Zawiercie — odbiór osobisty (0 zł)</option>
           </select>
         </div>
         <div class="field">
@@ -1591,7 +1113,7 @@
           <input type="text" id="clientPhone" placeholder="Np. 500 600 700" />
         </div>
         <div class="field">
-          <label for="clientEmail">Twój e-mail (do potwierdzenia)</label>
+          <label for="clientEmail">Twój e-mail (do potwierdzenia i płatności)</label>
           <input type="email" id="clientEmail" placeholder="Np. jan.kowalski@email.pl" />
         </div>
         <div class="field">
@@ -1607,7 +1129,7 @@
       <div class="meta-box" style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:10px;">
         <div>
           <strong>Projekt PNG do zamówienia</strong>
-          <span id="designAttachmentStatus" style="color:var(--muted);">Możesz dołączyć wygenerowany PNG z kreatora albo pobrać go na dysk.</span>
+          <span id="designAttachmentStatus" style="color:var(--muted);">Możesz pobrać projekt PNG albo dołączyć własny plik.</span>
         </div>
         <div style="display:flex; gap:8px; flex-wrap:wrap;">
           <button type="button" class="btn btn-ghost" style="padding:6px 11px; font-size:0.78rem;" onclick="downloadEngraverPreview()">Pobierz PNG</button>
@@ -1620,19 +1142,11 @@
 
       <div class="payment-box">
         <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px;">
-          <strong style="color:var(--wood-bright); font-size:0.95rem;">Dane do płatności</strong>
-          <span class="pay-tag">Przelew / BLIK / Odbiór</span>
+          <strong style="color:var(--wood-bright); font-size:0.95rem;">Płatność</strong>
+          <span class="pay-tag">Po akceptacji projektu</span>
         </div>
         <div class="payment-row">
-          <div><strong>Nr konta:</strong> <code style="color:var(--wood-bright);">00 0000 0000 0000 0000 0000 0000</code></div>
-          <button type="button" class="btn-copy" onclick="copyTextValue('00000000000000000000000000', this)">Kopiuj</button>
-        </div>
-        <div class="payment-row">
-          <div><strong>BLIK na telefon:</strong> <code style="color:var(--wood-bright);">000 000 000</code></div>
-          <button type="button" class="btn-copy" onclick="copyTextValue('000000000', this)">Kopiuj</button>
-        </div>
-        <div class="payment-row">
-          <div><strong>Tytuł przelewu:</strong> <span id="transferTitleText">Zamówienie PRL — uzupełnij imię i nazwisko</span></div>
+          <div>Dane do przelewu lub BLIK wyślemy mailem po akceptacji Twojego projektu z kreatora.</div>
         </div>
       </div>
 
@@ -1646,14 +1160,6 @@
       <button type="button" class="btn primary-checkout-btn" onclick="submitCartOrder()">
         Wyślij zamówienie na prlzawiercie@gmail.com (<span id="cartTotalBtn">0 zł</span>)
       </button>
-
-      <form id="nativeMultipartForm" action="https://formsubmit.co/prlzawiercie@gmail.com" method="POST" enctype="multipart/form-data" target="_blank" style="display:none;">
-        <input type="hidden" name="_subject" id="nfSubject" />
-        <input type="hidden" name="_template" value="table" />
-        <input type="hidden" name="_captcha" value="false" />
-        <input type="hidden" name="Zamowienie" id="nfBody" />
-        <input type="file" name="projekt_png" id="nfFile" />
-      </form>
     </section>
 
     <!-- WOOD STRIKE -->
@@ -1691,40 +1197,32 @@
       </div>
     </section>
 
-    <!-- PANEL WSPÓLNIKÓW -->
-    <section class="reg-section" id="panel-wspolnikow" style="border-color:var(--wood-bright);">
+    <!-- UKRYTY PANEL WSPÓLNIKÓW (OTWIERANY SKRÓTEM ALT + SHIFT + P) -->
+    <section class="reg-section" id="panel-wspolnikow" style="display:none; border-color:var(--wood-bright);">
       <div class="collapsible-panel-head">
         <div style="display:flex; align-items:center; gap:8px; flex-wrap:wrap;">
           <h2>Panel Wspólników PRL</h2>
-          <span class="pay-tag">Zamówienia • Jitsi • Czat</span>
-          <span id="partnerNavUnreadBadge" class="partner-unread-badge" style="display:none;">0</span>
+          <span class="pay-tag">Skrót: Alt+Shift+P</span>
         </div>
-        <button type="button" class="btn btn-ghost" style="padding:5px 11px; font-size:0.78rem;" onclick="toggleExtraSection('panel-wspolnikow', false)">Zwiń</button>
+        <button type="button" class="btn btn-ghost" style="padding:5px 11px; font-size:0.78rem;" onclick="toggleExtraSection('panel-wspolnikow', false)">Ukryj</button>
       </div>
 
       <div id="partnerLoginGate" style="background:var(--surface-2); border:1px solid var(--line); border-radius:12px; padding:16px; display:flex; flex-direction:column; gap:10px;">
-        <p style="font-size:0.86rem; color:#eadcc9;">
-          Strefa wyłącznie dla wspólników PRL. Wpisz kod dostępu.
-        </p>
         <div style="display:flex; flex-wrap:wrap; gap:8px;">
           <input type="password" id="partnerPinInput" placeholder="Kod wspólników..." onkeydown="if(event.key==='Enter'){event.preventDefault();unlockPartnerPanel();}" style="flex:1; min-width:190px; background:#120e0b; color:var(--ink); border:1px solid var(--wood); border-radius:10px; padding:10px 12px;" />
           <button type="button" class="btn btn-wood" onclick="unlockPartnerPanel()">Zaloguj się</button>
         </div>
-        <div id="partnerPinError" class="reg-status error" style="display:none;">Nieprawidłowy kod wspólników.</div>
+        <div id="partnerPinError" class="reg-status error" style="display:none;">Nieprawidłowy kod.</div>
       </div>
 
       <div id="partnerPanelContent" style="display:none; flex-direction:column; gap:12px;">
-        <div style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:8px; background:rgba(46, 139, 87, 0.16); border:1px solid var(--ok); border-radius:10px; padding:9px 12px; font-size:0.84rem; color:#d7f7e4;">
-          <span>Zalogowano do <strong>Panelu Wspólników PRL</strong>.</span>
+        <div style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:8px;">
           <div style="display:flex; gap:6px; flex-wrap:wrap;">
             <button type="button" class="chip active" id="partnerTabOrdersBtn" onclick="switchPartnerTab('orders')">Zamówienia</button>
             <button type="button" class="chip" id="partnerTabVideoBtn" onclick="switchPartnerTab('video')">Jitsi</button>
-            <button type="button" class="chip" id="partnerTabChatBtn" onclick="switchPartnerTab('chat')">
-              Czat <span id="partnerChatUnreadBadge" class="partner-unread-badge" style="display:none;">0</span>
-            </button>
-            <button type="button" class="btn btn-ghost" style="padding:4px 10px; font-size:0.78rem;" onclick="enableBrowserNotifications()">Powiadomienia</button>
-            <button type="button" class="btn btn-ghost" style="padding:4px 10px; font-size:0.78rem;" onclick="lockPartnerPanel()">Wyloguj</button>
+            <button type="button" class="chip" id="partnerTabChatBtn" onclick="switchPartnerTab('chat')">Czat</button>
           </div>
+          <button type="button" class="btn btn-ghost" style="padding:4px 10px; font-size:0.78rem;" onclick="lockPartnerPanel()">Wyloguj</button>
         </div>
 
         <div id="partnerTabOrders" style="display:flex; flex-direction:column; gap:8px;">
@@ -1732,46 +1230,18 @@
         </div>
 
         <div id="partnerTabVideo" style="display:none; flex-direction:column; gap:10px;">
-          <div class="meta-box">
-            <strong>Wideorozmowa firmowa Jitsi</strong>
-            Pokój dla wspólników — w razie potrzeby ustaw hasło w ustawieniach pokoju.
-          </div>
-          <div style="display:flex; gap:8px; flex-wrap:wrap;">
-            <button type="button" class="btn btn-wood" onclick="loadJitsiMeeting()">Uruchom rozmowę</button>
-          </div>
+          <button type="button" class="btn btn-wood" onclick="loadJitsiMeeting()">Uruchom rozmowę</button>
           <iframe
             id="jitsiMeetingFrame"
             allow="camera; microphone; fullscreen; display-capture; autoplay"
-            style="width:100%; height:460px; border:1px solid var(--line); border-radius:12px; background:#0d0a08; display:none;"></iframe>
+            style="width:100%; height:440px; border:1px solid var(--line); border-radius:12px; background:#0d0a08; display:none;"></iframe>
         </div>
 
         <div id="partnerTabChat" style="display:none; flex-direction:column; gap:10px;">
-          <div style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:8px; background:var(--surface-2); border:1px solid var(--line); border-radius:10px; padding:10px 12px;">
-            <label style="font-size:0.82rem; color:var(--wood-bright); font-weight:700; display:flex; align-items:center; gap:6px;">
-              Konto:
-              <select id="partnerCurrentUser" onchange="onPartnerUserChange()" style="background:#120e0b; color:var(--ink); border:1px solid var(--wood); border-radius:8px; padding:5px 9px;">
-                <option value="Jakub Radkowski">Jakub Radkowski</option>
-                <option value="Jakub Leks">Jakub Leks</option>
-                <option value="Mateusz Piechowicz">Mateusz Piechowicz</option>
-              </select>
-            </label>
-            <button type="button" class="btn btn-ghost" style="padding:5px 10px; font-size:0.78rem;" onclick="markAllPartnerMessagesRead()">Oznacz jako przeczytane</button>
-          </div>
-
           <div class="partner-chat-shell">
-            <div style="display:flex; flex-wrap:wrap; gap:6px; align-items:center; justify-content:space-between;">
-              <div style="display:flex; gap:6px; flex-wrap:wrap;">
-                <button type="button" class="preset-btn active" data-chat-filter="all" onclick="setPartnerChatFilter('all', this)">Wszystkie</button>
-                <button type="button" class="preset-btn" data-chat-filter="unread" onclick="setPartnerChatFilter('unread', this)">Nieprzeczytane</button>
-              </div>
-              <small id="partnerChatSummary" style="color:var(--muted); font-size:0.76rem;"></small>
-            </div>
-
             <div class="partner-chat-messages" id="partnerChatMessages"></div>
-
-            <div style="display:flex; flex-wrap:wrap; gap:8px; border-top:1px solid var(--line); padding-top:10px;">
-              <select id="partnerChatRecipient" style="background:#120e0b; color:var(--ink); border:1px solid var(--line); border-radius:8px; padding:6px 10px;">
-                <option value="Wszyscy">Wszyscy</option>
+            <div style="display:flex; flex-wrap:wrap; gap:8px;">
+              <select id="partnerCurrentUser" style="background:#120e0b; color:var(--ink); border:1px solid var(--line); border-radius:8px; padding:6px 10px;">
                 <option value="Jakub Radkowski">Jakub Radkowski</option>
                 <option value="Jakub Leks">Jakub Leks</option>
                 <option value="Mateusz Piechowicz">Mateusz Piechowicz</option>
@@ -1792,9 +1262,8 @@
       </div>
       <div style="font-size:0.86rem; color:#e6d6c5; display:grid; gap:8px;">
         <p><strong>1.</strong> Pracownia Rękodzieła Lokalnego (Zawiercie) realizuje wyroby z drewna z grawerem laserowym i wypalaniem zdjęć na zamówienie.</p>
-        <p><strong>2.</strong> Czas realizacji ustalany jest indywidualnie po potwierdzeniu zamówienia na <strong>prlzawiercie@gmail.com</strong>.</p>
+        <p><strong>2.</strong> Orientacyjny czas realizacji to 3–5 dni roboczych; dokładny termin potwierdzamy mailem na <strong>prlzawiercie@gmail.com</strong>.</p>
         <p><strong>3.</strong> Zgodnie z art. 38 pkt 3 ustawy o prawach konsumenta produkty personalizowane nie podlegają zwrotowi bez podania przyczyny.</p>
-        <p><strong>4.</strong> Dane podane w formularzu służą wyłącznie do kontaktu i realizacji zamówienia.</p>
       </div>
     </section>
 
@@ -1805,13 +1274,10 @@
       </div>
       <div style="font-size:0.86rem; color:#e6d6c5; display:grid; gap:8px;">
         <p>Jeśli przesyłka dotarła uszkodzona lub grawer odbiega od projektu, napisz na <strong>prlzawiercie@gmail.com</strong> i dołącz zdjęcie.</p>
-        <div>
-          <a href="mailto:prlzawiercie@gmail.com?subject=Reklamacja%20zam%C3%B3wienia%20PRL" class="btn btn-mail">Zgłoś reklamację</a>
-        </div>
+        <div><a href="mailto:prlzawiercie@gmail.com?subject=Reklamacja%20zam%C3%B3wienia%20PRL" class="btn btn-mail">Zgłoś reklamację</a></div>
       </div>
     </section>
 
-    <!-- STOPKA -->
     <footer class="legal-footer">
       <div class="footer-links">
         <button type="button" class="footer-link-btn" onclick="toggleExtraSection('regulamin', true)">Regulamin</button>
@@ -1820,69 +1286,112 @@
         <button type="button" class="footer-link-btn" onclick="openMainSection('konto-klienta')">Konto</button>
         <button type="button" class="footer-link-btn" onclick="openMainSection('aplikacja')">Aplikacja</button>
       </div>
-      <div class="view-counter-pill">
-        Wyświetlenia strony: <span id="pageViewCounter">1</span>
-      </div>
-      <div style="font-size:0.78rem; color:var(--muted);">
-        © 2026 PRL — Pracownia Rękodzieła Lokalnego • Zawiercie • prlzawiercie@gmail.com
-      </div>
+      <div class="view-counter-pill">Wypalonych projektów w Zawierciu: 150+ • Sesja: <span id="pageViewCounter">1</span></div>
+      <div style="font-size:0.78rem; color:var(--muted);">© 2026 PRL — Pracownia Rękodzieła Lokalnego • Zawiercie • prlzawiercie@gmail.com</div>
     </footer>
   </div>
 
   <div class="sticky-bar">
     <div class="sticky-info">
-      Czas realizacji: Nie podajemy — Prezes zabronił
+      Czas realizacji: zwykle 3–5 dni roboczych
       <strong>prlzawiercie@gmail.com</strong>
     </div>
     <div class="sticky-btns">
+      <a class="btn btn-social" href="https://wa.me/48000000000?text=Cze%C5%9B%C4%87%20PRL%2C%20pytanie%20o%20grawer" target="_blank" rel="noopener">WhatsApp</a>
+      <a class="btn btn-mail" href="https://m.me/" target="_blank" rel="noopener">Messenger</a>
       <button type="button" class="btn btn-wood" onclick="openMainSection('koszyk')">Koszyk (<span id="stickyCartCount">0</span>)</button>
-      <a class="btn btn-mail" href="mailto:prlzawiercie@gmail.com">E-mail</a>
     </div>
   </div>
 
   <script>
     const EMAIL = "prlzawiercie@gmail.com";
     const ACC_KEY = "prl_client_account_v1";
-    const teamBus = ("BroadcastChannel" in window) ? new BroadcastChannel("prl_team_alerts_v1") : null;
     let customOrderFile = null;
+    let teamAutoDesignRequested = false;
 
     function safeReadJSON(key, fallback) {
-      try {
-        const raw = localStorage.getItem(key);
-        if (!raw) return fallback;
-        const parsed = JSON.parse(raw);
-        return parsed ?? fallback;
-      } catch (_) {
-        return fallback;
-      }
+      try { const raw = localStorage.getItem(key); return raw ? (JSON.parse(raw) ?? fallback) : fallback; } catch (_) { return fallback; }
     }
-
     function safeWriteJSON(key, value) {
       try { localStorage.setItem(key, JSON.stringify(value)); } catch (_) {}
     }
-
     function getLoggedInAccount() {
       const acc = safeReadJSON(ACC_KEY, null);
-      if (acc && String(acc.email || "").trim()) return acc;
-      return null;
+      return acc && String(acc.email || "").trim() ? acc : null;
     }
-
     function cartStorageKeyForAccount(acc) {
-      if (!acc || !acc.email) return "prl_cart_v1_guest";
-      return "prl_cart_v1_" + String(acc.email).trim().toLowerCase();
+      return (!acc || !acc.email) ? "prl_cart_v1_guest" : "prl_cart_v1_" + String(acc.email).trim().toLowerCase();
     }
-
     function showToast(title, body) {
       const toast = document.getElementById("liveToastBanner");
       if (!toast) return;
       toast.innerHTML = `<strong style="color:var(--wood-bright);">${title}</strong><div style="margin-top:3px;color:var(--muted);">${body}</div>`;
       toast.style.display = "block";
       clearTimeout(window.__toastTimer);
-      window.__toastTimer = setTimeout(() => { toast.style.display = "none"; }, 5000);
+      window.__toastTimer = setTimeout(() => { toast.style.display = "none"; }, 4500);
     }
 
-    // GDZIE NAS ZNAJDZIESZ?
-    window.switchWhereTab = function (tab) {
+    window.addEventListener("keydown", e => {
+      if (e.altKey && e.shiftKey && e.key.toLowerCase() === "p") {
+        e.preventDefault();
+        toggleExtraSection("panel-wspolnikow", true);
+      }
+    });
+
+    (function initWypalaczVisibility() {
+      const customizer = document.getElementById("customizer");
+      const widget = document.getElementById("wypalaczWidget");
+      if (!customizer || !widget || !("IntersectionObserver" in window)) return;
+      const io = new IntersectionObserver(entries => {
+        const inView = entries.some(en => en.isIntersecting);
+        widget.classList.toggle("visible", inView);
+        if (!inView) toggleWypalacz(false);
+      }, { threshold: 0.15 });
+      io.observe(customizer);
+    })();
+
+    const WYPALACZ_TIPS = [
+      "Wgrywasz zdjęcie? Ustaw kontrast na 130–140%, wtedy wyjdzie najlepiej!",
+      "Przy dłuższej dedykacji wybierz klasyczny szeryf albo warsztatowy.",
+      "Nie masz pomysłu na układ? Kliknij „Nie mam pomysłu — zaprojektujcie za mnie”."
+    ];
+    let wypalaczIdx = 0;
+    window.toggleWypalacz = force => {
+      const b = document.getElementById("wypalaczBubble");
+      if (!b) return;
+      b.classList.toggle("open", typeof force === "boolean" ? force : !b.classList.contains("open"));
+    };
+    window.nextWypalaczTip = () => {
+      wypalaczIdx = (wypalaczIdx + 1) % WYPALACZ_TIPS.length;
+      document.getElementById("wypalaczText").textContent = WYPALACZ_TIPS[wypalaczIdx];
+    };
+    window.applyRecommendedContrast = () => {
+      const el = document.getElementById("laserContrast");
+      if (el) { el.value = 135; document.getElementById("contrastVal").textContent = "135"; drawEngraver(); }
+      showToast("Wypalacz", "Ustawiono kontrast 135%.");
+    };
+
+    const RELOAD_JOKES = [
+      "Odświeżyłeś stronę — Prezes mówi, że drewno równe, a ja sprawdzam, czy laser nie ma kaca.",
+      "Panie Areczku, znów F5! Termin 3–5 dni roboczych aktualny, żarty darmowe.",
+      "Nowe odświeżenie, ten sam skład: Mateusz trzyma poziom, Leks trzyma pion."
+    ];
+    function initReloadJoke() {
+      const modal = document.getElementById("jakubWelcomeJokeModal");
+      const textEl = document.getElementById("welcomeJokeText");
+      if (!modal || !textEl) return;
+      try {
+        const navEntry = performance.getEntriesByType && performance.getEntriesByType("navigation")[0];
+        const stamp = (navEntry ? navEntry.startTime : 0) + "|" + String(Date.now()).slice(0, 7);
+        if (sessionStorage.getItem("prl_last_reload_modal") === stamp) return;
+        sessionStorage.setItem("prl_last_reload_modal", stamp);
+      } catch (_) {}
+      textEl.textContent = RELOAD_JOKES[Math.floor(Math.random() * RELOAD_JOKES.length)];
+      modal.classList.add("open");
+    }
+    window.closeWelcomeJoke = () => document.getElementById("jakubWelcomeJokeModal")?.classList.remove("open");
+
+    window.switchWhereTab = tab => {
       document.getElementById("whereTabUpcomingBtn").classList.toggle("active", tab === "upcoming");
       document.getElementById("whereTabPastBtn").classList.toggle("active", tab === "past");
       document.getElementById("whereTabBaseBtn").classList.toggle("active", tab === "base");
@@ -1890,138 +1399,34 @@
       document.getElementById("wherePanelPast").style.display = tab === "past" ? "grid" : "none";
       document.getElementById("wherePanelBase").style.display = tab === "base" ? "flex" : "none";
     };
-    window.openWhereSection = function () {
-      document.getElementById("gdzie-nas-znajdziesz")?.scrollIntoView({ behavior: "smooth" });
-    };
+    window.openWhereSection = () => document.getElementById("gdzie-nas-znajdziesz")?.scrollIntoView({ behavior: "smooth" });
 
-    // LICZNIK WYŚWIETLEŃ
     function initViewCounter() {
       const el = document.getElementById("pageViewCounter");
       if (!el) return;
-      let count = 0;
+      let count = 1;
       try {
-        count = parseInt(localStorage.getItem("prl_page_views_v1") || "0", 10);
-        if (!Number.isFinite(count) || count < 0) count = 0;
-        count += 1;
+        count = (parseInt(localStorage.getItem("prl_page_views_v1") || "0", 10) || 0) + 1;
         localStorage.setItem("prl_page_views_v1", String(count));
-      } catch (_) {
-        count = 1;
-      }
+      } catch (_) {}
       el.textContent = String(count);
-    }
-
-    // WYPALACZ — SPINACZ Z REPOZYTORIUM
-    const WYPALACZ_TIPS = [
-      "Wygląda na to, że robisz prezent. Chcesz wrzucić tekst albo zdjęcie do kreatora?",
-      "W kreatorze możesz pobrać gotowy PNG i od razu dołączyć go do zamówienia.",
-      "Nie musisz zakładać konta — koszyk gościa działa od razu.",
-      "W Wood Strike można ugrać 10% rabatu na kod PRL-WOOD10."
-    ];
-    let wypalaczIdx = 0;
-    window.toggleWypalacz = function (force) {
-      const b = document.getElementById("wypalaczBubble");
-      if (!b) return;
-      const open = typeof force === "boolean" ? force : !b.classList.contains("open");
-      b.classList.toggle("open", open);
-    };
-    window.nextWypalaczTip = function () {
-      wypalaczIdx = (wypalaczIdx + 1) % WYPALACZ_TIPS.length;
-      document.getElementById("wypalaczText").textContent = WYPALACZ_TIPS[wypalaczIdx];
-    };
-
-    // ŚMIESZNE POWIADOMIENIE RAZ NA ODŚWIEŻENIE (F5 / RELOAD)
-    const RELOAD_JOKES = [
-      "Odświeżyłeś stronę — laser już zdążył ostygnąć i znowu się grzeje. Prezes nic nie widział!",
-      "Panie Areczku, klient znowu odświeżył stronę, a my dalej nie podajemy terminu realizacji.",
-      "F5 wciśnięte! Jeśli teraz nie klikniesz 'Zamów', to drewno samo się wypali ze złości.",
-      "Nowe odświeżenie, ten sam skład: Mateusz trzyma fason, Leks trzyma pion, a ja pilnuję wtyczki."
-    ];
-
-    function initReloadJoke() {
-      const modal = document.getElementById("jakubWelcomeJokeModal");
-      const textEl = document.getElementById("welcomeJokeText");
-      if (!modal || !textEl) return;
-
-      let shouldShow = true;
-      try {
-        const navEntry = performance.getEntriesByType && performance.getEntriesByType("navigation")[0];
-        const stamp = (navEntry && navEntry.startTime != null ? String(navEntry.startTime) : "") + "|" + String(Date.now()).slice(0, 8);
-        const lastStamp = sessionStorage.getItem("prl_last_reload_modal");
-        if (lastStamp && lastStamp === stamp) {
-          shouldShow = false;
-        } else {
-          sessionStorage.setItem("prl_last_reload_modal", stamp);
-        }
-      } catch (_) {}
-
-      if (!shouldShow) return;
-      textEl.textContent = RELOAD_JOKES[Math.floor(Math.random() * RELOAD_JOKES.length)];
-      modal.classList.add("open");
-    }
-
-    window.closeWelcomeJoke = () => {
-      document.getElementById("jakubWelcomeJokeModal")?.classList.remove("open");
-    };
-
-    function playAlertBeep() {
-      try {
-        const AudioCtx = window.AudioContext || window.webkitAudioContext;
-        if (!AudioCtx) return;
-        const ctx = new AudioCtx();
-        const osc = ctx.createOscillator(), gain = ctx.createGain();
-        osc.type = "triangle"; osc.frequency.value = 660; gain.gain.value = 0.06;
-        osc.connect(gain); gain.connect(ctx.destination); osc.start();
-        setTimeout(() => { osc.stop(); ctx.close(); }, 180);
-      } catch (_) {}
-    }
-
-    function notifyAllPartners(title, body) {
-      playAlertBeep();
-      if (teamBus) teamBus.postMessage({ type: "alert", title, body, ts: Date.now() });
-      if ("Notification" in window && Notification.permission === "granted") {
-        try { new Notification(title, { body }); } catch (_) {}
-      }
-    }
-
-    window.enableBrowserNotifications = () => {
-      if (!("Notification" in window)) return;
-      Notification.requestPermission().then(p => {
-        showToast("Powiadomienia", p === "granted" ? "Włączone." : "Zablokowane.");
-      });
-    };
-
-    if (teamBus) {
-      teamBus.onmessage = ev => {
-        if (ev.data && ev.data.type === "alert") {
-          if (typeof window.renderPartnerOrders === "function") window.renderPartnerOrders();
-        }
-      };
     }
 
     function createPlaceholderSvg(label) {
       const svg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 500"><rect width="800" height="500" fill="#1b1613"/><rect x="120" y="75" width="560" height="350" rx="22" fill="#cfa066" stroke="#5c3615" stroke-width="6"/><text x="400" y="258" text-anchor="middle" font-family="Georgia,serif" font-weight="bold" font-size="38" fill="#2b1404">${label}</text></svg>`;
       return "data:image/svg+xml;charset=UTF-8," + encodeURIComponent(svg);
     }
-
     function createClipFallbackSvg() {
       const svg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 80 80"><rect width="80" height="80" fill="#18120e"/><path d="M52 24 L29 47 A11 11 0 0 0 45 63 L65 43 A17 17 0 0 0 41 19 L19 41" fill="none" stroke="#e3a765" stroke-width="5" stroke-linecap="round"/></svg>`;
       return "data:image/svg+xml;charset=UTF-8," + encodeURIComponent(svg);
     }
-
     function resolveRepoImage(imgEl, candidates, fallbackSrc, onLoaded) {
       let i = 0;
       const next = () => {
-        if (i >= candidates.length) {
-          if (imgEl) imgEl.src = fallbackSrc;
-          if (onLoaded) onLoaded(fallbackSrc);
-          return;
-        }
+        if (i >= candidates.length) { if (imgEl) imgEl.src = fallbackSrc; if (onLoaded) onLoaded(fallbackSrc); return; }
         const src = candidates[i++];
         const probe = new Image();
-        probe.onload = () => {
-          if (imgEl) imgEl.src = src;
-          if (onLoaded) onLoaded(src);
-        };
+        probe.onload = () => { if (imgEl) imgEl.src = src; if (onLoaded) onLoaded(src); };
         probe.onerror = next;
         probe.src = src;
       };
@@ -2029,62 +1434,68 @@
     }
 
     const ITEMS = [
-      { id: "tablica-01", code: "WZÓR #01", category: "Tablice", title: "Tablica drewniana z grawerem", material: "Drewno • grawer laserowy", priceNum: 129, price: "129 zł", shape: "tablica", desc: "Idealna na pamiątkę, warsztat lub prezent.", badge: "Tablica", photoCandidates: ["Tablica.png", "tablica.png", "tablica.jpg"], fallbackImage: createPlaceholderSvg("TABLICA") },
-      { id: "skrzynka-02", code: "WZÓR #02", category: "Skrzynki", title: "Skrzynka drewniana z grawerem", material: "Drewno naturalne • grawer laserowy", priceNum: 189, price: "189 zł", shape: "skrzynka", desc: "Skrzynka na pamiątki, wino lub ślub z napisem i zdjęciem.", badge: "Skrzynka", photoCandidates: ["Skrzynka.png", "skrzynka.png", "skrzynka.jpg"], fallbackImage: createPlaceholderSvg("SKRZYNKA") },
-      { id: "statuetka-03", code: "WZÓR #03", category: "Statuetki", title: "Statuetka drewniana z dedykacją", material: "Drewno + podstawka • grawer laserowy", priceNum: 149, price: "149 zł", shape: "statuetka", desc: "Na jubileusz, podziękowania lub zawody.", badge: "Statuetka", photoCandidates: ["Statuetka.png", "statuetka.png", "statuetka.jpg"], fallbackImage: createPlaceholderSvg("STATUETKA") },
-      { id: "bombka-04", code: "WZÓR #04", category: "Bombki", title: "Bombka drewniana ze zdjęciem", material: "Sklejka / drewno • wypalanie zdjęcia", priceNum: 69, price: "69 zł", shape: "bombka", desc: "Wgraj zdjęcie i dodaj krótki napis.", badge: "Bombka", photoCandidates: ["Bombka.png", "bombka.png", "bombka.jpg"], fallbackImage: createPlaceholderSvg("BOMBKA") },
-      { id: "ksiazka-05", code: "WZÓR #05", category: "Książki", title: "Książka drewniana z grawerem", material: "Drewno naturalne • grawer laserowy", priceNum: 199, price: "199 zł", shape: "ksiazka", desc: "Pamiątkowa książka z dedykacją.", badge: "Książka", photoCandidates: ["Ksiazka.png", "ksiazka.png", "ksiazka.jpg"], fallbackImage: createPlaceholderSvg("KSIĄŻKA") }
+      { id: "tablica-01", code: "WZÓR #01", category: "Tablice", title: "Tablica drewniana z grawerem", material: "30×20 cm • Drewno • grawer laserowy", priceNum: 129, price: "129 zł", shape: "tablica", desc: "Idealna na pamiątkę, warsztat lub prezent.", badge: "Tablica", photoCandidates: ["Tablica.png", "tablica.png"], fallbackImage: createPlaceholderSvg("TABLICA") },
+      { id: "skrzynka-02", code: "WZÓR #02", category: "Skrzynki", title: "Skrzynka drewniana z grawerem", material: "35×25 cm • Drewno naturalne • grawer", priceNum: 189, price: "189 zł", shape: "skrzynka", desc: "Skrzynka na pamiątki, wino lub ślub z napisem i zdjęciem.", badge: "Skrzynka", photoCandidates: ["Skrzynka.png", "skrzynka.png"], fallbackImage: createPlaceholderSvg("SKRZYNKA") },
+      { id: "statuetka-03", code: "WZÓR #03", category: "Statuetki", title: "Statuetka drewniana z dedykacją", material: "22×14 cm • Drewno + podstawka", priceNum: 149, price: "149 zł", shape: "statuetka", desc: "Na jubileusz, podziękowania lub zawody.", badge: "Statuetka", photoCandidates: ["Statuetka.png", "statuetka.png"], fallbackImage: createPlaceholderSvg("STATUETKA") },
+      { id: "bombka-04", code: "WZÓR #04", category: "Bombki", title: "Bombka drewniana ze zdjęciem", material: "9 cm • Sklejka / drewno • wypalanie", priceNum: 69, price: "69 zł", shape: "bombka", desc: "Wgraj zdjęcie i dodaj krótki napis.", badge: "Bombka", photoCandidates: ["Bombka.png", "bombka.png"], fallbackImage: createPlaceholderSvg("BOMBKA") },
+      { id: "ksiazka-05", code: "WZÓR #05", category: "Książki", title: "Książka drewniana z grawerem", material: "28×20 cm • Drewno naturalne", priceNum: 199, price: "199 zł", shape: "ksiazka", desc: "Pamiątkowa książka z dedykacją.", badge: "Książka", photoCandidates: ["Ksiazka.png", "ksiazka.png"], fallbackImage: createPlaceholderSvg("KSIĄŻKA") },
+      { id: "jura-06", code: "SERIA JURA", category: "Jura / Zawiercie", title: "Tablica „Pozdrowienia z Jury”", material: "30×20 cm • Motyw skałek i zamków", priceNum: 139, price: "139 zł", shape: "tablica", desc: "Limitowana pamiątka z Jury Krakowsko-Częstochowskiej.", badge: "Jura", photoCandidates: ["Tablica.png", "tablica.png"], fallbackImage: createPlaceholderSvg("JURA") },
+      { id: "plaster-07", code: "NOWOŚĆ", category: "Plastry z korą", title: "Zdjęcie na plastrze drewna z korą", material: "Brzoza / olcha + podstawka", priceNum: 99, price: "99 zł", shape: "tablica", desc: "Naturalny plaster z wypalonym zdjęciem pary, rodziny lub pupila.", badge: "Hit", photoCandidates: ["Tablica.png", "tablica.png"], fallbackImage: createPlaceholderSvg("PLASTER") },
+      { id: "niezbednik-08", code: "PREZENT", category: "Niezbędniki", title: "Drewniany niezbędnik z przegródkami", material: "Skrzynka na 18-stkę, 30-stkę lub emeryturę", priceNum: 159, price: "159 zł", shape: "skrzynka", desc: "Przegródki na czekoladę, kawę, „na czarną godzinę” i „na ból głowy”.", badge: "18/30/Emerytura", photoCandidates: ["Skrzynka.png", "skrzynka.png"], fallbackImage: createPlaceholderSvg("NIEZBĘDNIK") },
+      { id: "jura-gadzet-09", code: "JURA", category: "Jura / Zawiercie", title: "Magnes lub otwieracz z Jury", material: "Ogrodzieniec • Morsko • Zawiercie", priceNum: 25, price: "25 zł", shape: "bombka", desc: "Mały pamiątkowy gadżet z grawerem dla turystów.", badge: "25 zł", photoCandidates: ["Bombka.png", "bombka.png"], fallbackImage: createPlaceholderSvg("JURA 25ZŁ") }
     ];
+
+    const OCCASION_TEMPLATES = {
+      wedding: "Na nowej drodze życia — dużo miłości, cierpliwości i wspólnych poranków. PRL Zawiercie.",
+      birthday: "Najlepszego z okazji urodzin! Dużo zdrowia, uśmiechu i samych trafionych prezentów.",
+      anniversary: "Kolejny wspólny rok — dziękujemy za każdą chwilę. Razem najlepiej!",
+      grandparents: "Kochanym Dziadkom z okazji święta — zdrowia, spokoju i zawsze pełnego domu.",
+      thanks: "Z całego serca dziękujemy za pomoc, wsparcie i obecność. Ekipa PRL.",
+      jura: "Pozdrowienia z Jury Krakowsko-Częstochowskiej — Zawiercie i okolice."
+    };
+    window.applyOccasionTemplate = key => { const ta = document.getElementById("engraverTextArea"); if (!ta || !OCCASION_TEMPLATES[key]) return; ta.value = OCCASION_TEMPLATES[key]; drawEngraver(); };
+
+    const WOOD_MATERIALS = {
+      birch: { label: "Jasna brzoza", fill: "#cfa066", tint: "rgba(255,244,225,0.14)", ink: "#f4dfc2" },
+      oak: { label: "Ciemny dąb", fill: "#5a361d", tint: "rgba(18,11,7,0.42)", ink: "#f5e3c8" },
+      slice: { label: "Plaster z korą", fill: "#9e7246", tint: "rgba(32,20,12,0.28)", ink: "#fff0d6" }
+    };
+    let currentWood = "birch";
+    window.setWoodMaterial = (wood, btnEl) => {
+      if (!WOOD_MATERIALS[wood]) return;
+      currentWood = wood;
+      document.querySelectorAll("#woodMaterialButtons .preset-btn").forEach(b => b.classList.remove("active"));
+      if (btnEl) btnEl.classList.add("active");
+      document.getElementById("activeWoodLabel").textContent = WOOD_MATERIALS[wood].label;
+      drawEngraver();
+    };
+
+    window.letTeamDesignIt = () => {
+      teamAutoDesignRequested = true;
+      layers.text = { x: 50, y: 74, scale: 88, rot: 0 };
+      layers.photo = { x: 50, y: 36, scale: 105, rot: 0 };
+      syncSlidersFromLayer();
+      drawEngraver();
+      showToast("Projekt PRL", "Zaznaczono: „Złóżcie to ładnie, zdam się na Was”.");
+    };
 
     const DRIVE_FOLDERS = [
-      {
-        url: "https://drive.google.com/drive/folders/1YlH7fglp8TuKzo2IeKKJqMWlVyVRfTW-?usp=drive_link",
-        embed: "https://drive.google.com/embeddedfolderview?id=1YlH7fglp8TuKzo2IeKKJqMWlVyVRfTW-&hl=pl#grid"
-      },
-      {
-        url: "https://drive.google.com/drive/folders/12sD64AIuuVkF-NrPg6Wl2KHC_rzWY4VA?usp=drive_link",
-        embed: "https://drive.google.com/embeddedfolderview?id=12sD64AIuuVkF-NrPg6Wl2KHC_rzWY4VA&hl=pl#grid"
-      }
+      { url: "https://drive.google.com/drive/folders/1YlH7fglp8TuKzo2IeKKJqMWlVyVRfTW-?usp=drive_link", embed: "https://drive.google.com/embeddedfolderview?id=1YlH7fglp8TuKzo2IeKKJqMWlVyVRfTW-&hl=pl#grid" },
+      { url: "https://drive.google.com/drive/folders/12sD64AIuuVkF-NrPg6Wl2KHC_rzWY4VA?usp=drive_link", embed: "https://drive.google.com/embeddedfolderview?id=12sD64AIuuVkF-NrPg6Wl2KHC_rzWY4VA&hl=pl#grid" }
     ];
     let currentDriveIdx = 0;
+    window.switchDriveFolder = idx => { currentDriveIdx = idx === 1 ? 1 : 0; document.getElementById("driveTab1Btn").classList.toggle("active", currentDriveIdx === 0); document.getElementById("driveTab2Btn").classList.toggle("active", currentDriveIdx === 1); document.getElementById("driveFolderIframe").src = DRIVE_FOLDERS[currentDriveIdx].embed; };
+    window.copyDriveLink = () => { if (navigator.clipboard) navigator.clipboard.writeText(DRIVE_FOLDERS[currentDriveIdx].url).catch(()=>{}); showToast("Galeria PRL", "Skopiowano link do folderu."); };
+    window.openGallerySection = () => { const d = document.getElementById("driveGalleryDetails"); if (d) d.open = true; document.getElementById("galeria")?.scrollIntoView({ behavior: "smooth" }); };
 
-    window.switchDriveFolder = function (idx) {
-      currentDriveIdx = idx === 1 ? 1 : 0;
-      const f = DRIVE_FOLDERS[currentDriveIdx];
-      document.getElementById("driveTab1Btn").classList.toggle("active", currentDriveIdx === 0);
-      document.getElementById("driveTab2Btn").classList.toggle("active", currentDriveIdx === 1);
-      document.getElementById("driveFolderIframe").src = f.embed;
-    };
-
-    window.copyDriveLink = function () {
-      const url = (DRIVE_FOLDERS[currentDriveIdx] || DRIVE_FOLDERS[0]).url;
-      if (navigator.clipboard) navigator.clipboard.writeText(url).catch(() => {});
-      showToast("Galeria PRL", "Skopiowano link do folderu.");
-    };
-
-    window.openGallerySection = function () {
-      const details = document.getElementById("driveGalleryDetails");
-      if (details) details.open = true;
-      document.getElementById("galeria")?.scrollIntoView({ behavior: "smooth" });
-    };
-
-    let activeCat = "Wszystkie", currentShape = "tablica", uploadedPhotoImg = null, baseImages = {};
+    let activeCat = "Wszystkie", currentShape = "tablica", currentPrice = 129, uploadedPhotoImg = null, baseImages = {};
     let discountUnlocked = false;
     try { discountUnlocked = localStorage.getItem("prl_wood_strike_discount") === "1"; } catch (_) {}
     let activeLayer = "text";
     const layers = { text: { x: 50, y: 65, scale: 85, rot: 0 }, photo: { x: 50, y: 34, scale: 100, rot: 0 } };
 
-    function readUserCart() {
-      const key = cartStorageKeyForAccount(getLoggedInAccount());
-      const data = safeReadJSON(key, []);
-      return Array.isArray(data) ? data : [];
-    }
-
-    function writeUserCart(items) {
-      const key = cartStorageKeyForAccount(getLoggedInAccount());
-      safeWriteJSON(key, items);
-      renderCartAndTotals();
-    }
+    function readUserCart() { const d = safeReadJSON(cartStorageKeyForAccount(getLoggedInAccount()), []); return Array.isArray(d) ? d : []; }
+    function writeUserCart(items) { safeWriteJSON(cartStorageKeyForAccount(getLoggedInAccount()), items); renderCartAndTotals(); }
 
     function renderFilters() {
       const cats = ["Wszystkie", ...new Set(ITEMS.map(i => i.category))];
@@ -2108,51 +1519,81 @@
           </div>
           <div class="listing-body">
             <span class="cat">${item.category}</span><h3 class="listing-title">${item.title}</h3>
-            <p class="listing-desc">${item.desc}</p><div class="meta-box"><strong>Personalizacja</strong>${item.material}</div>
+            <p class="listing-desc">${item.desc}</p><div class="meta-box"><strong>Specyfikacja</strong>${item.material}</div>
             <div class="listing-foot">
               <span class="price">${item.price}</span>
               <div style="display:flex; gap:6px; flex-wrap:wrap;">
-                <button type="button" class="btn btn-ghost" style="padding:8px 11px; font-size:0.8rem;" onclick="pickForCustomizer('${item.shape}')">Graweruj</button>
+                <button type="button" class="btn btn-ghost" style="padding:8px 11px; font-size:0.8rem;" onclick="pickForCustomizer('${item.shape}', ${item.priceNum})">Graweruj</button>
                 <button type="button" class="btn btn-wood" onclick="addCatalogItemToCart('${item.id}')">Do koszyka</button>
               </div>
             </div>
           </div>`;
         el.appendChild(art);
         resolveRepoImage(document.getElementById("photo-" + item.id), item.photoCandidates, item.fallbackImage, src => {
-          const im = new Image();
-          im.onload = () => { baseImages[item.shape] = im; if (item.shape === currentShape) drawEngraver(); };
-          im.src = src;
+          const im = new Image(); im.onload = () => { baseImages[item.shape] = im; if (item.shape === currentShape) drawEngraver(); }; im.src = src;
         });
       });
     }
 
-    function initTeamPhotos() {
-      resolveRepoImage(document.getElementById("teamImgMateusz"), ["mateusz.jpg", "mateusz.png", "Mateusz.jpg", "Mateusz.png", "MateuszPiechowicz.png"], createPlaceholderSvg("MATEUSZ"));
-      resolveRepoImage(document.getElementById("teamImgRadkowski"), ["JakubRadkowski.png", "jakubradkowski.png", "jakub-radkowski.png", "jakub-radkowski.jpg"], createPlaceholderSvg("JAKUB RADKOWSKI"));
-      resolveRepoImage(document.getElementById("teamImgLeks"), ["JakubLeks.png", "jakubleks.png", "jakub-leks.png", "jakub-leks.jpg"], createPlaceholderSvg("JAKUB LEKS"));
+    function initMedia() {
+      resolveRepoImage(document.getElementById("teamImgMateusz"), ["mateusz.jpg", "mateusz.png"], createPlaceholderSvg("MATEUSZ"));
+      resolveRepoImage(document.getElementById("teamImgRadkowski"), ["JakubRadkowski.png", "jakubradkowski.png"], createPlaceholderSvg("JAKUB RADKOWSKI"));
+      resolveRepoImage(document.getElementById("teamImgLeks"), ["JakubLeks.png", "jakubleks.png"], createPlaceholderSvg("JAKUB LEKS"));
       resolveRepoImage(document.getElementById("comicJakubImg"), ["JakubRadkowski.png", "jakubradkowski.png"], createPlaceholderSvg("JAKUB RADKOWSKI"));
       resolveRepoImage(document.getElementById("welcomeJokeImg"), ["JakubRadkowski.png", "jakubradkowski.png"], createPlaceholderSvg("JAKUB RADKOWSKI"));
-
-      const clipCandidates = ["spinacz.png", "Spinacz.png", "clippy.png", "Clippy.png", "wypalacz.png", "spinacz.jpg"];
-      const clipFallback = createClipFallbackSvg();
-      resolveRepoImage(document.getElementById("wypalaczAvatarImg"), clipCandidates, clipFallback);
-      resolveRepoImage(document.getElementById("wypalaczFabImg"), clipCandidates, clipFallback);
+      const clipCandidates = ["spinacz.png", "Spinacz.png", "clippy.png", "wypalacz.png"];
+      resolveRepoImage(document.getElementById("wypalaczAvatarImg"), clipCandidates, createClipFallbackSvg());
+      resolveRepoImage(document.getElementById("wypalaczFabImg"), clipCandidates, createClipFallbackSvg());
     }
 
-    // KREATOR
-    window.setShape = (shape, btnEl) => { currentShape = shape; document.querySelectorAll("#shapeButtons .preset-btn").forEach(b => b.classList.remove("active")); if (btnEl) btnEl.classList.add("active"); drawEngraver(); };
-    window.pickForCustomizer = shape => { setShape(shape, document.querySelector(`#shapeButtons [data-shape="${shape}"]`)); document.getElementById("customizer").scrollIntoView({ behavior: "smooth" }); };
+    window.setShape = (shape, btnEl) => {
+      currentShape = shape;
+      document.querySelectorAll("#shapeButtons .preset-btn").forEach(b => b.classList.remove("active"));
+      if (btnEl) { btnEl.classList.add("active"); currentPrice = Number(btnEl.dataset.price || 129); }
+      document.getElementById("customizerPriceLabel").textContent = `${currentPrice} zł`;
+      drawEngraver();
+    };
+    window.pickForCustomizer = (shape, priceNum) => {
+      currentPrice = priceNum || 129;
+      setShape(shape, document.querySelector(`#shapeButtons [data-shape="${shape}"]`));
+      document.getElementById("customizerPriceLabel").textContent = `${currentPrice} zł`;
+      document.getElementById("customizer").scrollIntoView({ behavior: "smooth" });
+    };
     window.selectLayer = l => { activeLayer = l; document.getElementById("layerBtnText").classList.toggle("active", l === "text"); document.getElementById("layerBtnPhoto").classList.toggle("active", l === "photo"); document.getElementById("activeLayerLabel").textContent = l === "text" ? "Tekst" : "Grafika"; syncSlidersFromLayer(); };
     function syncSlidersFromLayer() { const l = layers[activeLayer]; ["X","Y","Scale","Rot"].forEach(k => { const v = Math.round(l[k.toLowerCase()]); document.getElementById("layer"+k).value = v; document.getElementById("layer"+k+"Val").textContent = v + (k==="Rot"?"°":"%"); }); }
     window.syncLayerFromSliders = () => { const l = layers[activeLayer]; l.x = +document.getElementById("layerX").value; l.y = +document.getElementById("layerY").value; l.scale = +document.getElementById("layerScale").value; l.rot = +document.getElementById("layerRot").value; syncSlidersFromLayer(); drawEngraver(); };
-    window.resetLayerTransforms = () => { layers.text = { x:50, y:65, scale:85, rot:0 }; layers.photo = { x:50, y:34, scale:100, rot:0 }; syncSlidersFromLayer(); drawEngraver(); };
-    window.handleEngraverPhoto = ev => { const f = ev.target.files?.[0]; if (!f) return; const r = new FileReader(); r.onload = () => { const img = new Image(); img.onload = () => { uploadedPhotoImg = img; selectLayer("photo"); drawEngraver(); }; img.src = r.result; }; r.readAsDataURL(f); };
-    window.clearEngraverPhoto = () => { uploadedPhotoImg = null; document.getElementById("engraverPhotoInput").value = ""; selectLayer("text"); drawEngraver(); };
+    window.resetLayerTransforms = () => { teamAutoDesignRequested = false; layers.text = { x:50, y:65, scale:85, rot:0 }; layers.photo = { x:50, y:34, scale:100, rot:0 }; syncSlidersFromLayer(); drawEngraver(); };
+    window.handleEngraverPhoto = ev => {
+      const f = ev.target.files?.[0]; if (!f) return;
+      const warn = document.getElementById("photoResolutionWarning");
+      const r = new FileReader();
+      r.onload = () => {
+        const img = new Image();
+        img.onload = () => {
+          uploadedPhotoImg = img;
+          const w = img.naturalWidth || img.width || 0, h = img.naturalHeight || img.height || 0;
+          if (warn) {
+            if (Math.min(w, h) < 600) {
+              warn.style.display = "block";
+              warn.textContent = `Wypalacz: Uwaga, to zdjęcie (${w}×${h} px) jest trochę małe — po wypaleniu może wyjść rozmazane, wrzuć wyraźniejsze.`;
+              document.getElementById("wypalaczText").textContent = "Uwaga, to zdjęcie jest trochę małe — po wypaleniu może wyjść rozmazane, wrzuć wyraźniejsze.";
+              toggleWypalacz(true);
+            } else {
+              warn.style.display = "none";
+            }
+          }
+          selectLayer("photo");
+          drawEngraver();
+        };
+        img.src = r.result;
+      };
+      r.readAsDataURL(f);
+    };
+    window.clearEngraverPhoto = () => { uploadedPhotoImg = null; document.getElementById("engraverPhotoInput").value = ""; document.getElementById("photoResolutionWarning").style.display = "none"; selectLayer("text"); drawEngraver(); };
 
     function wrapCanvasLines(ctx, rawText, maxWidth) {
-      const paragraphs = String(rawText || "").replace(/\r\n/g, "\n").split("\n");
       const out = [];
-      paragraphs.forEach(p => {
+      String(rawText || "").replace(/\r\n/g, "\n").split("\n").forEach(p => {
         const words = p.trim().split(/\s+/).filter(Boolean);
         if (!words.length) { out.push(""); return; }
         let line = words[0];
@@ -2169,43 +1610,26 @@
     window.drawEngraver = function () {
       const canvas = document.getElementById("engraverCanvas"); if (!canvas) return;
       const ctx = canvas.getContext("2d"), W = canvas.width, H = canvas.height;
+      const wood = WOOD_MATERIALS[currentWood] || WOOD_MATERIALS.birch;
       ctx.clearRect(0, 0, W, H);
       const base = baseImages[currentShape];
-      if (base) { ctx.drawImage(base, 0, 0, W, H); ctx.fillStyle = "rgba(18,13,9,0.28)"; ctx.fillRect(0, 0, W, H); }
-      else { ctx.fillStyle = "#c88a4b"; ctx.fillRect(60, 40, W - 120, H - 80); }
+      if (base) { ctx.drawImage(base, 0, 0, W, H); ctx.fillStyle = wood.tint; ctx.fillRect(0, 0, W, H); }
+      else { ctx.fillStyle = wood.fill; ctx.fillRect(60, 40, W - 120, H - 80); }
       const cPct = +(document.getElementById("laserContrast")?.value || 135);
       const rawText = document.getElementById("engraverTextArea")?.value || "";
       const font = document.getElementById("engraverFont")?.value || "Georgia, serif";
       if (uploadedPhotoImg) {
         const lp = layers.photo;
         const maxW = 200 * (lp.scale / 100), maxH = 180 * (lp.scale / 100);
-        const natW = uploadedPhotoImg.naturalWidth || uploadedPhotoImg.width || 1;
-        const natH = uploadedPhotoImg.naturalHeight || uploadedPhotoImg.height || 1;
-        const ratio = Math.min(maxW / natW, maxH / natH);
-        const pw = Math.round(natW * ratio), ph = Math.round(natH * ratio);
-
-        const off = document.createElement("canvas");
-        off.width = Math.max(1, pw); off.height = Math.max(1, ph);
-        const octx = off.getContext("2d");
-        octx.filter = `grayscale(100%) contrast(${cPct}%)`;
-        octx.drawImage(uploadedPhotoImg, 0, 0, off.width, off.height);
-
-        ctx.save();
-        ctx.translate((lp.x / 100) * W, (lp.y / 100) * H);
-        ctx.rotate((lp.rot * Math.PI) / 180);
-        ctx.drawImage(off, -pw / 2, -ph / 2, pw, ph);
-        ctx.restore();
+        const ratio = Math.min(maxW / (uploadedPhotoImg.naturalWidth || 1), maxH / (uploadedPhotoImg.naturalHeight || 1));
+        const pw = Math.max(1, Math.round((uploadedPhotoImg.naturalWidth || 1) * ratio));
+        const ph = Math.max(1, Math.round((uploadedPhotoImg.naturalHeight || 1) * ratio));
+        const off = document.createElement("canvas"); off.width = pw; off.height = ph;
+        const octx = off.getContext("2d"); octx.filter = `grayscale(100%) contrast(${cPct}%)`; octx.drawImage(uploadedPhotoImg, 0, 0, pw, ph);
+        ctx.save(); ctx.translate((lp.x/100)*W, (lp.y/100)*H); ctx.rotate((lp.rot*Math.PI)/180); ctx.drawImage(off, -pw/2, -ph/2, pw, ph); ctx.restore();
       }
-      const lt = layers.text, fs = Math.max(14, Math.round(24 * (lt.scale / 100)));
-      const lineStep = Math.round(fs * 1.26);
-      ctx.save();
-      ctx.translate((lt.x / 100) * W, (lt.y / 100) * H);
-      ctx.rotate((lt.rot * Math.PI) / 180);
-      ctx.textAlign = "center";
-      ctx.fillStyle = "#f4dfc2";
-      ctx.shadowColor = "rgba(0,0,0,0.9)";
-      ctx.shadowBlur = 7;
-      ctx.font = `600 ${fs}px ${font}`;
+      const lt = layers.text, fs = Math.max(14, Math.round(24 * (lt.scale / 100))), lineStep = Math.round(fs * 1.26);
+      ctx.save(); ctx.translate((lt.x/100)*W, (lt.y/100)*H); ctx.rotate((lt.rot*Math.PI)/180); ctx.textAlign = "center"; ctx.fillStyle = wood.ink; ctx.shadowColor = "rgba(0,0,0,0.9)"; ctx.shadowBlur = 7; ctx.font = `600 ${fs}px ${font}`;
       const lines = wrapCanvasLines(ctx, rawText, Math.min(560, W - 90));
       const startY = -((lines.length - 1) * lineStep) / 2;
       lines.forEach((line, i) => ctx.fillText(line, 0, startY + i * lineStep));
@@ -2220,269 +1644,129 @@
       window.addEventListener("pointerup", () => { drag = false; });
     })();
 
-    function getEngraverBlob(cb) {
-      const canvas = document.getElementById("engraverCanvas");
-      if (!canvas || !canvas.toBlob) return cb(null);
-      canvas.toBlob(blob => cb(blob), "image/png");
-    }
+    function getEngraverBlob(cb) { const c = document.getElementById("engraverCanvas"); if (!c || !c.toBlob) return cb(null); c.toBlob(b => cb(b), "image/png"); }
+    window.downloadEngraverPreview = () => { const c = document.getElementById("engraverCanvas"); if (!c) return; const a = document.createElement("a"); a.href = c.toDataURL("image/png"); a.download = `projekt-prl-${currentShape}.png`; a.click(); document.getElementById("designAttachmentStatus").textContent = `Pobrano projekt-prl-${currentShape}.png.`; };
+    window.handleOrderCustomFile = ev => { const f = ev.target.files?.[0]; if (!f) return; customOrderFile = f; document.getElementById("designAttachmentStatus").textContent = `Wybrano plik: ${f.name}`; };
 
-    window.downloadEngraverPreview = () => {
-      const canvas = document.getElementById("engraverCanvas");
-      if (!canvas) return;
-      const a = document.createElement("a");
-      a.href = canvas.toDataURL("image/png");
-      a.download = `projekt-prl-${currentShape}.png`;
-      a.click();
-      document.getElementById("designAttachmentStatus").textContent = `Pobrano projekt-prl-${currentShape}.png — zostanie też załączony do zamówienia.`;
-    };
-
-    window.handleOrderCustomFile = function (ev) {
-      const f = ev.target.files?.[0];
-      if (!f) return;
-      customOrderFile = f;
-      document.getElementById("designAttachmentStatus").textContent = `Wybrano plik: ${f.name}`;
-    };
-
-    // KOMIKS JAKUBA
     const COMICS = [
-      { bubble: "„Prezes mówi: nie podajemy czasu realizacji. A ja mówię: laser i tak wypali, jak się nagrzeje!”", cap: "<strong>Kadr:</strong> Jakub Radkowski w Zawierciu odpala grawerkę, a na ekranie wpada kolejne zamówienie." },
-      { bubble: "„Panie Areczku, klient chce zdjęcie psa na bombce 6 cm. Ja już kalibruję oczy na 200% kontrastu!”", cap: "<strong>Kadr:</strong> Nocna zmiana na warsztacie PRL w Zawierciu." },
-      { bubble: "„Mateusz trzyma fason, Leks trzyma pion, a ja zaraz zrobię salto z deski.”", cap: "<strong>Kadr:</strong> Ekipa kompletna — jedziemy z tematem." }
+      { bubble: "„Prezes mówi: pilnujemy jakości co do milimetra. A ja mówię: laser i tak wypali, jak się nagrzeje!”", cap: "<strong>Kadr:</strong> Jakub Radkowski w Zawierciu odpala grawerkę." },
+      { bubble: "„Panie Areczku, klient chce zdjęcie psa na bombce. Ustawiamy kontrast i jedziemy!”", cap: "<strong>Kadr:</strong> Nocna zmiana na warsztacie PRL." },
+      { bubble: "„Mateusz trzyma fason, Leks trzyma pion, a karta gwarancyjna już czeka w pudełku.”", cap: "<strong>Kadr:</strong> Kontrola jakości przed wysyłką." }
     ];
     let comicIdx = 0;
-    function renderComic() {
-      const c = COMICS[comicIdx];
-      document.getElementById("comicBubble").textContent = c.bubble;
-      document.getElementById("comicCaption").innerHTML = c.cap;
-      document.getElementById("comicCounterTag").textContent = `Plansza ${comicIdx + 1} / ${COMICS.length}`;
-    }
+    function renderComic() { const c = COMICS[comicIdx]; document.getElementById("comicBubble").textContent = c.bubble; document.getElementById("comicCaption").innerHTML = c.cap; document.getElementById("comicCounterTag").textContent = `Plansza ${comicIdx + 1} / ${COMICS.length}`; }
     window.prevComicStrip = () => { comicIdx = (comicIdx - 1 + COMICS.length) % COMICS.length; renderComic(); };
     window.nextComicStrip = () => { comicIdx = (comicIdx + 1) % COMICS.length; renderComic(); };
-    window.triggerJakubFunnyGag = () => {
-      const panel = document.getElementById("comicPanel"), photoBox = document.getElementById("comicJakubPhotoBox");
-      const eyeL = document.getElementById("jakubEyeL"), eyeR = document.getElementById("jakubEyeR");
-      const gags = ["Mrugnięcie + obrót zdjęcia Jakuba.", "Oczy na 200%: „widzę ten błąd z drugiego końca Zawiercia!”", "„Prezes nie patrzy — dorzucamy jeszcze jeden żart.”"];
-      panel.classList.remove("funny-gag"); void panel.offsetWidth; panel.classList.add("funny-gag");
-      photoBox.classList.add("funny-spin"); clearTimeout(window.__funnySpinTimer);
-      window.__funnySpinTimer = setTimeout(() => photoBox.classList.remove("funny-spin"), 1600);
-      eyeL.classList.add("blink"); eyeR.classList.add("blink");
-      setTimeout(() => { eyeL.classList.remove("blink"); eyeR.classList.remove("blink"); }, 220);
-      document.getElementById("jakubGagStatus").textContent = gags[Math.floor(Math.random() * gags.length)];
-    };
-    window.addEventListener("pointermove", e => {
-      ["jakubEyeL", "jakubEyeR"].forEach((id, idx) => {
-        const eye = document.getElementById(id), pupil = document.getElementById(idx === 0 ? "jakubPupilL" : "jakubPupilR");
-        if (!eye || !pupil) return;
-        const r = eye.getBoundingClientRect(), dx = e.clientX - (r.left + r.width/2), dy = e.clientY - (r.top + r.height/2);
-        const ang = Math.atan2(dy, dx), dist = Math.min(8, Math.hypot(dx, dy) / 25);
-        pupil.style.transform = `translate(calc(-50% + ${Math.cos(ang)*dist}px), calc(-50% + ${Math.sin(ang)*dist}px))`;
-      });
-    });
+    window.triggerJakubFunnyGag = () => { const eyeL = document.getElementById("jakubEyeL"), eyeR = document.getElementById("jakubEyeR"); eyeL.classList.add("blink"); eyeR.classList.add("blink"); setTimeout(() => { eyeL.classList.remove("blink"); eyeR.classList.remove("blink"); }, 220); document.getElementById("jakubGagStatus").textContent = "Mrugnięcie zaliczone — jakość zatwierdzona."; };
+    window.addEventListener("pointermove", e => { ["jakubEyeL", "jakubEyeR"].forEach((id, idx) => { const eye = document.getElementById(id), pupil = document.getElementById(idx === 0 ? "jakubPupilL" : "jakubPupilR"); if (!eye || !pupil) return; const r = eye.getBoundingClientRect(), dx = e.clientX - (r.left + r.width/2), dy = e.clientY - (r.top + r.height/2); const ang = Math.atan2(dy, dx), dist = Math.min(8, Math.hypot(dx, dy) / 25); pupil.style.transform = `translate(calc(-50% + ${Math.cos(ang)*dist}px), calc(-50% + ${Math.sin(ang)*dist}px))`; }); });
 
-    // KONTO KLIENTA (OPCJONALNE)
     function renderAccountUI() {
       const acc = getLoggedInAccount();
-      const badge = document.getElementById("accountStatusBadge");
-      if (acc) {
-        badge.textContent = acc.name || acc.email;
-        document.getElementById("accName").value = acc.name || "";
-        document.getElementById("accEmail").value = acc.email || "";
-        document.getElementById("accPhone").value = acc.phone || "";
-        document.getElementById("accAddress").value = acc.address || "";
-      } else {
-        badge.textContent = "Gość";
-      }
+      document.getElementById("accountStatusBadge").textContent = acc ? (acc.name || acc.email) : "Gość";
+      if (acc) { ["accName","accEmail","accPhone","accAddress"].forEach((id, idx) => { const keys = ["name","email","phone","address"]; document.getElementById(id).value = acc[keys[idx]] || ""; }); }
       const orders = safeReadJSON("prl_orders_local_v1", []);
       const hist = document.getElementById("clientOrdersHistory");
-      if (!acc) {
-        hist.innerHTML = '<div class="payment-row" style="color:var(--muted);">Zapisz konto powyżej, jeśli chcesz przeglądać tu swoje wcześniejsze zamówienia.</div>';
-      } else {
-        const mine = orders.filter(o => String(o.email || o.client || "").toLowerCase().includes(acc.email.toLowerCase()));
-        hist.innerHTML = mine.length ? mine.map(o => `<div class="client-order-card"><div><strong style="color:var(--wood-bright);">${o.code}</strong> — ${o.item}</div><span class="pay-tag">${o.status}</span></div>`).join("") : '<div class="payment-row" style="color:var(--muted);">Brak zapisanych zamówień na tym koncie.</div>';
-      }
+      if (!acc) { hist.innerHTML = '<div class="payment-row" style="color:var(--muted);">Zapisz konto powyżej, jeśli chcesz przeglądać tu swoje wcześniejsze zamówienia.</div>'; }
+      else { const mine = orders.filter(o => String(o.email || o.client || "").toLowerCase().includes(acc.email.toLowerCase())); hist.innerHTML = mine.length ? mine.map(o => `<div class="client-order-card"><div><strong style="color:var(--wood-bright);">${o.code}</strong> — ${o.item}</div><span class="pay-tag">${o.status}</span></div>`).join("") : '<div class="payment-row" style="color:var(--muted);">Brak zapisanych zamówień na tym koncie.</div>'; }
       renderCartAndTotals();
     }
     window.saveClientAccount = () => {
-      const name = document.getElementById("accName").value.trim(), email = document.getElementById("accEmail").value.trim();
-      const phone = document.getElementById("accPhone").value.trim(), address = document.getElementById("accAddress").value.trim();
+      const name = document.getElementById("accName").value.trim(), email = document.getElementById("accEmail").value.trim().toLowerCase(), phone = document.getElementById("accPhone").value.trim(), address = document.getElementById("accAddress").value.trim();
       const msg = document.getElementById("accountStatusMsg");
       if (!name || !email) { msg.className = "reg-status error"; msg.style.display = "block"; msg.textContent = "Podaj imię, nazwisko oraz e-mail."; return; }
-      safeWriteJSON(ACC_KEY, { name, email: email.toLowerCase(), phone, address });
-      document.getElementById("clientName").value = name;
-      document.getElementById("clientEmail").value = email.toLowerCase();
-      document.getElementById("clientPhone").value = phone;
-      document.getElementById("clientAddress").value = address;
-      msg.className = "reg-status"; msg.style.display = "block"; msg.textContent = `Zapisano konto: ${name} (${email.toLowerCase()}).`;
+      safeWriteJSON(ACC_KEY, { name, email, phone, address });
+      document.getElementById("clientName").value = name; document.getElementById("clientEmail").value = email; document.getElementById("clientPhone").value = phone; document.getElementById("clientAddress").value = address;
+      msg.className = "reg-status"; msg.style.display = "block"; msg.textContent = `Zapisano konto: ${name} (${email}).`;
       renderAccountUI();
     };
-    window.fillOrderFromAccount = () => {
-      const acc = getLoggedInAccount();
-      if (!acc) { openMainSection("konto-klienta"); return; }
-      document.getElementById("clientName").value = acc.name || "";
-      document.getElementById("clientEmail").value = acc.email || "";
-      document.getElementById("clientPhone").value = acc.phone || "";
-      document.getElementById("clientAddress").value = acc.address || "";
-      renderCartAndTotals();
-      document.getElementById("koszyk").scrollIntoView({ behavior: "smooth" });
-    };
-    window.logoutClientAccount = () => {
-      try { localStorage.removeItem(ACC_KEY); } catch (_) {}
-      ["accName","accEmail","accPhone","accAddress"].forEach(id => document.getElementById(id).value = "");
-      const msg = document.getElementById("accountStatusMsg");
-      msg.className = "reg-status"; msg.style.display = "block"; msg.textContent = "Wylogowano — nadal możesz kupować jako gość.";
-      renderAccountUI();
-    };
+    window.fillOrderFromAccount = () => { const acc = getLoggedInAccount(); if (!acc) return openMainSection("konto-klienta"); document.getElementById("clientName").value = acc.name || ""; document.getElementById("clientEmail").value = acc.email || ""; document.getElementById("clientPhone").value = acc.phone || ""; document.getElementById("clientAddress").value = acc.address || ""; renderCartAndTotals(); openMainSection("koszyk"); };
+    window.logoutClientAccount = () => { try { localStorage.removeItem(ACC_KEY); } catch (_) {} ["accName","accEmail","accPhone","accAddress"].forEach(id => document.getElementById(id).value = ""); renderAccountUI(); };
 
-    // KOSZYK
-    window.addCatalogItemToCart = id => {
-      const it = ITEMS.find(x => x.id === id); if (!it) return;
-      const cart = readUserCart();
-      const ex = cart.find(c => c.id === it.id && !c.custom);
-      if (ex) ex.qty++; else cart.push({ id: it.id, title: it.title, priceNum: it.priceNum, qty: 1, custom: false, note: "" });
-      writeUserCart(cart);
-      showToast("Koszyk", `Dodano: ${it.title}`);
-    };
+    window.addCatalogItemToCart = id => { const it = ITEMS.find(x => x.id === id); if (!it) return; const cart = readUserCart(); const ex = cart.find(c => c.id === it.id && !c.custom); if (ex) ex.qty++; else cart.push({ id: it.id, title: it.title, priceNum: it.priceNum, qty: 1, custom: false, note: "" }); writeUserCart(cart); showToast("Koszyk", `Dodano: ${it.title}`); };
+    window.addBundleToCart = (title, priceNum) => { const cart = readUserCart(); cart.push({ id: "bundle-" + Date.now(), title, priceNum, qty: 1, custom: false, note: "Pakiet / bon PRL" }); writeUserCart(cart); showToast("Koszyk", `Dodano: ${title}`); openMainSection("koszyk"); };
     window.addCurrentDesignToCart = () => {
       const it = ITEMS.find(x => x.shape === currentShape) || ITEMS[0];
       const txt = (document.getElementById("engraverTextArea").value || "").trim().replace(/\s+/g, " ");
+      const woodLabel = (WOOD_MATERIALS[currentWood] || WOOD_MATERIALS.birch).label;
+      const autoNote = teamAutoDesignRequested ? " | Złóżcie to ładnie, zdam się na Was" : "";
       const cart = readUserCart();
-      cart.push({ id: it.id+"-"+Date.now(), title: it.title+" (projekt własny)", priceNum: it.priceNum, qty: 1, custom: true, note: `Tekst: "${txt.slice(0, 180)}"` });
+      cart.push({ id: it.id+"-"+Date.now(), title: `${it.title} (${woodLabel})`, priceNum: currentPrice || it.priceNum, qty: 1, custom: true, note: `Tekst: "${txt.slice(0, 180)}"${autoNote}` });
       writeUserCart(cart);
-      document.getElementById("designAttachmentStatus").textContent = `Dodano projekt (${currentShape}) — PNG zostanie dołączony do zamówienia.`;
-      document.getElementById("koszyk").scrollIntoView({ behavior: "smooth" });
+      document.getElementById("designAttachmentStatus").textContent = `Dodano projekt (${currentShape}, ${woodLabel}) — PNG zostanie dołączony do zamówienia.`;
+      openMainSection("koszyk");
     };
     window.changeCartQty = (i, d) => { const cart = readUserCart(); if (!cart[i]) return; cart[i].qty += d; if (cart[i].qty <= 0) cart.splice(i, 1); writeUserCart(cart); };
     window.removeCartItem = i => { const cart = readUserCart(); cart.splice(i, 1); writeUserCart(cart); };
-    window.clearCart = () => { writeUserCart([]); };
+    window.clearCart = () => writeUserCart([]);
 
     function renderCartAndTotals() {
-      const acc = getLoggedInAccount();
       const cart = readUserCart();
-      const list = document.getElementById("cartItemsList");
       const qty = cart.reduce((s, c) => s + c.qty, 0);
       document.getElementById("topCartCount").textContent = String(qty);
       document.getElementById("stickyCartCount").textContent = String(qty);
-      list.innerHTML = cart.length ? cart.map((c, i) => `<div class="cart-item-row"><div><strong style="color:var(--wood-bright);">${c.title}</strong>${c.note?`<div style="font-size:0.78rem;color:var(--muted);">${c.note}</div>`:""}<div style="font-size:0.84rem;">${c.priceNum} zł / szt.</div></div><div class="qty-box"><button type="button" class="qty-btn" onclick="changeCartQty(${i},-1)">-</button><strong style="min-width:22px;text-align:center;">${c.qty}</strong><button type="button" class="qty-btn" onclick="changeCartQty(${i},1)">+</button><button type="button" class="btn btn-ghost" style="padding:4px 9px;font-size:0.76rem;" onclick="removeCartItem(${i})">Usuń</button></div></div>`).join("") : '<div class="payment-row" style="color:var(--muted);">Koszyk jest pusty.</div>';
-      const sub = cart.reduce((s, c) => s + c.priceNum * c.qty, 0), disc = discountUnlocked ? Math.round(sub * 0.1) : 0;
-      const sel = document.getElementById("orderShippingSelect"), ship = Number(sel.options[sel.selectedIndex]?.dataset?.ship || 0), total = sub - disc + ship;
+      document.getElementById("cartItemsList").innerHTML = cart.length ? cart.map((c, i) => `<div class="cart-item-row"><div><strong style="color:var(--wood-bright);">${c.title}</strong>${c.note?`<div style="font-size:0.78rem;color:var(--muted);">${c.note}</div>`:""}<div style="font-size:0.84rem;">${c.priceNum} zł / szt.</div></div><div class="qty-box"><button type="button" class="qty-btn" onclick="changeCartQty(${i},-1)">-</button><strong style="min-width:22px;text-align:center;">${c.qty}</strong><button type="button" class="qty-btn" onclick="changeCartQty(${i},1)">+</button><button type="button" class="btn btn-ghost" style="padding:4px 9px;font-size:0.76rem;" onclick="removeCartItem(${i})">Usuń</button></div></div>`).join("") : '<div class="payment-row" style="color:var(--muted);">Koszyk jest pusty.</div>';
+      const sub = cart.reduce((s, c) => s + c.priceNum * c.qty, 0);
+      const giftWrap = document.getElementById("giftWrapCheckbox")?.checked ? 15 : 0;
+      const disc = discountUnlocked ? Math.round(sub * 0.1) : 0;
+      const sel = document.getElementById("orderShippingSelect"), ship = Number(sel.options[sel.selectedIndex]?.dataset?.ship || 0);
+      const total = Math.max(0, sub - disc + giftWrap + ship);
       document.getElementById("discountBanner").style.display = discountUnlocked ? "block" : "none";
       document.getElementById("cartTotalBtn").textContent = `${total} zł`;
-      document.getElementById("cartSummaryBox").innerHTML = `<div>Produkty: <strong>${sub} zł</strong>${disc?` • Rabat -10%: <strong style="color:#6ce09d;">-${disc} zł</strong>`:""} • Dostawa: <strong>${ship} zł</strong></div><div style="font-size:1.05rem;color:var(--wood-bright);">Razem: <strong>${total} zł</strong></div>`;
-      const name = document.getElementById("clientName").value.trim() || (acc && acc.name) || "";
-      document.getElementById("transferTitleText").textContent = name ? `Zamówienie PRL — ${name}` : "Zamówienie PRL — uzupełnij imię i nazwisko";
+      document.getElementById("cartSummaryBox").innerHTML = `<div>Produkty: <strong>${sub} zł</strong>${giftWrap?` • Pakowanie na prezent: <strong>+${giftWrap} zł</strong>`:""}${disc?` • Rabat -10%: <strong style="color:#6ce09d;">-${disc} zł</strong>`:""} • Dostawa: <strong>${ship} zł</strong></div><div style="font-size:1.05rem;color:var(--wood-bright);">Razem: <strong>${total} zł</strong></div>`;
     }
 
     window.submitCartOrder = function () {
-      const acc = getLoggedInAccount();
-      const cart = readUserCart();
-      const st = document.getElementById("orderSubmitStatus");
+      const acc = getLoggedInAccount(), cart = readUserCart(), st = document.getElementById("orderSubmitStatus");
       const name = document.getElementById("clientName").value.trim() || (acc && acc.name) || "";
       const phone = document.getElementById("clientPhone").value.trim() || (acc && acc.phone) || "";
       const email = (document.getElementById("clientEmail").value.trim() || (acc && acc.email) || "").toLowerCase();
       const address = document.getElementById("clientAddress").value.trim() || (acc && acc.address) || "";
       const notes = document.getElementById("orderNotes").value.trim();
       const ship = document.getElementById("orderShippingSelect").value;
+      const giftWrap = document.getElementById("giftWrapCheckbox")?.checked ? 15 : 0;
       if (!cart.length || !name || !phone) { st.className = "reg-status error"; st.style.display = "block"; st.textContent = "Dodaj produkt do koszyka oraz wpisz imię, nazwisko i telefon."; return; }
-
       const code = "PRL-" + Math.floor(1000 + Math.random() * 9000);
       const itemsText = cart.map(c => `- ${c.title} x${c.qty} (${c.priceNum*c.qty} zł)${c.note?" ["+c.note+"]":""}`).join("\n");
       const sub = cart.reduce((s,c)=>s+c.priceNum*c.qty,0), disc = discountUnlocked?Math.round(sub*0.1):0;
-      const shipCost = Number(document.getElementById("orderShippingSelect").options[document.getElementById("orderShippingSelect").selectedIndex]?.dataset?.ship || 0), total = sub - disc + shipCost;
-
+      const shipCost = Number(document.getElementById("orderShippingSelect").options[document.getElementById("orderShippingSelect").selectedIndex]?.dataset?.ship || 0), total = Math.max(0, sub - disc + giftWrap + shipCost);
       const orders = safeReadJSON("prl_orders_local_v1", []);
-      orders.unshift({ code, email, client: `${name} (${phone}${email?", "+email:""})`, item: `${cart.length} poz. — ${total} zł`, note: `Dostawa: ${ship} | Adres: ${address||"-"}\n${itemsText}\nUwagi: ${notes||"-"}`, status: "Nowe" });
+      orders.unshift({ code, email, client: `${name} (${phone}${email?", "+email:""})`, item: `${cart.length} poz. — ${total} zł`, note: `Dostawa: ${ship} | Prezent: ${giftWrap?"TAK (+15 zł)":"nie"} | Adres: ${address||"-"}\n${itemsText}\nUwagi: ${notes||"-"}`, status: "Nowe" });
       safeWriteJSON("prl_orders_local_v1", orders.slice(0, 100));
       renderAccountUI();
-      if (typeof window.renderPartnerOrders === "function") window.renderPartnerOrders();
-      notifyAllPartners(`Nowe zamówienie ${code}`, `${name} • ${total} zł`);
-
       const subj = `Nowe zamówienie ${code} — ${name}`;
-      const body = `Kod: ${code}\nKlient: ${name} | Tel: ${phone} | E-mail: ${email||"-"}\nAdres: ${address||"-"}\nDostawa: ${ship}\nRazem: ${total} zł\n\n${itemsText}\n\nUwagi: ${notes||"-"}`;
+      const body = `Kod: ${code}\nKlient: ${name} | Tel: ${phone} | E-mail: ${email||"-"}\nAdres: ${address||"-"}\nDostawa: ${ship}\nPakowanie na prezent: ${giftWrap?"TAK (+15 zł)":"nie"}\nRazem: ${total} zł\n\n${itemsText}\n\nUwagi: ${notes||"-"}`;
       const mailto = `mailto:${EMAIL}?subject=${encodeURIComponent(subj)}&body=${encodeURIComponent(body)}`;
-
-      const sendWithBlob = (blob) => {
+      getEngraverBlob(blob => {
         const fd = new FormData();
-        fd.append("_subject", subj);
-        fd.append("_template", "table");
-        fd.append("_captcha", "false");
-        fd.append("Kod", code);
-        fd.append("Klient", name);
-        fd.append("Telefon", phone);
-        fd.append("Email", email || "-");
-        fd.append("Adres", address || "-");
-        fd.append("Dostawa", ship);
-        fd.append("Razem", `${total} zł`);
-        fd.append("Pozycje", itemsText);
-        fd.append("Uwagi", notes || "-");
-        if (customOrderFile) {
-          fd.append("projekt", customOrderFile, customOrderFile.name);
-        } else if (blob) {
-          fd.append("projekt_png", blob, `projekt-prl-${code}.png`);
-        }
-
-        st.className = "reg-status"; st.style.display = "block";
-        st.innerHTML = `Wysyłanie zamówienia <strong>${code}</strong> na <strong>${EMAIL}</strong>...`;
-
+        fd.append("_subject", subj); fd.append("_template", "table"); fd.append("_captcha", "false");
+        fd.append("Kod", code); fd.append("Klient", name); fd.append("Telefon", phone); fd.append("Email", email || "-");
+        fd.append("Adres", address || "-"); fd.append("Dostawa", ship); fd.append("Prezent", giftWrap ? "TAK (+15 zł)" : "nie"); fd.append("Razem", `${total} zł`); fd.append("Pozycje", itemsText); fd.append("Uwagi", notes || "-");
+        if (customOrderFile) fd.append("projekt", customOrderFile, customOrderFile.name);
+        else if (blob) fd.append("projekt_png", blob, `projekt-prl-${code}.png`);
+        st.className = "reg-status"; st.style.display = "block"; st.textContent = `Wysyłanie zamówienia ${code}...`;
         fetch(`https://formsubmit.co/ajax/${EMAIL}`, { method: "POST", body: fd })
           .then(r => r.ok ? r.json() : Promise.reject())
-          .then(() => {
-            st.innerHTML = `Zamówienie <strong>${code}</strong> wysłane na <strong>${EMAIL}</strong> (z projektem PNG, jeśli był załączony). <a href="${mailto}" style="color:#9ed0ff;text-decoration:underline;">Otwórz w poczcie</a>`;
-          })
-          .catch(() => {
-            downloadEngraverPreview();
-            st.innerHTML = `Automatyczne wysłanie nie powiodło się — pobrano projekt PNG na dysk. <a href="${mailto}" style="color:#9ed0ff;text-decoration:underline;">Wyślij mailowo i dołącz PNG</a>.`;
-          });
-      };
-
-      getEngraverBlob(sendWithBlob);
+          .then(() => { st.innerHTML = `Zamówienie <strong>${code}</strong> wysłane na <strong>${EMAIL}</strong>. Dane do płatności wyślemy po akceptacji projektu.`; })
+          .catch(() => { downloadEngraverPreview(); st.innerHTML = `Pobrano projekt PNG na dysk. <a href="${mailto}" style="color:#9ed0ff;text-decoration:underline;">Wyślij mailowo i dołącz PNG</a>.`; });
+      });
     };
 
-    window.copyTextValue = (val, btn) => { if (navigator.clipboard) navigator.clipboard.writeText(val).catch(()=>{}); if (btn) { const p = btn.textContent; btn.textContent = "Skopiowano"; setTimeout(()=>btn.textContent=p,1500); } };
     function openMainSection(id) { document.getElementById(id)?.scrollIntoView({ behavior: "smooth" }); }
     function switchOfferView(m) { document.getElementById("tabOfferCardsBtn").classList.toggle("active", m==="cards"); document.getElementById("tabOfferPdfBtn").classList.toggle("active", m==="pdf"); document.getElementById("offerCardsContainer").style.display = m==="cards"?"block":"none"; document.getElementById("offerPdfContainer").style.display = m==="pdf"?"block":"none"; }
-    function toggleExtraSection(id, force) { const s = document.getElementById(id); if (!s) return; const n = typeof force==="boolean"?force:s.style.display==="none"; s.style.display = n?"flex":"none"; if (n) s.scrollIntoView({ behavior: "smooth" }); }
+    function toggleExtraSection(id, force) { const s = document.getElementById(id); if (!s) return; const n = typeof force==="boolean"?force:s.style.display==="none"; s.style.display = n?"flex":"none"; if (n) { s.scrollIntoView({ behavior: "smooth" }); if (id === "panel-wspolnikow" && typeof window.renderPartnerOrders === "function") window.renderPartnerOrders(); } }
 
-    // PANEL WSPÓLNIKÓW
     (function initPartnerPanel() {
-      const PIN = "9997", MSG_KEY = "prl_firm_chat_messages_v1", USER_KEY = "prl_firm_chat_user_v1";
-      const ch = ("BroadcastChannel" in window) ? new BroadcastChannel("prl_firm_chat_channel") : null;
-      let filter = "all";
-      const esc = s => String(s??"").replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;");
-      const curUser = () => document.getElementById("partnerCurrentUser")?.value || localStorage.getItem(USER_KEY) || "Jakub Radkowski";
-      const readMsgs = () => {
-        const d = safeReadJSON(MSG_KEY, []);
-        if (Array.isArray(d) && d.length) return d;
-        const seed = [{ id: "s1", from: "Jakub Radkowski", to: "Wszyscy", text: "Czat i zamówienia gotowe.", ts: new Date().toLocaleString("pl-PL"), readBy: ["Jakub Radkowski"] }];
-        safeWriteJSON(MSG_KEY, seed);
-        return seed;
-      };
-      const writeMsgs = l => { safeWriteJSON(MSG_KEY, l.slice(-300)); if (ch) ch.postMessage({ type: "sync" }); };
-      const isUnread = (m,u) => m.from!==u && (m.to==="Wszyscy"||m.to===u) && !(Array.isArray(m.readBy)&&m.readBy.includes(u));
-      const refreshBadges = () => { const u=curUser(), n=readMsgs().filter(m=>isUnread(m,u)).length; ["partnerChatUnreadBadge","partnerNavUnreadBadge"].forEach(id=>{const el=document.getElementById(id);if(el){el.textContent=String(n);el.style.display=n>0?"inline-flex":"none";}}); };
-
+      const PIN = "9997", MSG_KEY = "prl_firm_chat_messages_v1", esc = s => String(s??"").replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;");
+      const readMsgs = () => safeReadJSON(MSG_KEY, []);
       window.unlockPartnerPanel = () => { if (document.getElementById("partnerPinInput").value.trim()!==PIN) { document.getElementById("partnerPinError").style.display="block"; return; } document.getElementById("partnerPinError").style.display="none"; document.getElementById("partnerLoginGate").style.display="none"; document.getElementById("partnerPanelContent").style.display="flex"; window.switchPartnerTab("orders"); };
       window.lockPartnerPanel = () => { document.getElementById("partnerPanelContent").style.display="none"; document.getElementById("partnerLoginGate").style.display="flex"; document.getElementById("partnerPinInput").value=""; const fr=document.getElementById("jitsiMeetingFrame"); if(fr){fr.src="";fr.style.display="none";} };
       window.switchPartnerTab = t => { ["orders","video","chat"].forEach(k=>{ document.getElementById("partnerTab"+k[0].toUpperCase()+k.slice(1)).style.display = k===t?"flex":"none"; document.getElementById("partnerTab"+k[0].toUpperCase()+k.slice(1)+"Btn").classList.toggle("active",k===t); }); if(t==="orders")window.renderPartnerOrders(); if(t==="chat")window.renderPartnerChat(); };
-      window.loadJitsiMeeting = () => {
-        const frame = document.getElementById("jitsiMeetingFrame");
-        if (!frame) return;
-        const name = encodeURIComponent(curUser());
-        frame.src = `https://meet.jit.si/PRL-Zawiercie-9997#userInfo.displayName="${name}"&config.prejoinPageEnabled=false`;
-        frame.style.display = "block";
-      };
-      window.renderPartnerOrders = () => { const el=document.getElementById("partnerOrdersList"); if(!el)return; const orders=safeReadJSON("prl_orders_local_v1",[]); el.innerHTML = orders.length ? orders.map(o=>`<div class="client-order-card"><div style="width:100%;display:flex;justify-content:space-between;gap:8px;"><strong style="color:var(--wood-bright);">${esc(o.code)} — ${esc(o.item)}</strong><span class="pay-tag">${esc(o.status)}</span></div><div style="font-size:0.8rem;color:var(--muted);white-space:pre-line;">${esc(o.client)}\n${esc(o.note)}</div></div>`).join("") : '<div class="payment-row" style="color:var(--muted);">Brak zapisanych zamówień.</div>'; };
-      window.onPartnerUserChange = () => { try { localStorage.setItem(USER_KEY,curUser()); } catch(_){} refreshBadges(); window.renderPartnerChat(); };
-      window.setPartnerChatFilter = (m,btn) => { filter=m; document.querySelectorAll("[data-chat-filter]").forEach(b=>b.classList.remove("active")); if(btn)btn.classList.add("active"); window.renderPartnerChat(); };
-      window.markPartnerMessageRead = id => { const u=curUser(), l=readMsgs(), m=l.find(x=>x.id===id); if(m){m.readBy=Array.from(new Set([...(m.readBy||[]),u]));writeMsgs(l);} refreshBadges(); window.renderPartnerChat(); };
-      window.markAllPartnerMessagesRead = () => { const u=curUser(), l=readMsgs(); l.forEach(m=>{if(isUnread(m,u))m.readBy=Array.from(new Set([...(m.readBy||[]),u]));}); writeMsgs(l); refreshBadges(); window.renderPartnerChat(); };
-      window.sendPartnerChatMessage = () => { const inp=document.getElementById("partnerChatInput"), text=inp.value.trim(); if(!text)return; const u=curUser(), to=document.getElementById("partnerChatRecipient").value, l=readMsgs(); l.push({id:"m-"+Date.now(),from:u,to,text,ts:new Date().toLocaleString("pl-PL"),readBy:[u]}); writeMsgs(l); inp.value=""; notifyAllPartners(`Czat PRL (${u})`, text); refreshBadges(); window.renderPartnerChat(); };
-      window.renderPartnerChat = () => { const box=document.getElementById("partnerChatMessages"); if(!box)return; const u=curUser(), all=readMsgs(), unread=all.filter(m=>isUnread(m,u)).length; document.getElementById("partnerChatSummary").textContent=`Nieprzeczytane: ${unread} • Razem: ${all.length}`; const shown=filter==="unread"?all.filter(m=>isUnread(m,u)):all; box.innerHTML = shown.length ? shown.map(m=>{const un=isUnread(m,u),mine=m.from===u;return `<div class="chat-msg-card ${un?"unread":(mine?"mine":"")}"><div class="chat-msg-meta"><span><strong style="color:var(--wood-bright);">${esc(m.from)}</strong> → <strong>${esc(m.to)}</strong></span><span>${esc(m.ts)} ${un?'<span class="chat-unread-tag">Nowe</span>':""}</span></div><div>${esc(m.text)}</div>${un?`<div><button type="button" class="btn btn-ghost" style="padding:3px 9px;font-size:0.72rem;" onclick="markPartnerMessageRead('${esc(m.id)}')">Przeczytane</button></div>`:""}</div>`;}).join("") : '<div style="font-size:0.84rem;color:var(--muted);">Brak wiadomości.</div>'; box.scrollTop=box.scrollHeight; };
-      if(ch) ch.onmessage = () => { refreshBadges(); window.renderPartnerChat(); };
-      try { const su=localStorage.getItem(USER_KEY); if(su&&document.getElementById("partnerCurrentUser"))document.getElementById("partnerCurrentUser").value=su; } catch(_){}
-      refreshBadges();
+      window.loadJitsiMeeting = () => { const fr=document.getElementById("jitsiMeetingFrame"); if(!fr)return; fr.src="https://meet.jit.si/PRL-Zawiercie-9997#config.prejoinPageEnabled=false"; fr.style.display="block"; };
+      window.renderPartnerOrders = () => { const el=document.getElementById("partnerOrdersList"); if(!el)return; const orders=safeReadJSON("prl_orders_local_v1",[]); el.innerHTML = orders.length ? orders.map(o=>`<div class="client-order-card"><div style="width:100%;display:flex;justify-content:space-between;gap:8px;"><strong style="color:var(--wood-bright);">${esc(o.code)} — ${esc(o.item)}</strong><span class="pay-tag">${esc(o.status)}</span></div><div style="font-size:0.8rem;color:var(--muted);white-space:pre-line;">${esc(o.client)}\n${esc(o.note)}</div></div>`).join("") : '<div class="payment-row" style="color:var(--muted);">Brak zamówień.</div>'; };
+      window.sendPartnerChatMessage = () => { const inp=document.getElementById("partnerChatInput"), text=inp.value.trim(); if(!text)return; const l=readMsgs(); l.push({from:document.getElementById("partnerCurrentUser").value,text,ts:new Date().toLocaleString("pl-PL")}); safeWriteJSON(MSG_KEY,l.slice(-200)); inp.value=""; window.renderPartnerChat(); };
+      window.renderPartnerChat = () => { const box=document.getElementById("partnerChatMessages"); if(!box)return; const l=readMsgs(); box.innerHTML = l.length ? l.map(m=>`<div class="chat-msg-card"><strong>${esc(m.from)}</strong> <small style="color:var(--muted);">${esc(m.ts)}</small><div>${esc(m.text)}</div></div>`).join("") : '<div style="color:var(--muted);">Brak wiadomości.</div>'; };
     })();
 
-    // WOOD STRIKE
     (function initWoodStrike() {
       const canvas=document.getElementById("prlGameCanvas"), ctx=canvas.getContext("2d");
       let mode="catch",running=false,raf=null,score=0,lives=3,px=280,dir=0,ents=[],tick=0;
@@ -2504,7 +1788,7 @@
 
     renderFilters();
     renderGrid();
-    initTeamPhotos();
+    initMedia();
     renderComic();
     syncSlidersFromLayer();
     drawEngraver();
