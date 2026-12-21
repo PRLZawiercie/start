@@ -25,7 +25,7 @@
       background: var(--bg);
       color: var(--ink);
       line-height: 1.5;
-      padding-bottom: 84px;
+      padding-bottom: 88px;
     }
 
     .page-container {
@@ -37,36 +37,46 @@
       gap: 20px;
     }
 
-    /* TOPBAR */
+    /* TOPBAR + WIĘKSZE LOGO PRL */
     .topbar {
       background: var(--surface);
       border: 1px solid var(--line);
       border-radius: 16px;
-      padding: 14px 16px;
+      padding: 16px 18px;
       display: flex;
       flex-direction: column;
-      gap: 12px;
+      gap: 14px;
     }
     .brand-row {
       display: flex;
       justify-content: space-between;
       align-items: center;
       flex-wrap: wrap;
-      gap: 12px;
+      gap: 14px;
     }
-    .brand-left { display: flex; align-items: center; gap: 12px; }
+    .brand-left { display: flex; align-items: center; gap: 16px; }
     .logo-box {
-      width: 58px; height: 58px;
-      border-radius: 12px;
+      width: 88px;
+      height: 88px;
+      border-radius: 16px;
       overflow: hidden;
-      border: 1px solid var(--wood);
+      border: 2px solid var(--wood-bright);
       background: #14100d;
       flex-shrink: 0;
+      box-shadow: 0 8px 24px rgba(0,0,0,0.45);
+      transition: transform 0.28s ease, box-shadow 0.28s ease;
+    }
+    .logo-box:hover {
+      transform: scale(1.06) rotate(-1.5deg);
+      box-shadow: 0 12px 28px rgba(227,167,101,0.25);
+    }
+    @media (max-width: 600px) {
+      .logo-box { width: 72px; height: 72px; }
     }
     .logo-box img { width: 100%; height: 100%; object-fit: contain; display: block; }
-    .brand-title { font-size: 1.15rem; font-weight: 800; color: var(--wood-bright); }
-    .brand-sub { font-size: 0.84rem; color: var(--muted); }
-    .brand-creators { font-size: 0.76rem; color: var(--wood); font-weight: 600; }
+    .brand-title { font-size: 1.32rem; font-weight: 800; color: var(--wood-bright); }
+    .brand-sub { font-size: 0.88rem; color: var(--muted); }
+    .brand-creators { font-size: 0.8rem; color: var(--wood); font-weight: 700; }
 
     .top-nav-strip { display: flex; flex-wrap: wrap; gap: 6px; }
     .top-nav-btn {
@@ -81,8 +91,9 @@
       display: inline-flex;
       align-items: center;
       gap: 6px;
+      transition: transform 0.16s ease, border-color 0.16s ease;
     }
-    .top-nav-btn:hover { border-color: var(--wood); }
+    .top-nav-btn:hover { border-color: var(--wood); transform: translateY(-1px); }
     .top-nav-btn.highlight { background: var(--wood); color: #1b1006; border-color: var(--wood-bright); }
     .cart-badge {
       background: #14100d;
@@ -145,7 +156,9 @@
       align-items: center;
       justify-content: center;
       gap: 6px;
+      transition: transform 0.16s ease, background 0.16s ease, border-color 0.16s ease;
     }
+    .btn:hover { transform: translateY(-1px); }
     .btn-wood { background: var(--wood); color: #1b1006; border-color: var(--wood-bright); }
     .btn-wood:hover { background: var(--wood-bright); }
     .btn-ghost { background: var(--surface-2); color: var(--ink); border-color: var(--line); }
@@ -171,8 +184,13 @@
       font-size: 0.75rem;
       font-weight: 700;
     }
+    .pay-tag.ok {
+      background: rgba(56,161,105,0.18);
+      color: #9ef0be;
+      border-color: var(--ok);
+    }
 
-    /* GRIDS */
+    /* GRIDS & ANIMACJE ZDJĘĆ */
     .filters { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 12px; }
     .grid, .bundles-grid, .spot-grid, .faq-grid, .team-grid, .live-samples-grid {
       display: grid;
@@ -187,10 +205,23 @@
       display: flex;
       flex-direction: column;
       gap: 10px;
+      transition: transform 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
+    }
+    .listing-card:hover, .team-card:hover, .sample-card:hover {
+      transform: translateY(-4px);
+      border-color: var(--wood);
+      box-shadow: 0 12px 26px rgba(0,0,0,0.38);
     }
     .bundle-card, .spot-card, .faq-card { padding: 14px; }
     .listing-media { position: relative; aspect-ratio: 16 / 10; background: #14100d; overflow: hidden; }
-    .listing-media img.main-photo { width: 100%; height: 100%; object-fit: cover; object-position: 50% 35%; display: block; }
+    .listing-media img.main-photo {
+      width: 100%; height: 100%; object-fit: cover; object-position: 50% 35%; display: block;
+      transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1), filter 0.35s ease;
+    }
+    .listing-card:hover .listing-media img.main-photo {
+      transform: scale(1.07);
+      filter: brightness(1.06) contrast(1.04);
+    }
     .auction-overlay { position: absolute; inset: 0; background: linear-gradient(to top, rgba(18,15,13,0.85), transparent 55%); }
     .auction-badge {
       position: absolute; top: 10px; left: 10px;
@@ -289,7 +320,11 @@
       font-family: inherit;
     }
     .field textarea { min-height: 78px; resize: vertical; }
-    .sample-card img { width: 100%; height: 150px; object-fit: cover; object-position: 50% 35%; display: block; }
+    .sample-card img {
+      width: 100%; height: 150px; object-fit: cover; object-position: 50% 35%; display: block;
+      transition: transform 0.4s ease, filter 0.3s ease;
+    }
+    .sample-card:hover img { transform: scale(1.08); filter: brightness(1.06); }
     .sample-body { padding: 10px 12px; display: flex; flex-direction: column; gap: 3px; }
 
     /* DRIVE */
@@ -314,13 +349,18 @@
     .comic-grid { display: grid; grid-template-columns: 220px 1fr; gap: 14px; align-items: center; }
     @media (max-width: 700px) { .comic-grid { grid-template-columns: 1fr; } }
     .comic-jakub-photo-box { border-radius: 12px; overflow: hidden; border: 1px solid var(--wood); aspect-ratio: 1 / 1; background: #14100d; }
-    .comic-jakub-photo-box img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 15%; display: block; }
+    .comic-jakub-photo-box img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 15%; display: block; transition: transform 0.35s ease; }
+    .comic-jakub-photo-box:hover img { transform: scale(1.05); }
     .comic-panel { background: #f3e4d0; color: #2b1a0e; border-radius: 12px; padding: 16px; display: flex; flex-direction: column; gap: 10px; }
     .comic-bubble { font-size: 1rem; font-weight: 700; }
 
     /* TEAM & HISTORY */
     .team-photo-wrap { aspect-ratio: 4 / 3; background: #14100d; overflow: hidden; }
-    .team-photo-wrap img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 15%; display: block; }
+    .team-photo-wrap img {
+      width: 100%; height: 100%; object-fit: cover; object-position: 50% 15%; display: block;
+      transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1), filter 0.35s ease;
+    }
+    .team-card:hover .team-photo-wrap img { transform: scale(1.06); filter: brightness(1.05); }
     .team-body { padding: 12px 14px 14px; display: flex; flex-direction: column; gap: 4px; }
     .team-role { font-size: 0.74rem; color: var(--wood); font-weight: 700; text-transform: uppercase; }
     .history-timeline { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 12px; }
@@ -337,6 +377,16 @@
       align-items: center;
       font-size: 0.85rem;
     }
+    .verify-box {
+      background: #14100d;
+      border: 1px dashed var(--wood-bright);
+      border-radius: 12px;
+      padding: 12px 14px;
+      display: none;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .verify-box.open { display: flex; }
     .cart-item-row, .client-order-card, .payment-row, .chat-msg-card {
       background: var(--surface-2);
       border: 1px solid var(--line);
@@ -398,12 +448,12 @@
     .sticky-info strong { color: var(--wood-bright); display: block; }
     .sticky-btns { display: flex; gap: 8px; flex-wrap: wrap; }
 
-    /* MODALS & WIDGETS */
+    /* MODALS & WYPALACZ */
     .live-toast {
       display: none;
       position: fixed; top: 16px; right: 16px; z-index: 80;
       background: var(--surface); border: 1px solid var(--wood-bright);
-      border-radius: 12px; padding: 11px 14px; max-width: 320px; font-size: 0.84rem;
+      border-radius: 12px; padding: 11px 14px; max-width: 340px; font-size: 0.84rem;
       box-shadow: 0 10px 28px rgba(0,0,0,0.45);
     }
     .modal-backdrop {
@@ -418,22 +468,27 @@
     .modal-avatar { width: 92px; height: 92px; border-radius: 999px; object-fit: cover; object-position: 50% 15%; margin: 0 auto; border: 2px solid var(--wood-bright); }
     .wypalacz-widget {
       position: fixed; right: 18px; bottom: 88px; z-index: 60;
-      display: none; flex-direction: column; align-items: flex-end; gap: 8px;
+      display: flex; flex-direction: column; align-items: flex-end; gap: 8px;
     }
-    .wypalacz-widget.visible { display: flex; }
     .wypalacz-bubble {
-      display: none; width: 290px; background: var(--surface);
+      display: none; width: 300px; background: var(--surface);
       border: 1px solid var(--wood-bright); border-radius: 14px; padding: 12px;
       flex-direction: column; gap: 8px; box-shadow: 0 12px 30px rgba(0,0,0,0.5);
     }
     .wypalacz-bubble.open { display: flex; }
     .wypalacz-hero-row { display: flex; gap: 10px; align-items: center; }
-    .wypalacz-avatar { width: 46px; height: 46px; border-radius: 10px; overflow: hidden; border: 1px solid var(--wood); flex-shrink: 0; }
+    .wypalacz-avatar { width: 48px; height: 48px; border-radius: 10px; overflow: hidden; border: 1px solid var(--wood); flex-shrink: 0; }
     .wypalacz-avatar img { width: 100%; height: 100%; object-fit: contain; }
     .wypalacz-fab {
       background: var(--wood); color: #1b1006; border: 1px solid var(--wood-bright);
-      border-radius: 999px; padding: 8px 14px; font-weight: 800; font-size: 0.84rem;
+      border-radius: 999px; padding: 9px 15px; font-weight: 800; font-size: 0.86rem;
       display: inline-flex; align-items: center; gap: 8px; cursor: pointer;
+      box-shadow: 0 8px 20px rgba(0,0,0,0.4);
+      animation: wypalaczPulse 3.6s ease-in-out infinite;
+    }
+    @keyframes wypalaczPulse {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-3px); }
     }
     .wypalacz-fab-art { width: 24px; height: 24px; border-radius: 999px; overflow: hidden; }
     .wypalacz-fab-art img { width: 100%; height: 100%; object-fit: contain; }
@@ -453,24 +508,25 @@
     </div>
   </div>
 
-  <!-- WYPALACZ — DORADCA W KREATORZE -->
+  <!-- WYPALACZ — ZAWSZE DOSTĘPNY DORADCA -->
   <div class="wypalacz-widget" id="wypalaczWidget">
     <div class="wypalacz-bubble" id="wypalaczBubble">
       <div style="display:flex; justify-content:space-between; align-items:center; gap:6px;">
         <strong style="color:var(--wood-bright);">Wypalacz • Doradca</strong>
-        <button type="button" onclick="toggleWypalacz(false)" style="background:none; border:0; color:var(--muted); font-weight:800;">✕</button>
+        <button type="button" onclick="toggleWypalacz(false)" style="background:none; border:0; color:var(--muted); font-weight:800; cursor:pointer;">✕</button>
       </div>
       <div class="wypalacz-hero-row">
         <div class="wypalacz-avatar">
           <img id="wypalaczAvatarImg" src="spinacz.png" alt="Wypalacz" />
         </div>
-        <p id="wypalaczText" style="color:#efe4d7; line-height:1.4;">
+        <p id="wypalaczText" style="color:#efe4d7; font-size:0.84rem; line-height:1.4;">
           Wgrywasz zdjęcie? Ustaw kontrast na 130–140%, wtedy wyjdzie najlepiej!
         </p>
       </div>
       <div style="display:flex; flex-wrap:wrap; gap:6px;">
         <button type="button" class="btn btn-wood" style="padding:5px 10px; font-size:0.76rem;" onclick="applyRecommendedContrast()">Ustaw 135%</button>
         <button type="button" class="btn btn-ghost" style="padding:5px 10px; font-size:0.76rem;" onclick="nextWypalaczTip();">Kolejna rada</button>
+        <button type="button" class="btn btn-ghost" style="padding:5px 10px; font-size:0.76rem;" onclick="openMainSection('customizer')">Do kreatora</button>
       </div>
     </div>
     <button type="button" class="wypalacz-fab" onclick="toggleWypalacz()">
@@ -494,7 +550,7 @@
             <div class="brand-creators">Piechowicz • Radkowski • Leks • Zawiercie</div>
           </div>
         </div>
-        <div style="font-size:0.8rem; color:var(--muted); text-align:right;">
+        <div style="font-size:0.82rem; color:var(--muted); text-align:right;">
           Kontakt:<br />
           <strong style="color:var(--wood-bright);">prlzawiercie@gmail.com</strong>
         </div>
@@ -852,7 +908,7 @@
       </div>
     </section>
 
-    <!-- FAQ Z PRZYMRUŻENIEM OKA -->
+    <!-- FAQ -->
     <section class="reg-section" id="faq-prl">
       <div class="collapsible-panel-head">
         <div>
@@ -1005,12 +1061,12 @@
       </div>
     </section>
 
-    <!-- KONTO KLIENTA (OPCJONALNE) -->
+    <!-- KONTO KLIENTA + POTWIERDZENIE REJESTRACJI -->
     <section class="reg-section" id="konto-klienta">
       <div class="collapsible-panel-head">
         <div>
           <h2>Konto klienta (opcjonalne)</h2>
-          <small style="color:var(--muted);">Nie jest wymagane do zakupu — ułatwia zapisanie adresu i historii zamówień</small>
+          <small style="color:var(--muted);">Rejestracja z 6-cyfrowym kodem potwierdzającym e-mail</small>
         </div>
         <span class="pay-tag" id="accountStatusBadge">Gość</span>
       </div>
@@ -1018,7 +1074,7 @@
       <div class="brain-notice">
         <span style="font-size:1.4rem; line-height:1;">🧠</span>
         <div>
-          <strong>Wskazówka:</strong> Możesz kupić jako gość bez rejestracji. Konto przydaje się, jeśli chcesz mieć zapisany Paczkomat i wcześniejsze zamówienia.
+          <strong>Wskazówka:</strong> Po kliknięciu <em>Załóż i wyślij kod</em> generujemy 6-cyfrowy kod potwierdzenia (wysyłka kopii do PRL + gotowe potwierdzenie dla klienta). Dopiero po wpisaniu kodu konto staje się <strong>Potwierdzone</strong>.
         </div>
       </div>
 
@@ -1042,10 +1098,24 @@
       </div>
 
       <div style="display:flex; gap:8px; flex-wrap:wrap;">
-        <button type="button" class="btn btn-wood" onclick="saveClientAccount()">Zapisz konto</button>
+        <button type="button" class="btn btn-wood" onclick="startAccountRegistration()">Załóż i wyślij kod potwierdzenia</button>
         <button type="button" class="btn btn-ghost" onclick="fillOrderFromAccount()">Przenieś dane do koszyka</button>
         <button type="button" class="btn btn-ghost" onclick="logoutClientAccount()">Wyloguj</button>
       </div>
+
+      <div class="verify-box" id="accountVerifyBox">
+        <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px;">
+          <strong style="color:var(--wood-bright);">Potwierdzenie rejestracji konta</strong>
+          <span class="pay-tag" id="verifyCodeHint">Kod: ------</span>
+        </div>
+        <div style="display:flex; gap:8px; flex-wrap:wrap; align-items:center;">
+          <input type="text" id="accountVerifyCodeInput" maxlength="6" placeholder="Wpisz 6-cyfrowy kod" style="max-width:200px; background:#1b1613; color:var(--ink); border:1px solid var(--wood); border-radius:9px; padding:9px 11px;" />
+          <button type="button" class="btn btn-wood" onclick="confirmAccountRegistration()">Potwierdź konto</button>
+          <button type="button" class="btn btn-ghost" onclick="resendAccountCode()">Wyślij kod ponownie</button>
+          <a id="clientVerifyMailtoLink" href="#" class="btn btn-mail" style="display:none;">Wyślij potwierdzenie mailem</a>
+        </div>
+      </div>
+
       <div id="accountStatusMsg" class="reg-status"></div>
       <div id="clientOrdersHistory" style="display:grid; gap:8px;"></div>
     </section>
@@ -1196,7 +1266,7 @@
       </div>
     </section>
 
-    <!-- PANEL WSPÓLNIKÓW (OTWIERANY SKRÓTEM ALT + SHIFT + P, HASZEM LUB STOPKĄ) -->
+    <!-- PANEL WSPÓLNIKÓW -->
     <section class="reg-section" id="panel-wspolnikow" style="display:none; border-color:var(--wood-bright);">
       <div class="collapsible-panel-head">
         <div style="display:flex; align-items:center; gap:8px; flex-wrap:wrap;">
@@ -1207,7 +1277,7 @@
       </div>
 
       <div id="partnerLoginGate" style="background:var(--surface-2); border:1px solid var(--line); border-radius:12px; padding:16px; display:flex; flex-direction:column; gap:10px;">
-        <div style="font-size:0.86rem; color:var(--muted);">Zaloguj się kodem wspólników, aby zobaczyć zamówienia, czat i rozmowę Jitsi.</div>
+        <div style="font-size:0.86rem; color:var(--muted);">Zaloguj się kodem wspólników, aby zarządzać zamówieniami, czatem i rozmową Jitsi.</div>
         <div style="display:flex; flex-wrap:wrap; gap:8px;">
           <input type="password" id="partnerPinInput" placeholder="Kod wspólników..." onkeydown="if(event.key==='Enter'){event.preventDefault();unlockPartnerPanel();}" style="flex:1; min-width:190px; background:#120e0b; color:var(--ink); border:1px solid var(--wood); border-radius:10px; padding:10px 12px;" />
           <button type="button" class="btn btn-wood" onclick="unlockPartnerPanel()">Zaloguj się</button>
@@ -1225,10 +1295,22 @@
           <button type="button" class="btn btn-ghost" style="padding:4px 10px; font-size:0.78rem;" onclick="lockPartnerPanel()">Wyloguj</button>
         </div>
 
-        <div id="partnerTabOrders" style="display:flex; flex-direction:column; gap:8px;">
-          <div style="display:flex; gap:8px; flex-wrap:wrap;">
-            <button type="button" class="btn btn-ghost" style="padding:6px 11px; font-size:0.78rem;" onclick="addDemoPartnerOrder()">Dodaj wpis testowy</button>
-            <button type="button" class="btn btn-ghost" style="padding:6px 11px; font-size:0.78rem;" onclick="exportPartnerOrdersJson()">Eksportuj JSON</button>
+        <div id="partnerTabOrders" style="display:flex; flex-direction:column; gap:10px;">
+          <div class="meta-box" style="display:flex; flex-direction:column; gap:8px;">
+            <strong>Dodaj / wklej zamówienie z maila (żeby było widoczne w panelu)</strong>
+            <div class="controls-grid">
+              <input type="text" id="manualOrderClient" placeholder="Klient i telefon" style="background:#1b1613; color:var(--ink); border:1px solid var(--line); border-radius:8px; padding:8px 10px;" />
+              <input type="email" id="manualOrderEmail" placeholder="E-mail klienta (do potwierdzeń)" style="background:#1b1613; color:var(--ink); border:1px solid var(--line); border-radius:8px; padding:8px 10px;" />
+              <input type="text" id="manualOrderItem" placeholder="Np. Tablica 129 zł" style="background:#1b1613; color:var(--ink); border:1px solid var(--line); border-radius:8px; padding:8px 10px;" />
+            </div>
+            <div style="display:flex; gap:8px; flex-wrap:wrap;">
+              <button type="button" class="btn btn-wood" style="padding:6px 12px; font-size:0.8rem;" onclick="addManualPartnerOrder()">Dodaj zamówienie do panelu</button>
+              <label class="btn btn-ghost" style="padding:6px 12px; font-size:0.8rem;">
+                Importuj JSON
+                <input type="file" accept="application/json" style="display:none;" onchange="importPartnerOrdersJson(event)" />
+              </label>
+              <button type="button" class="btn btn-ghost" style="padding:6px 12px; font-size:0.8rem;" onclick="exportPartnerOrdersJson()">Eksportuj JSON</button>
+            </div>
           </div>
           <div id="partnerOrdersList" style="display:grid; gap:8px;"></div>
         </div>
@@ -1313,6 +1395,7 @@
   <script>
     const EMAIL = "prlzawiercie@gmail.com";
     const ACC_KEY = "prl_client_account_v1";
+    const PENDING_ACC_KEY = "prl_client_pending_v1";
     let customOrderFile = null;
     let teamAutoDesignRequested = false;
 
@@ -1335,7 +1418,7 @@
       toast.innerHTML = `<strong style="color:var(--wood-bright);">${title}</strong><div style="margin-top:3px;color:var(--muted);">${body}</div>`;
       toast.style.display = "block";
       clearTimeout(window.__toastTimer);
-      window.__toastTimer = setTimeout(() => { toast.style.display = "none"; }, 4500);
+      window.__toastTimer = setTimeout(() => { toast.style.display = "none"; }, 4800);
     }
 
     window.addEventListener("keydown", e => {
@@ -1345,18 +1428,7 @@
       }
     });
 
-    (function initWypalaczVisibility() {
-      const customizer = document.getElementById("customizer");
-      const widget = document.getElementById("wypalaczWidget");
-      if (!customizer || !widget || !("IntersectionObserver" in window)) return;
-      const io = new IntersectionObserver(entries => {
-        const inView = entries.some(en => en.isIntersecting);
-        widget.classList.toggle("visible", inView);
-        if (!inView) toggleWypalacz(false);
-      }, { threshold: 0.15 });
-      io.observe(customizer);
-    })();
-
+    /* WYPALACZ — ZAWSZE WIDOCZNY */
     const WYPALACZ_TIPS = [
       "Wgrywasz zdjęcie? Ustaw kontrast na 130–140%, wtedy wyjdzie najlepiej!",
       "Przy dłuższej dedykacji wybierz klasyczny szeryf albo warsztatowy.",
@@ -1543,50 +1615,12 @@
     }
 
     function initMedia() {
-      resolveRepoImage(
-        document.getElementById("brandLogo"),
-        ["logoprl.png", "logoPRL.png", "LogoPRL.png", "logo.png", "img/logoprl.png", "assets/logoprl.png"],
-        createPlaceholderSvg("PRL")
-      );
-      resolveRepoImage(
-        document.getElementById("teamImgMateusz"),
-        [
-          "mateusz.jpg", "mateusz.JPG", "Mateusz.jpg", "Mateusz.JPG",
-          "mateusz.jpeg", "mateusz.JPEG", "Mateusz.jpeg",
-          "mateusz.png", "mateusz.PNG", "Mateusz.png",
-          "mateusz.webp", "mateusz.WEBP",
-          "img/mateusz.jpg", "img/Mateusz.jpg", "assets/mateusz.jpg", "images/mateusz.jpg"
-        ],
-        createPlaceholderSvg("MATEUSZ")
-      );
-      resolveRepoImage(
-        document.getElementById("teamImgRadkowski"),
-        [
-          "JakubRadkowski.png", "jakubradkowski.png", "jakub_radkowski.png",
-          "JakubRadkowski.jpg", "jakubradkowski.jpg", "JakubRadkowski.JPG",
-          "img/JakubRadkowski.png", "assets/JakubRadkowski.png"
-        ],
-        createPlaceholderSvg("JAKUB RADKOWSKI")
-      );
-      resolveRepoImage(
-        document.getElementById("teamImgLeks"),
-        [
-          "JakubLeks.png", "jakubleks.png", "jakub_leks.png",
-          "JakubLeks.jpg", "jakubleks.jpg", "JakubLeks.JPG",
-          "img/JakubLeks.png", "assets/JakubLeks.png"
-        ],
-        createPlaceholderSvg("JAKUB LEKS")
-      );
-      resolveRepoImage(
-        document.getElementById("comicJakubImg"),
-        ["JakubRadkowski.png", "jakubradkowski.png", "JakubRadkowski.jpg", "img/JakubRadkowski.png"],
-        createPlaceholderSvg("JAKUB RADKOWSKI")
-      );
-      resolveRepoImage(
-        document.getElementById("welcomeJokeImg"),
-        ["JakubRadkowski.png", "jakubradkowski.png", "JakubRadkowski.jpg", "img/JakubRadkowski.png"],
-        createPlaceholderSvg("JAKUB RADKOWSKI")
-      );
+      resolveRepoImage(document.getElementById("brandLogo"), ["logoprl.png", "logoPRL.png", "LogoPRL.png", "logo.png", "img/logoprl.png", "assets/logoprl.png"], createPlaceholderSvg("PRL"));
+      resolveRepoImage(document.getElementById("teamImgMateusz"), ["mateusz.jpg", "mateusz.JPG", "Mateusz.jpg", "Mateusz.JPG", "mateusz.jpeg", "mateusz.png", "mateusz.webp", "img/mateusz.jpg", "assets/mateusz.jpg"], createPlaceholderSvg("MATEUSZ"));
+      resolveRepoImage(document.getElementById("teamImgRadkowski"), ["JakubRadkowski.png", "jakubradkowski.png", "JakubRadkowski.jpg", "jakubradkowski.jpg", "img/JakubRadkowski.png"], createPlaceholderSvg("JAKUB RADKOWSKI"));
+      resolveRepoImage(document.getElementById("teamImgLeks"), ["JakubLeks.png", "jakubleks.png", "JakubLeks.jpg", "jakubleks.jpg", "img/JakubLeks.png"], createPlaceholderSvg("JAKUB LEKS"));
+      resolveRepoImage(document.getElementById("comicJakubImg"), ["JakubRadkowski.png", "jakubradkowski.png", "JakubRadkowski.jpg", "img/JakubRadkowski.png"], createPlaceholderSvg("JAKUB RADKOWSKI"));
+      resolveRepoImage(document.getElementById("welcomeJokeImg"), ["JakubRadkowski.png", "jakubradkowski.png", "JakubRadkowski.jpg", "img/JakubRadkowski.png"], createPlaceholderSvg("JAKUB RADKOWSKI"));
       resolveRepoImage(document.getElementById("sampleImg1"), ["Tablica.png", "tablica.png", "img/Tablica.png"], createPlaceholderSvg("TABLICA"));
       resolveRepoImage(document.getElementById("sampleImg2"), ["Skrzynka.png", "skrzynka.png", "img/Skrzynka.png"], createPlaceholderSvg("SKRZYNKA"));
       resolveRepoImage(document.getElementById("sampleImg3"), ["Bombka.png", "bombka.png", "img/Bombka.png"], createPlaceholderSvg("BOMBKA"));
@@ -1709,27 +1743,111 @@
     window.triggerJakubFunnyGag = () => { const eyeL = document.getElementById("jakubEyeL"), eyeR = document.getElementById("jakubEyeR"); eyeL.classList.add("blink"); eyeR.classList.add("blink"); setTimeout(() => { eyeL.classList.remove("blink"); eyeR.classList.remove("blink"); }, 220); document.getElementById("jakubGagStatus").textContent = "Mrugnięcie zaliczone — jakość zatwierdzona."; };
     window.addEventListener("pointermove", e => { ["jakubEyeL", "jakubEyeR"].forEach((id, idx) => { const eye = document.getElementById(id), pupil = document.getElementById(idx === 0 ? "jakubPupilL" : "jakubPupilR"); if (!eye || !pupil) return; const r = eye.getBoundingClientRect(), dx = e.clientX - (r.left + r.width/2), dy = e.clientY - (r.top + r.height/2); const ang = Math.atan2(dy, dx), dist = Math.min(8, Math.hypot(dx, dy) / 25); pupil.style.transform = `translate(calc(-50% + ${Math.cos(ang)*dist}px), calc(-50% + ${Math.sin(ang)*dist}px))`; }); });
 
+    /* KONTO KLIENTA + POTWIERDZENIE REJESTRACJI KODEM */
+    function sendFormSubmitLog(subject, fields) {
+      const fd = new FormData();
+      fd.append("_subject", subject);
+      fd.append("_template", "table");
+      fd.append("_captcha", "false");
+      Object.entries(fields).forEach(([k, v]) => fd.append(k, String(v ?? "")));
+      return fetch(`https://formsubmit.co/ajax/${EMAIL}`, { method: "POST", body: fd }).catch(() => null);
+    }
+
     function renderAccountUI() {
       const acc = getLoggedInAccount();
-      document.getElementById("accountStatusBadge").textContent = acc ? (acc.name || acc.email) : "Gość";
-      if (acc) { ["accName","accEmail","accPhone","accAddress"].forEach((id, idx) => { const keys = ["name","email","phone","address"]; document.getElementById(id).value = acc[keys[idx]] || ""; }); }
+      const badge = document.getElementById("accountStatusBadge");
+      if (acc) {
+        badge.textContent = acc.verified ? `Potwierdzone • ${acc.name || acc.email}` : `Niepotwierdzone • ${acc.email}`;
+        badge.classList.toggle("ok", !!acc.verified);
+        document.getElementById("accName").value = acc.name || "";
+        document.getElementById("accEmail").value = acc.email || "";
+        document.getElementById("accPhone").value = acc.phone || "";
+        document.getElementById("accAddress").value = acc.address || "";
+      } else {
+        badge.textContent = "Gość";
+        badge.classList.remove("ok");
+      }
       const orders = safeReadJSON("prl_orders_local_v1", []);
       const hist = document.getElementById("clientOrdersHistory");
-      if (!acc) { hist.innerHTML = '<div class="payment-row" style="color:var(--muted);">Zapisz konto powyżej, jeśli chcesz przeglądać tu swoje wcześniejsze zamówienia.</div>'; }
-      else { const mine = orders.filter(o => String(o.email || o.client || "").toLowerCase().includes(acc.email.toLowerCase())); hist.innerHTML = mine.length ? mine.map(o => `<div class="client-order-card"><div><strong style="color:var(--wood-bright);">${o.code}</strong> — ${o.item}</div><span class="pay-tag">${o.status}</span></div>`).join("") : '<div class="payment-row" style="color:var(--muted);">Brak zapisanych zamówień na tym koncie.</div>'; }
+      if (!acc) {
+        hist.innerHTML = '<div class="payment-row" style="color:var(--muted);">Zapisz i potwierdź konto powyżej, jeśli chcesz przeglądać tu historię zamówień i zmian statusu.</div>';
+      } else {
+        const mine = orders.filter(o => String(o.email || o.client || "").toLowerCase().includes(acc.email.toLowerCase()));
+        hist.innerHTML = mine.length
+          ? mine.map(o => `<div class="client-order-card"><div><strong style="color:var(--wood-bright);">${o.code}</strong> — ${o.item}${o.statusNote?`<div style="font-size:0.78rem;color:var(--muted);">${o.statusNote}</div>`:""}</div><span class="pay-tag">${o.status}</span></div>`).join("")
+          : '<div class="payment-row" style="color:var(--muted);">Brak zapisanych zamówień na tym koncie.</div>';
+      }
       renderCartAndTotals();
     }
-    window.saveClientAccount = () => {
-      const name = document.getElementById("accName").value.trim(), email = document.getElementById("accEmail").value.trim().toLowerCase(), phone = document.getElementById("accPhone").value.trim(), address = document.getElementById("accAddress").value.trim();
+
+    function createVerificationForPending(data) {
+      const code = String(Math.floor(100000 + Math.random() * 900000));
+      const pending = { ...data, code, createdAt: new Date().toLocaleString("pl-PL") };
+      safeWriteJSON(PENDING_ACC_KEY, pending);
+      document.getElementById("accountVerifyBox").classList.add("open");
+      document.getElementById("verifyCodeHint").textContent = `Kod testowy: ${code}`;
+      const mailLink = document.getElementById("clientVerifyMailtoLink");
+      const subj = `Potwierdzenie rejestracji konta PRL — kod ${code}`;
+      const body = `Cześć ${data.name},\n\nTwój kod potwierdzający rejestrację w PRL Zawiercie to: ${code}\nWpisz go na stronie w sekcji Konto klienta.`;
+      mailLink.href = `mailto:${encodeURIComponent(data.email)}?subject=${encodeURIComponent(subj)}&body=${encodeURIComponent(body)}`;
+      mailLink.style.display = "inline-flex";
+      sendFormSubmitLog("Rejestracja konta klienta (kod weryfikacyjny)", {
+        Klient: data.name,
+        Email: data.email,
+        Telefon: data.phone || "-",
+        Adres: data.address || "-",
+        Kod: code
+      });
+      return pending;
+    }
+
+    window.startAccountRegistration = () => {
+      const name = document.getElementById("accName").value.trim();
+      const email = document.getElementById("accEmail").value.trim().toLowerCase();
+      const phone = document.getElementById("accPhone").value.trim();
+      const address = document.getElementById("accAddress").value.trim();
       const msg = document.getElementById("accountStatusMsg");
-      if (!name || !email) { msg.className = "reg-status error"; msg.style.display = "block"; msg.textContent = "Podaj imię, nazwisko oraz e-mail."; return; }
-      safeWriteJSON(ACC_KEY, { name, email, phone, address });
-      document.getElementById("clientName").value = name; document.getElementById("clientEmail").value = email; document.getElementById("clientPhone").value = phone; document.getElementById("clientAddress").value = address;
-      msg.className = "reg-status"; msg.style.display = "block"; msg.textContent = `Zapisano konto: ${name} (${email}).`;
+      if (!name || !email || !email.includes("@")) {
+        msg.className = "reg-status error"; msg.style.display = "block"; msg.textContent = "Podaj imię, nazwisko oraz poprawny e-mail.";
+        return;
+      }
+      const pending = createVerificationForPending({ name, email, phone, address });
+      msg.className = "reg-status"; msg.style.display = "block";
+      msg.innerHTML = `Wysłano kod potwierdzający dla <strong>${email}</strong> (kod: <code>${pending.code}</code>). Wpisz go powyżej i kliknij <strong>Potwierdź konto</strong>.`;
+    };
+
+    window.resendAccountCode = () => {
+      const pending = safeReadJSON(PENDING_ACC_KEY, null);
+      const email = pending?.email || document.getElementById("accEmail").value.trim().toLowerCase();
+      const name = pending?.name || document.getElementById("accName").value.trim() || "Klient";
+      if (!email) return;
+      const fresh = createVerificationForPending({ name, email, phone: pending?.phone || "", address: pending?.address || "" });
+      showToast("Konto PRL", `Nowy kod: ${fresh.code}`);
+    };
+
+    window.confirmAccountRegistration = () => {
+      const codeInput = document.getElementById("accountVerifyCodeInput").value.trim();
+      const pending = safeReadJSON(PENDING_ACC_KEY, null);
+      const msg = document.getElementById("accountStatusMsg");
+      if (!pending || codeInput !== pending.code) {
+        msg.className = "reg-status error"; msg.style.display = "block"; msg.textContent = "Nieprawidłowy kod potwierdzenia.";
+        return;
+      }
+      const verifiedAccount = { name: pending.name, email: pending.email, phone: pending.phone, address: pending.address, verified: true, verifiedAt: new Date().toLocaleString("pl-PL") };
+      safeWriteJSON(ACC_KEY, verifiedAccount);
+      try { localStorage.removeItem(PENDING_ACC_KEY); } catch (_) {}
+      document.getElementById("accountVerifyBox").classList.remove("open");
+      document.getElementById("clientName").value = verifiedAccount.name;
+      document.getElementById("clientEmail").value = verifiedAccount.email;
+      document.getElementById("clientPhone").value = verifiedAccount.phone;
+      document.getElementById("clientAddress").value = verifiedAccount.address;
+      msg.className = "reg-status"; msg.style.display = "block";
+      msg.innerHTML = `Konto <strong>${verifiedAccount.email}</strong> zostało potwierdzone.`;
       renderAccountUI();
     };
+
     window.fillOrderFromAccount = () => { const acc = getLoggedInAccount(); if (!acc) return openMainSection("konto-klienta"); document.getElementById("clientName").value = acc.name || ""; document.getElementById("clientEmail").value = acc.email || ""; document.getElementById("clientPhone").value = acc.phone || ""; document.getElementById("clientAddress").value = acc.address || ""; renderCartAndTotals(); openMainSection("koszyk"); };
-    window.logoutClientAccount = () => { try { localStorage.removeItem(ACC_KEY); } catch (_) {} ["accName","accEmail","accPhone","accAddress"].forEach(id => document.getElementById(id).value = ""); renderAccountUI(); };
+    window.logoutClientAccount = () => { try { localStorage.removeItem(ACC_KEY); localStorage.removeItem(PENDING_ACC_KEY); } catch (_) {} ["accName","accEmail","accPhone","accAddress"].forEach(id => document.getElementById(id).value = ""); document.getElementById("accountVerifyBox").classList.remove("open"); renderAccountUI(); };
 
     window.addCatalogItemToCart = id => { const it = ITEMS.find(x => x.id === id); if (!it) return; const cart = readUserCart(); const ex = cart.find(c => c.id === it.id && !c.custom); if (ex) ex.qty++; else cart.push({ id: it.id, title: it.title, priceNum: it.priceNum, qty: 1, custom: false, note: "" }); writeUserCart(cart); showToast("Koszyk", `Dodano: ${it.title}`); };
     window.addBundleToCart = (title, priceNum) => { const cart = readUserCart(); cart.push({ id: "bundle-" + Date.now(), title, priceNum, qty: 1, custom: false, note: "Pakiet / bon PRL" }); writeUserCart(cart); showToast("Koszyk", `Dodano: ${title}`); openMainSection("koszyk"); };
@@ -1779,13 +1897,15 @@
       const sub = cart.reduce((s,c)=>s+c.priceNum*c.qty,0), disc = discountUnlocked?Math.round(sub*0.1):0;
       const shipCost = Number(document.getElementById("orderShippingSelect").options[document.getElementById("orderShippingSelect").selectedIndex]?.dataset?.ship || 0), total = Math.max(0, sub - disc + giftWrap + shipCost);
       const orders = safeReadJSON("prl_orders_local_v1", []);
-      orders.unshift({ code, email, client: `${name} (${phone}${email?", "+email:""})`, item: `${cart.length} poz. — ${total} zł`, note: `Dostawa: ${ship} | Prezent: ${giftWrap?"TAK (+15 zł)":"nie"} | Adres: ${address||"-"}\n${itemsText}\nUwagi: ${notes||"-"}`, status: "Nowe" });
+      orders.unshift({ code, email, client: `${name} (${phone}${email?", "+email:""})`, item: `${cart.length} poz. — ${total} zł`, note: `Dostawa: ${ship} | Prezent: ${giftWrap?"TAK (+15 zł)":"nie"} | Adres: ${address||"-"}\n${itemsText}\nUwagi: ${notes||"-"}`, status: "Nowe", statusNote: "Potwierdzenie zamówienia przygotowane" });
       safeWriteJSON("prl_orders_local_v1", orders.slice(0, 100));
       renderAccountUI();
       if (typeof window.renderPartnerOrders === "function") window.renderPartnerOrders();
       const subj = `Nowe zamówienie ${code} — ${name}`;
       const body = `Kod: ${code}\nKlient: ${name} | Tel: ${phone} | E-mail: ${email||"-"}\nAdres: ${address||"-"}\nDostawa: ${ship}\nPakowanie na prezent: ${giftWrap?"TAK (+15 zł)":"nie"}\nRazem: ${total} zł\n\n${itemsText}\n\nUwagi: ${notes||"-"}`;
-      const mailto = `mailto:${EMAIL}?subject=${encodeURIComponent(subj)}&body=${encodeURIComponent(body)}`;
+      const clientConfirmMailto = email
+        ? `mailto:${encodeURIComponent(email)}?subject=${encodeURIComponent("Potwierdzenie zamówienia " + code + " — PRL Zawiercie")}&body=${encodeURIComponent("Dziękujemy za zamówienie " + code + " w PRL Zawiercie.\n\n" + itemsText + "\nRazem: " + total + " zł\nStatus: Nowe")}`
+        : `mailto:${EMAIL}?subject=${encodeURIComponent(subj)}&body=${encodeURIComponent(body)}`;
       getEngraverBlob(blob => {
         const fd = new FormData();
         fd.append("_subject", subj); fd.append("_template", "table"); fd.append("_captcha", "false");
@@ -1796,8 +1916,8 @@
         st.className = "reg-status"; st.style.display = "block"; st.textContent = `Wysyłanie zamówienia ${code}...`;
         fetch(`https://formsubmit.co/ajax/${EMAIL}`, { method: "POST", body: fd })
           .then(r => r.ok ? r.json() : Promise.reject())
-          .then(() => { st.innerHTML = `Zamówienie <strong>${code}</strong> wysłane na <strong>${EMAIL}</strong>. Dane do płatności wyślemy po akceptacji projektu.`; })
-          .catch(() => { downloadEngraverPreview(); st.innerHTML = `Pobrano projekt PNG na dysk. <a href="${mailto}" style="color:#9ed0ff;text-decoration:underline;">Wyślij mailowo i dołącz PNG</a>.`; });
+          .then(() => { st.innerHTML = `Zamówienie <strong>${code}</strong> wysłane na <strong>${EMAIL}</strong>. <a href="${clientConfirmMailto}" style="color:#9ed0ff;text-decoration:underline;">Wyślij potwierdzenie do klienta</a>`; })
+          .catch(() => { downloadEngraverPreview(); st.innerHTML = `Pobrano projekt PNG. <a href="${clientConfirmMailto}" style="color:#9ed0ff;text-decoration:underline;">Wyślij potwierdzenie / zamówienie mailem</a>.`; });
       });
     };
 
@@ -1805,8 +1925,10 @@
     function switchOfferView(m) { document.getElementById("tabOfferCardsBtn").classList.toggle("active", m==="cards"); document.getElementById("tabOfferPdfBtn").classList.toggle("active", m==="pdf"); document.getElementById("offerCardsContainer").style.display = m==="cards"?"block":"none"; document.getElementById("offerPdfContainer").style.display = m==="pdf"?"block":"none"; }
     function toggleExtraSection(id, force) { const s = document.getElementById(id); if (!s) return; const n = typeof force==="boolean"?force:s.style.display==="none"; s.style.display = n?"flex":"none"; if (n) { s.scrollIntoView({ behavior: "smooth" }); if (id === "panel-wspolnikow" && typeof window.renderPartnerOrders === "function") window.renderPartnerOrders(); } }
 
+    /* PANEL WSPÓLNIKÓW + RĘCZNY IMPORT + ZMIANA STATUSU + POTWIERDZENIE */
     (function initPartnerPanel() {
       const PIN = "9997", MSG_KEY = "prl_firm_chat_messages_v1", AUTH_KEY = "prl_partner_auth_v1";
+      const STATUSES = ["Nowe", "Potwierdzone", "W trakcie graweru", "Gotowe", "Wysłane"];
       const esc = s => String(s??"").replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;");
       const readMsgs = () => safeReadJSON(MSG_KEY, []);
 
@@ -1818,8 +1940,7 @@
       }
 
       window.unlockPartnerPanel = () => {
-        const pinVal = document.getElementById("partnerPinInput").value.trim();
-        if (pinVal !== PIN) {
+        if (document.getElementById("partnerPinInput").value.trim() !== PIN) {
           document.getElementById("partnerPinError").style.display = "block";
           return;
         }
@@ -1852,47 +1973,78 @@
         fr.style.display = "block";
       };
 
+      window.addManualPartnerOrder = () => {
+        const client = document.getElementById("manualOrderClient").value.trim();
+        const email = document.getElementById("manualOrderEmail").value.trim().toLowerCase();
+        const item = document.getElementById("manualOrderItem").value.trim();
+        if (!client || !item) return showToast("Panel PRL", "Podaj klienta i pozycję zamówienia.");
+        const orders = safeReadJSON("prl_orders_local_v1", []);
+        orders.unshift({
+          code: "PRL-" + Math.floor(1000 + Math.random() * 9000),
+          email,
+          client: `${client}${email ? ", " + email : ""}`,
+          item,
+          note: "Dodane ręcznie w panelu wspólników",
+          status: "Nowe",
+          statusNote: ""
+        });
+        safeWriteJSON("prl_orders_local_v1", orders.slice(0, 100));
+        document.getElementById("manualOrderClient").value = "";
+        document.getElementById("manualOrderEmail").value = "";
+        document.getElementById("manualOrderItem").value = "";
+        window.renderPartnerOrders();
+        renderAccountUI();
+        showToast("Panel PRL", "Dodano zamówienie do panelu.");
+      };
+
+      window.setPartnerOrderStatus = (idx, newStatus) => {
+        const orders = safeReadJSON("prl_orders_local_v1", []);
+        const o = orders[idx];
+        if (!o) return;
+        o.status = newStatus;
+        o.statusNote = `Zmiana na „${newStatus}” (${new Date().toLocaleString("pl-PL")})`;
+        safeWriteJSON("prl_orders_local_v1", orders);
+        window.renderPartnerOrders();
+        renderAccountUI();
+
+        sendFormSubmitLog(`Zmiana statusu zamówienia ${o.code} -> ${newStatus}`, {
+          Kod: o.code,
+          Klient: o.client,
+          Email: o.email || "-",
+          NowyStatus: newStatus,
+          Pozycje: o.item
+        });
+
+        if (o.email) {
+          const mailto = `mailto:${encodeURIComponent(o.email)}?subject=${encodeURIComponent("Status zamówienia " + o.code + ": " + newStatus)}&body=${encodeURIComponent("Cześć,\n\nStatus Twojego zamówienia " + o.code + " (" + o.item + ") zmienił się na: " + newStatus + ".\n\nPozdrawiamy,\nEkipa PRL Zawiercie")}`;
+          window.open(mailto, "_blank");
+        }
+        showToast("Status zmieniony", `${o.code}: ${newStatus}`);
+      };
+
       window.renderPartnerOrders = () => {
         const el = document.getElementById("partnerOrdersList");
         if (!el) return;
         const orders = safeReadJSON("prl_orders_local_v1", []);
         el.innerHTML = orders.length
-          ? orders.map((o, idx) => `
-              <div class="client-order-card">
-                <div style="width:100%;display:flex;justify-content:space-between;gap:8px;align-items:center;flex-wrap:wrap;">
-                  <strong style="color:var(--wood-bright);">${esc(o.code)} — ${esc(o.item)}</strong>
-                  <div style="display:flex;gap:6px;align-items:center;">
-                    <span class="pay-tag">${esc(o.status)}</span>
-                    <button type="button" class="btn btn-ghost" style="padding:3px 8px;font-size:0.74rem;" onclick="toggleOrderStatus(${idx})">Zmień status</button>
+          ? orders.map((o, idx) => {
+              const opts = STATUSES.map(s => `<option value="${s}" ${o.status === s ? "selected" : ""}>${s}</option>`).join("");
+              const mailBtn = o.email
+                ? `<a class="btn btn-mail" style="padding:4px 9px;font-size:0.74rem;" href="mailto:${encodeURIComponent(o.email)}?subject=${encodeURIComponent("Status zamówienia " + o.code + ": " + o.status)}&body=${encodeURIComponent("Zamówienie " + o.code + " (" + o.item + ") — status: " + o.status)}">Wyślij mail do klienta</a>`
+                : "";
+              return `
+                <div class="client-order-card">
+                  <div style="width:100%;display:flex;justify-content:space-between;gap:8px;align-items:center;flex-wrap:wrap;">
+                    <strong style="color:var(--wood-bright);">${esc(o.code)} — ${esc(o.item)}</strong>
+                    <div style="display:flex;gap:6px;align-items:center;flex-wrap:wrap;">
+                      <select onchange="setPartnerOrderStatus(${idx}, this.value)" style="background:#14100d;color:var(--ink);border:1px solid var(--wood);border-radius:8px;padding:4px 8px;font-size:0.78rem;">${opts}</select>
+                      ${mailBtn}
+                    </div>
                   </div>
-                </div>
-                <div style="font-size:0.8rem;color:var(--muted);white-space:pre-line;">${esc(o.client)}\n${esc(o.note)}</div>
-              </div>`).join("")
-          : '<div class="payment-row" style="color:var(--muted);">Brak zamówień.</div>';
-      };
-
-      window.toggleOrderStatus = idx => {
-        const orders = safeReadJSON("prl_orders_local_v1", []);
-        if (!orders[idx]) return;
-        const cycle = ["Nowe", "W trakcie", "Gotowe", "Wysłane"];
-        const next = cycle[(cycle.indexOf(orders[idx].status) + 1) % cycle.length];
-        orders[idx].status = next;
-        safeWriteJSON("prl_orders_local_v1", orders);
-        window.renderPartnerOrders();
-      };
-
-      window.addDemoPartnerOrder = () => {
-        const orders = safeReadJSON("prl_orders_local_v1", []);
-        orders.unshift({
-          code: "PRL-" + Math.floor(1000 + Math.random() * 9000),
-          email: "test@prlzawiercie.pl",
-          client: "Klient testowy (500 000 000)",
-          item: "1 poz. — 129 zł",
-          note: "Tablica drewniana z grawerem • Ekspres Zawiercie",
-          status: "Nowe"
-        });
-        safeWriteJSON("prl_orders_local_v1", orders.slice(0, 100));
-        window.renderPartnerOrders();
+                  <div style="font-size:0.8rem;color:var(--muted);white-space:pre-line;">${esc(o.client)}\n${esc(o.note)}${o.statusNote ? "\n" + esc(o.statusNote) : ""}</div>
+                </div>`;
+            }).join("")
+          : '<div class="payment-row" style="color:var(--muted);">Brak zamówień. Dodaj je powyżej lub zaimportuj JSON.</div>';
       };
 
       window.exportPartnerOrdersJson = () => {
@@ -1900,10 +2052,27 @@
         const blob = new Blob([JSON.stringify(orders, null, 2)], { type: "application/json" });
         const url = URL.createObjectURL(blob);
         const a = document.createElement("a");
-        a.href = url;
-        a.download = "zamowienia-prl.json";
-        a.click();
+        a.href = url; a.download = "zamowienia-prl.json"; a.click();
         URL.revokeObjectURL(url);
+      };
+
+      window.importPartnerOrdersJson = ev => {
+        const f = ev.target.files?.[0];
+        if (!f) return;
+        const r = new FileReader();
+        r.onload = () => {
+          try {
+            const parsed = JSON.parse(String(r.result || "[]"));
+            if (!Array.isArray(parsed)) return;
+            const current = safeReadJSON("prl_orders_local_v1", []);
+            const merged = [...parsed, ...current].slice(0, 150);
+            safeWriteJSON("prl_orders_local_v1", merged);
+            window.renderPartnerOrders();
+            renderAccountUI();
+            showToast("Import JSON", `Zaimportowano ${parsed.length} pozycji.`);
+          } catch (_) {}
+        };
+        r.readAsText(f);
       };
 
       window.sendPartnerChatMessage = () => {
